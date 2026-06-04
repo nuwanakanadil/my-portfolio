@@ -98,10 +98,10 @@ function getRepoOverrides() {
   const parsed = parseJsonFile(CONFIG_OVERRIDES_PATH, null);
 
   if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
-    // normalize keys to lowercase repo names
     const normalized = {};
     for (const [k, v] of Object.entries(parsed)) {
-      normalized[String(k || '').toLowerCase()] = v;
+      const repoName = String(k || '').toLowerCase();
+      normalized[repoName] = normalizeRepoOverride(v, repoName);
     }
     return normalized;
   }
@@ -177,6 +177,44 @@ function getRequestUrl(request) {
   }
 
   return '/api/github-projects';
+}
+
+function normalizeRepoOverride(override, repoName) {
+  if (!override || typeof override !== 'object' || Array.isArray(override)) {
+    return override;
+  }
+
+  const normalized = { ...override };
+
+  if (normalized.problem == null && normalized.Problem != null) {
+    normalized.problem = normalized.Problem;
+  }
+
+  if (normalized.solution == null && normalized.Solution != null) {
+    normalized.solution = normalized.Solution;
+  }
+
+  if (normalized.learningOutcome == null && Array.isArray(normalized.learningOutcomes) && normalized.learningOutcomes.length > 0) {
+    normalized.learningOutcome = normalized.learningOutcomes
+      .map((value) => String(value || '').trim())
+      .filter(Boolean)
+      .join('\n');
+  }
+
+  if (normalized.year == null && normalized.years != null) {
+    normalized.year = String(normalized.years);
+  }
+
+  delete normalized.Problem;
+  delete normalized.Solution;
+  delete normalized.learningOutcomes;
+  delete normalized.years;
+
+  if (normalized.subtitle && !normalized.displayName) {
+    normalized.displayName = normalizeDisplayName(repoName);
+  }
+
+  return normalized;
 }
 
 function mapRepository(repo) {
@@ -269,31 +307,32 @@ async function loadGitHubRepositories(headers, allowedRepoNames, hasGitHubToken)
 
 async function buildRepositoryEntry(repo, headers, override) {
   const mapped = mapRepository(repo);
+  const normalizedOverride = normalizeRepoOverride(override, repo.name);
 
-  if (!override || typeof override !== 'object') {
+  if (!normalizedOverride || typeof normalizedOverride !== 'object') {
     mapped.languagesUsed = await fetchRepoLanguages(repo.languages_url, headers, repo.language);
     return mapped;
   }
 
-  const merged = { ...mapped, ...override };
+  const merged = { ...mapped, ...normalizedOverride };
 
-  if (Array.isArray(mapped.techStack) || Array.isArray(override.techStack)) {
-    const left = Array.isArray(override.techStack) ? override.techStack : mapped.techStack || [];
+  if (Array.isArray(mapped.techStack) || Array.isArray(normalizedOverride.techStack)) {
+    const left = Array.isArray(normalizedOverride.techStack) ? normalizedOverride.techStack : mapped.techStack || [];
     merged.techStack = Array.from(new Set(left.concat(mapped.techStack || [])));
   }
 
-  if (Array.isArray(override.images) && override.images.length > 0) {
-    merged.images = override.images;
-    merged.image = override.image || override.images[0];
+  if (Array.isArray(normalizedOverride.images) && normalizedOverride.images.length > 0) {
+    merged.images = normalizedOverride.images;
+    merged.image = normalizedOverride.image || normalizedOverride.images[0];
   } else if (Array.isArray(mapped.images) && mapped.images.length > 0) {
     merged.images = mapped.images;
-    merged.image = override.image || mapped.image || mapped.images[0];
-  } else if (override.image) {
-    merged.image = override.image;
+    merged.image = normalizedOverride.image || mapped.image || mapped.images[0];
+  } else if (normalizedOverride.image) {
+    merged.image = normalizedOverride.image;
   }
 
-  merged.languagesUsed = Array.isArray(override.languagesUsed) && override.languagesUsed.length > 0
-    ? override.languagesUsed
+  merged.languagesUsed = Array.isArray(normalizedOverride.languagesUsed) && normalizedOverride.languagesUsed.length > 0
+    ? normalizedOverride.languagesUsed
     : await fetchRepoLanguages(repo.languages_url, headers, repo.language);
 
   return merged;

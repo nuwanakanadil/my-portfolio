@@ -113,7 +113,7 @@ export function Hero() {
               <div className="mt-8 grid gap-3">
                 <div className="rounded-xl bg-white/[0.03] border border-white/10 p-4 flex items-start gap-3">
                   <Code2 className="text-primary mt-1" size={20} />
-                  <p className="text-sm leading-6 text-gray-400"><span className="text-white font-medium">Current stack:</span> Laravel, Vue.js, PHP, JavaScript, Java, MySQL.</p>
+                  <p className="text-sm leading-6 text-gray-400"><span className="text-white font-medium">Current stack:</span> Laravel, Vue.js, React, Angular, PHP, JavaScript, Java, MongoDB, MySQL.</p>
                 </div>
                 <div className="rounded-xl bg-white/[0.03] border border-white/10 p-4 flex items-start gap-3">
                   <BadgeCheck className="text-primary mt-1" size={20} />

@@ -40,10 +40,10 @@ export function About() {
                 I’m <span className="text-white font-semibold">Nuwanaka Nadil</span>, a Software Engineering undergraduate at SLIIT with a strong interest in building practical web applications that solve clear problems.
               </p>
               <p>
-                My current focus is strengthening my full-stack skills, especially <span className="text-primary font-medium">Laravel, Vue.js, PHP, JavaScript, Java, and MySQL</span>. I like learning by building: creating projects, understanding mistakes, improving structure, and repeating the process.
+                My current focus is strengthening my full-stack skills, especially <span className="text-primary font-medium">Laravel, Vue.js, React, Angular, PHP, JavaScript, Java, MongoDB, and MySQL</span>. I like learning by building: creating projects, understanding mistakes, improving structure, and repeating the process.
               </p>
               <p>
-                I’m not trying to present myself as finished. I’m building momentum — one project, one concept, and one better solution at a time.
+                I’m not trying to present myself as finished. I’m building momentum - one project, one concept, and one better solution at a time.
               </p>
 
               <div className="pt-4 grid sm:grid-cols-2 gap-4">

@@ -65,7 +65,12 @@ const backendPort = await findFreePort(Number(process.env.DEV_API_PORT || defaul
 process.env.DEV_API_PORT = String(backendPort);
 console.log(`[dev] using API port ${backendPort}`);
 
-const backend = spawn(process.execPath, [resolve(projectRoot, 'server/assistant-server.mjs')], {
+const backendArgs = ['--watch', resolve(projectRoot, 'server/assistant-server.mjs')];
+if (process.platform === 'win32') {
+  backendArgs.splice(1, 0, '--watch-preserve-output');
+}
+
+const backend = spawn(process.execPath, backendArgs, {
   stdio: 'inherit',
   env: {
     ...process.env,

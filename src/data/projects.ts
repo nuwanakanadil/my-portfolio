@@ -20,8 +20,6 @@ export type Project = {
   liveUrl: string;
   stars?: number;
   forks?: number;
-  language?: string;
-  languagesUsed?: string[];
   updatedAt?: string;
   createdAt?: string;
   image: string;

@@ -67,8 +67,6 @@ function matchesSearch(project: Project, searchValue: string) {
     project.subtitle,
     project.description,
     project.category,
-    project.language,
-    project.languagesUsed?.join(' '),
     project.type,
     project.techStack.join(' '),
   ]
@@ -79,22 +77,30 @@ function matchesSearch(project: Project, searchValue: string) {
   return haystack.includes(searchValue.toLowerCase());
 }
 
+function getLearningOutcomeItems(value?: string) {
+  return (value || '')
+    .split(/\r?\n+/)
+    .map((item) => item.trim())
+    .filter(Boolean);
+}
+
 function ProjectVisual({
   project,
   hasImageError,
   onImageError,
-}: {
+}: Readonly<{
   project: Project;
   hasImageError: boolean;
   onImageError: () => void;
-}) {
+}>) {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const displayLabel = getProjectDisplayLabel(project);
   const gallery = getProjectGallery(project);
 
   useEffect(() => {
-    setCurrentImageIndex(0);
-  }, [project.id, project.image]);
+    const matchedImageIndex = Math.max(gallery.indexOf(project.image), 0);
+    setCurrentImageIndex(matchedImageIndex);
+  }, [gallery, project.id, project.image]);
 
   if (hasImageError) {
     return (
@@ -111,11 +117,11 @@ function ProjectVisual({
   }
 
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-background shadow-inner">
+    <div className="relative flex aspect-[16/10] items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-background shadow-inner">
       <img
         src={gallery[currentImageIndex] || getProjectImage(project)}
         alt={`${displayLabel} screenshot`}
-        className="aspect-[16/10] w-full object-cover"
+        className="h-auto w-auto max-h-full max-w-full object-contain"
         loading="lazy"
         onError={(event) => {
           event.currentTarget.onerror = null;
@@ -140,7 +146,7 @@ function ProjectVisual({
   );
 }
 
-function Badge({ children, className = '' }: { children: React.ReactNode; className?: string }) {
+function Badge({ children, className = '' }: Readonly<{ children: React.ReactNode; className?: string }>) {
   return <span className={`inline-flex items-center rounded-full border px-3 py-1 text-[11px] font-mono uppercase tracking-[0.18em] ${className}`}>{children}</span>;
 }
 
@@ -220,7 +226,50 @@ export function Projects() {
     [githubProjects],
   );
 
-  const allProjects = useMemo(() => [...manualProjectList, ...sortedGitHubProjects], [manualProjectList, sortedGitHubProjects]);
+  const enrichedGitHubProjects = useMemo(() => {
+    const coveredManualIds = new Set<string>();
+
+    const enriched = sortedGitHubProjects.map((gp) => {
+      const repoKey = String(gp.title || '').toLowerCase();
+      const matched = manualProjectList.find(
+        (m) => m.id.toLowerCase() === repoKey || m.title.toLowerCase() === repoKey || (m.displayName || '').toLowerCase() === repoKey,
+      );
+
+      if (!matched) return gp;
+
+      coveredManualIds.add(matched.id.toLowerCase());
+
+      const mergedTech = Array.from(new Set([...(matched.techStack || []), ...(gp.techStack || [])]));
+      const mergedImages = (Array.isArray(matched.images) && matched.images.length > 0)
+        ? matched.images
+        : gp.images && gp.images.length > 0
+          ? gp.images
+          : gp.image
+            ? [gp.image]
+            : [];
+
+      return {
+        ...gp,
+        ...matched,
+        // prefer GitHub numeric stats if present
+        stars: typeof gp.stars === 'number' ? gp.stars : matched.stars,
+        forks: typeof gp.forks === 'number' ? gp.forks : matched.forks,
+        githubUrl: gp.githubUrl || matched.githubUrl,
+        liveUrl: gp.liveUrl || matched.liveUrl,
+        techStack: mergedTech,
+        images: mergedImages,
+        image: matched.image || gp.image || mergedImages[0],
+        source: gp.source || matched.source,
+      };
+    });
+
+    // keep manual projects that were not covered by any GitHub repo
+    const remainingManuals = manualProjectList.filter((m) => !coveredManualIds.has(m.id.toLowerCase()));
+
+    return [...remainingManuals, ...enriched];
+  }, [sortedGitHubProjects, manualProjectList]);
+
+  const allProjects = enrichedGitHubProjects;
   const stats = useMemo(() => getProjectStats(allProjects), [allProjects]);
 
   const filteredProjects = useMemo(() => {
@@ -489,7 +538,7 @@ export function Projects() {
                           className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-background px-4 py-2.5 font-semibold text-white transition-all hover:border-primary/40"
                         >
                           <ExternalLink size={18} />
-                          Live Demo
+                          Live Preview
                         </a>
                       ) : null}
                     </div>
@@ -592,7 +641,6 @@ export function Projects() {
                       <Badge className={selectedProject.visibility === 'Private' ? 'border-amber-500/25 bg-amber-500/10 text-amber-300' : 'border-emerald-500/25 bg-emerald-500/10 text-emerald-300'}>
                         {selectedProject.visibility}
                       </Badge>
-                      {selectedProject.language ? <Badge className="border-white/10 bg-white/5 text-gray-300">{selectedProject.language}</Badge> : null}
                       {selectedProject.lastUpdatedLabel ? <Badge className="border-white/10 bg-white/5 text-gray-300">Updated {selectedProject.lastUpdatedLabel}</Badge> : null}
                     </div>
 
@@ -614,22 +662,9 @@ export function Projects() {
                         This project is private, but screenshots and details are shared for portfolio purposes.
                       </p>
                     )}
-
-                    <div className="grid gap-4 md:grid-cols-2">
-                      {selectedProject.problem ? (
-                        <div className="rounded-2xl border border-white/10 bg-background/70 p-4">
-                          <p className="text-xs font-mono uppercase tracking-[0.22em] text-primary/70">Problem</p>
-                          <p className="mt-2 text-sm leading-7 text-gray-300">{selectedProject.problem}</p>
-                        </div>
-                      ) : null}
-                      {selectedProject.solution ? (
-                        <div className="rounded-2xl border border-white/10 bg-background/70 p-4">
-                          <p className="text-xs font-mono uppercase tracking-[0.22em] text-primary/70">Solution</p>
-                          <p className="mt-2 text-sm leading-7 text-gray-300">{selectedProject.solution}</p>
-                        </div>
-                      ) : null}
-                    </div>
                   </div>
+
+                  {/* Problem & Solution moved below to span both columns */}
 
                   <div className="space-y-5">
                     {selectedProject.features && selectedProject.features.length > 0 ? (
@@ -656,19 +691,6 @@ export function Projects() {
                         ))}
                       </div>
                     </div>
-
-                    {selectedProject.languagesUsed && selectedProject.languagesUsed.length > 0 ? (
-                      <div className="rounded-2xl border border-white/10 bg-background/70 p-5">
-                        <p className="text-xs font-mono uppercase tracking-[0.22em] text-primary/70">Languages used</p>
-                        <div className="mt-3 flex flex-wrap gap-2">
-                          {selectedProject.languagesUsed.map((languageName) => (
-                            <span key={languageName} className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-mono text-gray-300">
-                              {languageName}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                    ) : null}
 
                     <div className="grid gap-4 md:grid-cols-2">
                       <div className="rounded-2xl border border-white/10 bg-background/70 p-5">
@@ -714,7 +736,14 @@ export function Projects() {
                     {selectedProject.learningOutcome ? (
                       <div className="rounded-2xl border border-white/10 bg-background/70 p-5">
                         <p className="text-xs font-mono uppercase tracking-[0.22em] text-primary/70">Learning outcome</p>
-                        <p className="mt-2 text-sm leading-7 text-gray-300">{selectedProject.learningOutcome}</p>
+                        <ul className="mt-3 space-y-2 text-sm leading-7 text-gray-300">
+                          {getLearningOutcomeItems(selectedProject.learningOutcome).map((item) => (
+                            <li key={item} className="flex items-start gap-3">
+                              <span className="mt-2 h-2 w-2 rounded-full bg-primary" />
+                              <span>{item}</span>
+                            </li>
+                          ))}
+                        </ul>
                       </div>
                     ) : null}
 
@@ -739,26 +768,45 @@ export function Projects() {
                           className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-background px-4 py-2.5 font-semibold text-white transition-all hover:border-primary/40"
                         >
                           <ExternalLink size={18} />
-                          Live Demo
+                          Live Preview
                         </a>
                       ) : null}
 
                       {selectedProject.caseStudyUrl ? (
-                        <a
-                          href={selectedProject.caseStudyUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-background px-4 py-2.5 font-semibold text-white transition-all hover:border-primary/40"
-                        >
-                          <ArrowUpRight size={18} />
-                          Case Study
-                        </a>
-                      ) : null}
+                          <a
+                            href={selectedProject.caseStudyUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-background px-4 py-2.5 font-semibold text-white transition-all hover:border-primary/40"
+                          >
+                            <ArrowUpRight size={18} />
+                            Case Study
+                          </a>
+                        ) : null}
+                      </div>
                     </div>
+
+                    {/* Problem & Solution - placed after both columns and stacked vertically */}
+                    <div className="lg:col-span-2">
+                      <div className="grid gap-4 grid-cols-1">
+                        {selectedProject.problem ? (
+                          <div className="w-full rounded-2xl border border-white/10 bg-background/70 p-4">
+                            <p className="text-xs font-mono uppercase tracking-[0.22em] text-primary/70">Problem</p>
+                            <p className="mt-2 text-sm leading-7 text-gray-300">{selectedProject.problem}</p>
+                          </div>
+                        ) : null}
+                        {selectedProject.solution ? (
+                          <div className="w-full rounded-2xl border border-white/10 bg-background/70 p-4">
+                            <p className="text-xs font-mono uppercase tracking-[0.22em] text-primary/70">Solution</p>
+                            <p className="mt-2 text-sm leading-7 text-gray-300">{selectedProject.solution}</p>
+                          </div>
+                        ) : null}
+                      </div>
+                    </div>
+
                   </div>
                 </div>
-              </div>
-            </motion.div>
+              </motion.div>
           </motion.div>
         )}
       </AnimatePresence>
