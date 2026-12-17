@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
+  <rect width="1200" height="675" fill="#080F1F"/>
+  <rect x="48" y="48" width="1104" height="579" rx="24" fill="#0F172A" stroke="#1E293B" stroke-width="2"/>
+  <circle cx="960" cy="180" r="180" fill="#6366F1" fill-opacity="0.14"/>
+  <circle cx="260" cy="520" r="160" fill="#22D3EE" fill-opacity="0.1"/>
+  <text x="100" y="190" fill="#22D3EE" font-family="sans-serif" font-size="16" font-weight="700" letter-spacing="2">KIVRENZA TECHNOLOGIES · CORPORATE PLATFORM</text>
+  <text x="100" y="255" fill="#F8FAFC" font-family="sans-serif" font-size="44" font-weight="700">Static-First Astro + Cloudflare Workers</text>
+  <text x="100" y="310" fill="#94A3B8" font-family="sans-serif" font-size="22">LKR/USD Pricing Calculator · Turnstile Intake · Deterministic-Fallback AI</text>
+  <rect x="100" y="370" width="220" height="56" rx="12" fill="#6366F1"/>
+  <text x="142" y="405" fill="#F8FAFC" font-family="sans-serif" font-size="18" font-weight="600">Production Live</text>
+</svg>

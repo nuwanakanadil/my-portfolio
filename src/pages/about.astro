@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { profile } from '../data/profile';
+---
+
+<BaseLayout title="About" description={`Background, education at SLIIT, and engineering approach of ${profile.name}.`}>
+  <section class="mx-auto max-w-4xl px-4 py-14 sm:px-6">
+    <p class="font-mono text-xs uppercase tracking-wider text-accent">About</p>
+    <h1 class="mt-2 font-display text-4xl font-bold text-ink">Building practical systems, one architecture decision at a time.</h1>
+
+    <div class="mt-8 grid gap-8 md:grid-cols-[0.35fr_0.65fr]">
+      <div>
+        <img
+          src={profile.avatar}
+          alt={profile.name}
+          width="320"
+          height="320"
+          class="w-full rounded-2xl border border-border-subtle object-cover"
+        />
+        <div class="mt-4 rounded-xl border border-border-subtle bg-surface p-4 text-xs text-ink-muted">
+          <p class="font-semibold text-ink">{profile.name}</p>
+          <p class="mt-1">{profile.location}</p>
+          <p class="mt-1 text-accent">{profile.availability.status}</p>
+        </div>
+      </div>
+
+      <div class="space-y-5 text-base leading-relaxed text-ink-muted">
+        <p>
+          I am <strong class="text-ink">{profile.name}</strong>, an undergraduate at the <strong class="text-ink">Sri Lanka Institute of Information Technology (SLIIT)</strong> specializing in Data Science, with a strong hands-on focus on full-stack software engineering and cloud deployment.
+        </p>
+        <p>
+          I learn best by shipping real software: designing relational schemas, implementing authentication and multi-tenant isolation, debugging edge cases, and writing automated tests. Across university capstones and founder-led builds, I have worked with TypeScript, React, Vue, Astro, Laravel, Spring Boot, Node.js, FastAPI, PostgreSQL, MySQL, MongoDB, and Cloudflare Workers.
+        </p>
+        <p>
+          Alongside my studies, I founded <a href="/founder" class="font-medium text-accent hover:underline">{profile.founder.company}</a>—a solo, founder-led venture in Sri Lanka focused on pragmatic web platforms, workflow automation SaaS, and business software.
+        </p>
+        <p>
+          I value clarity over hype: picking the right tool for each problem, disclosing limitations honestly, and building software that remains fast, accessible, and maintainable long after launch.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

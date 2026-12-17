@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { profile } from '../data/profile';
+---
+
+<BaseLayout title="Founder — Kivrenza Technologies" description={profile.founder.summary}>
+  <section class="mx-auto max-w-5xl px-4 py-14 sm:px-6">
+    <p class="font-mono text-xs uppercase tracking-wider text-accent">Entrepreneurship</p>
+    <h1 class="mt-2 font-display text-4xl font-bold text-ink">{profile.founder.company}</h1>
+    <p class="mt-4 max-w-3xl text-base leading-relaxed text-ink-muted">{profile.founder.summary}</p>
+
+    <div class="mt-6 flex flex-wrap gap-3">
+      <a
+        href={profile.founder.website}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="rounded-xl bg-accent px-5 py-2.5 text-sm font-semibold text-slate-950 transition hover:opacity-90"
+      >
+        Visit Official Website ↗
+      </a>
+      <a
+        href="/contact"
+        class="rounded-xl border border-border-subtle bg-surface px-5 py-2.5 text-sm font-semibold text-ink hover:border-accent/50"
+      >
+        Business Inquiries
+      </a>
+    </div>
+
+    <div class="mt-12">
+      <h2 class="font-display text-2xl font-bold text-ink">Engineering Principles</h2>
+      <div class="mt-4 grid gap-4 md:grid-cols-3">
+        {profile.founder.principles.map((p, idx) => (
+          <div class="rounded-2xl border border-border-subtle bg-surface p-5">
+            <span class="font-mono text-xs text-accent">0{idx + 1}</span>
+            <p class="mt-2 text-sm leading-relaxed text-ink-muted">{p}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="mt-12">
+      <h2 class="font-display text-2xl font-bold text-ink">Publicly Shareable Products &amp; Status</h2>
+      <div class="mt-5 grid gap-5 md:grid-cols-3">
+        {profile.founder.products.map((prod) => (
+          <div class="flex flex-col rounded-2xl border border-border-subtle bg-surface p-6">
+            <span class="w-fit rounded-full border border-accent/30 bg-accent/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-accent">
+              {prod.status}
+            </span>
+            <h3 class="mt-3 font-display text-lg font-bold text-ink">{prod.name}</h3>
+            <p class="mt-2 flex-1 text-sm leading-relaxed text-ink-muted">{prod.description}</p>
+            {prod.url ? (
+              <a
+                href={prod.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="mt-4 text-sm font-semibold text-accent hover:underline"
+              >
+                Open Live Site ↗
+              </a>
+            ) : (
+              <span class="mt-4 font-mono text-xs text-ink-muted">Private Development</span>
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

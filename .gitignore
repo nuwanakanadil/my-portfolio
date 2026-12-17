@@ -11,6 +11,9 @@ node_modules
 dist
 dist-ssr
 *.local
+*.zip
+/artifacts
+/.astro
 
 # Editor directories and files
 .vscode/*

@@ -1,0 +1,48 @@
+{
+  "username": "nuwanakanadil",
+  "profileUrl": "https://github.com/nuwanakanadil",
+  "lastSyncedAt": "2026-12-17T08:00:00.000Z",
+  "source": "curated-cache",
+  "repositories": [
+    {
+      "name": "pdf-site",
+      "displayName": "Filey (PDF & Image Utilities)",
+      "description": "Suite of PDF and image utilities combining a Java Spring Boot API, Vite + React frontend, and Python OCR helper.",
+      "language": "TypeScript",
+      "url": "https://github.com/nuwanakanadil/pdf-site",
+      "homepage": "https://filey-pdf-images.vercel.app/",
+      "stars": 0,
+      "updatedAt": "2025-11-15"
+    },
+    {
+      "name": "demo",
+      "displayName": "ReWear (Clothing Swap Platform)",
+      "description": "Community clothing swapping web application built with TypeScript, React, Node.js, Express, and MongoDB.",
+      "language": "TypeScript",
+      "url": "https://github.com/nuwanakanadil/demo",
+      "homepage": "https://rewear-clothing-swap-platform.vercel.app/",
+      "stars": 0,
+      "updatedAt": "2026-03-10"
+    },
+    {
+      "name": "bidmaster",
+      "displayName": "BidMaster (Real-Time Bidding App)",
+      "description": "Full-stack real-time auction platform featuring WebSocket bid updates, user authentication, and admin moderation.",
+      "language": "JavaScript",
+      "url": "https://github.com/nuwanakanadil/bidmaster",
+      "homepage": "",
+      "stars": 0,
+      "updatedAt": "2024-11-20"
+    },
+    {
+      "name": "my-portfolio",
+      "displayName": "Nuwanaka Nadil Portfolio 2.0",
+      "description": "Static-first Astro + React islands engineering portfolio with grounded knowledge assistant, Engineering Lab, and Vercel APIs.",
+      "language": "TypeScript",
+      "url": "https://github.com/nuwanakanadil/my-portfolio",
+      "homepage": "https://www.nuwanakanadil-portfolio.me/",
+      "stars": 0,
+      "updatedAt": "2026-12-17"
+    }
+  ]
+}

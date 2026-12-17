@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { profile } from '../data/profile';
+---
+
+<BaseLayout title="Skills & Capabilities" description="Technical capabilities grouped by software engineering domain.">
+  <section class="mx-auto max-w-5xl px-4 py-14 sm:px-6">
+    <p class="font-mono text-xs uppercase tracking-wider text-accent">Technical Toolkit</p>
+    <h1 class="mt-2 font-display text-4xl font-bold text-ink">Capabilities by Engineering Domain</h1>
+    <p class="mt-3 max-w-2xl text-sm leading-relaxed text-ink-muted">
+      Tools and frameworks I use across academic, personal, and founder-led builds. Technologies are chosen per project based on requirements rather than arbitrary preference.
+    </p>
+
+    <div class="mt-10 grid gap-6 md:grid-cols-2">
+      {profile.skills.map((group) => (
+        <div class="rounded-2xl border border-border-subtle bg-surface p-6">
+          <h2 class="font-display text-xl font-bold text-ink">{group.title}</h2>
+          <p class="mt-2 text-sm text-ink-muted">{group.summary}</p>
+          <div class="mt-4 flex flex-wrap gap-2">
+            {group.items.map((skill) => (
+              <span class="rounded-lg border border-border-subtle bg-bg px-3 py-1.5 font-mono text-xs text-ink">
+                {skill}
+              </span>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,280 @@
+---
+import '../styles/global.css';
+import { profile } from '../data/profile';
+import { projects } from '../data/projects';
+import { CommandPalette } from '../components/islands/CommandPalette';
+import { PortfolioAssistant } from '../components/islands/PortfolioAssistant';
+
+interface Props {
+  title: string;
+  description?: string;
+  canonicalPath?: string;
+  ogType?: 'website' | 'article';
+  jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description = profile.heroSubtitle,
+  canonicalPath = Astro.url.pathname,
+  ogType = 'website',
+  jsonLd,
+  noindex = false,
+} = Astro.props;
+
+const canonicalUrl = new URL(canonicalPath, profile.siteUrl).toString();
+const fullTitle = title.includes(profile.name) ? title : `${title} · ${profile.name}`;
+const currentPath = Astro.url.pathname;
+
+const navLinks = [
+  { href: '/projects', label: 'Projects' },
+  { href: '/about', label: 'About' },
+  { href: '/experience', label: 'Experience' },
+  { href: '/founder', label: 'Founder' },
+  { href: '/lab', label: 'Lab' },
+  { href: '/blog', label: 'Writing' },
+  { href: '/resume', label: 'Résumé' },
+  { href: '/contact', label: 'Contact' },
+];
+
+const paletteProjects = projects.map((p) => ({
+  title: p.title,
+  subtitle: p.subtitle,
+  href: `/projects/${p.slug}`,
+}));
+
+const personJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  url: profile.siteUrl,
+  jobTitle: 'Software Engineering & Data Science Undergraduate, Founder of Kivrenza Technologies',
+  sameAs: [profile.socials.github, profile.socials.linkedin, profile.socials.kivrenza],
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Gampaha',
+    addressCountry: 'LK',
+  },
+};
+
+const structuredData = jsonLd
+  ? Array.isArray(jsonLd)
+    ? [personJsonLd, ...jsonLd]
+    : [personJsonLd, jsonLd]
+  : [personJsonLd];
+---
+
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={`${profile.siteUrl}/my-photo.jpg`} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="alternate" type="application/rss+xml" title={`${profile.name} — Technical Writing`} href="/rss.xml" />
+
+    <script is:inline>
+      (function () {
+        try {
+          const saved = localStorage.getItem('nn_theme') || 'dark';
+          const dark =
+            saved === 'dark' ||
+            (saved === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          document.documentElement.classList.toggle('dark', dark);
+        } catch {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+
+    {structuredData.map((schema) => (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
+  </head>
+  <body class="min-h-screen bg-bg text-ink antialiased selection:bg-accent/25 selection:text-ink">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-slate-950"
+    >
+      Skip to content
+    </a>
+
+    <header class="no-print sticky top-0 z-40 border-b border-border-subtle bg-bg/85 backdrop-blur-md">
+      <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
+        <a href="/" class="group flex items-center gap-2.5 font-display font-bold tracking-tight text-ink">
+          <span class="flex h-9 w-9 items-center justify-center rounded-xl border border-accent/40 bg-surface text-sm font-bold text-accent shadow-xs transition group-hover:border-accent">
+            NN
+          </span>
+          <span class="hidden text-base sm:inline">Nuwanaka Nadil</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden items-center gap-1 lg:flex">
+          {navLinks.map((link) => {
+            const active = currentPath === link.href || (link.href !== '/' && currentPath.startsWith(link.href));
+            return (
+              <a
+                href={link.href}
+                class:list={[
+                  'rounded-lg px-3 py-1.5 text-sm font-medium transition',
+                  active
+                    ? 'bg-accent/15 text-accent'
+                    : 'text-ink-muted hover:bg-surface hover:text-ink',
+                ]}
+              >
+                {link.label}
+              </a>
+            );
+          })}
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            id="open-command-palette"
+            class="hidden items-center gap-2 rounded-lg border border-border-subtle bg-surface px-3 py-1.5 text-xs font-medium text-ink-muted transition hover:border-accent/50 hover:text-ink sm:inline-flex"
+            aria-label="Open command palette"
+          >
+            <span>Search</span>
+            <kbd class="rounded border border-border-subtle bg-bg px-1.5 py-0.5 font-mono text-[10px]">Ctrl K</kbd>
+          </button>
+
+          <button
+            type="button"
+            id="theme-toggle"
+            class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border-subtle bg-surface text-ink-muted transition hover:border-accent/50 hover:text-ink"
+            aria-label="Toggle color theme"
+            title="Switch Light / Dark theme"
+          >
+            <svg class="hidden h-4 w-4 dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+            <svg class="block h-4 w-4 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            id="mobile-menu-toggle"
+            class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border-subtle bg-surface text-ink-muted transition hover:text-ink lg:hidden"
+            aria-expanded="false"
+            aria-controls="mobile-nav"
+            aria-label="Toggle navigation menu"
+          >
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <nav
+        id="mobile-nav"
+        aria-label="Mobile navigation"
+        class="hidden border-t border-border-subtle bg-bg px-4 py-3 lg:hidden"
+      >
+        <div class="grid grid-cols-2 gap-2">
+          {navLinks.map((link) => (
+            <a
+              href={link.href}
+              class="rounded-lg border border-border-subtle bg-surface px-3 py-2 text-sm font-medium text-ink transition hover:border-accent/50"
+            >
+              {link.label}
+            </a>
+          ))}
+        </div>
+      </nav>
+    </header>
+
+    <main id="main-content" class="min-h-[75vh]">
+      <slot />
+    </main>
+
+    <footer class="no-print border-t border-border-subtle bg-bg-subtle/60">
+      <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+        <div class="grid gap-8 md:grid-cols-3">
+          <div>
+            <div class="flex items-center gap-2.5 font-display font-bold text-ink">
+              <span class="flex h-8 w-8 items-center justify-center rounded-lg border border-accent/40 bg-surface text-xs text-accent">NN</span>
+              <span>{profile.name}</span>
+            </div>
+            <p class="mt-3 text-sm leading-relaxed text-ink-muted">
+              Software Engineering &amp; Data Science undergraduate at SLIIT and Founder of Kivrenza Technologies. Based in {profile.location}.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 text-sm">
+            <a href="/projects" class="text-ink-muted hover:text-accent">Projects</a>
+            <a href="/about" class="text-ink-muted hover:text-accent">About</a>
+            <a href="/experience" class="text-ink-muted hover:text-accent">Experience</a>
+            <a href="/skills" class="text-ink-muted hover:text-accent">Skills</a>
+            <a href="/research" class="text-ink-muted hover:text-accent">Research</a>
+            <a href="/lab" class="text-ink-muted hover:text-accent">Engineering Lab</a>
+            <a href="/founder" class="text-ink-muted hover:text-accent">Kivrenza Founder</a>
+            <a href="/uses" class="text-ink-muted hover:text-accent">Uses</a>
+          </div>
+
+          <div class="space-y-2 text-sm">
+            <p class="font-mono text-xs uppercase tracking-wider text-ink-muted">Connect</p>
+            <div class="flex flex-wrap gap-3">
+              <a href={profile.socials.github} target="_blank" rel="noopener noreferrer" class="text-ink-muted hover:text-accent">GitHub</a>
+              <a href={profile.socials.linkedin} target="_blank" rel="noopener noreferrer" class="text-ink-muted hover:text-accent">LinkedIn</a>
+              <a href={profile.socials.kivrenza} target="_blank" rel="noopener noreferrer" class="text-ink-muted hover:text-accent">Kivrenza</a>
+              <a href="/rss.xml" class="text-ink-muted hover:text-accent">RSS</a>
+              <a href="/privacy" class="text-ink-muted hover:text-accent">Privacy</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-border-subtle pt-6 text-xs text-ink-muted">
+          <p>© {new Date().getFullYear()} {profile.name}. Built with Astro, React Islands &amp; Tailwind CSS.</p>
+          <p class="font-mono">Press Ctrl+K / ⌘K for quick navigation</p>
+        </div>
+      </div>
+    </footer>
+
+    <div class="no-print">
+      <CommandPalette client:idle projects={paletteProjects} />
+      <PortfolioAssistant client:idle />
+    </div>
+
+    <script is:inline>
+      (function () {
+        const themeBtn = document.getElementById('theme-toggle');
+        themeBtn?.addEventListener('click', () => {
+          const isDark = document.documentElement.classList.toggle('dark');
+          try {
+            localStorage.setItem('nn_theme', isDark ? 'dark' : 'light');
+          } catch {}
+        });
+
+        const menuBtn = document.getElementById('mobile-menu-toggle');
+        const mobileNav = document.getElementById('mobile-nav');
+        menuBtn?.addEventListener('click', () => {
+          const isHidden = mobileNav?.classList.toggle('hidden');
+          menuBtn.setAttribute('aria-expanded', String(!isHidden));
+        });
+
+        const cmdBtn = document.getElementById('open-command-palette');
+        cmdBtn?.addEventListener('click', () => {
+          window.dispatchEvent(new CustomEvent('nn:open-command-palette'));
+        });
+      })();
+    </script>
+  </body>
+</html>

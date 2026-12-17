@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { profile } from '../data/profile';
+---
+
+<BaseLayout title="Research Interests" description="Verified software engineering and data science research interests.">
+  <section class="mx-auto max-w-4xl px-4 py-14 sm:px-6">
+    <p class="font-mono text-xs uppercase tracking-wider text-accent">Academic &amp; Engineering Inquiry</p>
+    <h1 class="mt-2 font-display text-4xl font-bold text-ink">Research Interests</h1>
+    <p class="mt-3 text-sm leading-relaxed text-ink-muted">
+      Active technical areas explored alongside my B.Sc. (Hons) Data Science specialization at SLIIT. Items below represent ongoing technical explorations and interests—not peer-reviewed publications.
+    </p>
+
+    <div class="mt-8 space-y-5">
+      {profile.research.map((topic) => (
+        <article class="rounded-2xl border border-border-subtle bg-surface p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="font-display text-xl font-bold text-ink">{topic.title}</h2>
+            <span class="rounded-full border border-accent/30 bg-accent/10 px-3 py-0.5 font-mono text-xs text-accent">
+              {topic.status}
+            </span>
+          </div>
+          <p class="mt-3 text-sm leading-relaxed text-ink-muted">{topic.summary}</p>
+          <div class="mt-4 flex flex-wrap gap-2">
+            {topic.areas.map((a) => (
+              <span class="rounded-md bg-bg px-2.5 py-1 font-mono text-xs text-ink-muted">{a}</span>
+            ))}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

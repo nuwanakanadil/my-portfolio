@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
+  <rect width="1200" height="675" fill="#090C14"/>
+  <rect x="40" y="40" width="1120" height="595" rx="24" fill="#101827" stroke="#1E293B" stroke-width="2"/>
+  <rect x="80" y="96" width="240" height="480" rx="16" fill="#0B1120" stroke="#1E293B"/>
+  <rect x="350" y="96" width="770" height="120" rx="16" fill="#131E30" stroke="#38BDF8" stroke-opacity="0.35"/>
+  <rect x="350" y="246" width="240" height="150" rx="14" fill="#131E30" stroke="#1E293B"/>
+  <rect x="615" y="246" width="240" height="150" rx="14" fill="#131E30" stroke="#1E293B"/>
+  <rect x="880" y="246" width="240" height="150" rx="14" fill="#131E30" stroke="#818CF8" stroke-opacity="0.4"/>
+  <rect x="350" y="426" width="770" height="150" rx="14" fill="#0B1120" stroke="#1E293B"/>
+  <text x="382" y="148" fill="#38BDF8" font-family="sans-serif" font-size="16" font-weight="700" letter-spacing="2">KIVRENZA FLOW · CONCEPTUAL ARCHITECTURE PREVIEW</text>
+  <text x="382" y="186" fill="#F8FAFC" font-family="sans-serif" font-size="28" font-weight="700">Multi-Tenant Workflow &amp; Approval Automation</text>
+  <text x="382" y="304" fill="#94A3B8" font-family="sans-serif" font-size="15">Conditional Routing</text>
+  <text x="382" y="340" fill="#F8FAFC" font-family="sans-serif" font-size="24" font-weight="700">Threshold Rules</text>
+  <text x="647" y="304" fill="#94A3B8" font-family="sans-serif" font-size="15">Auth Boundary</text>
+  <text x="647" y="340" fill="#F8FAFC" font-family="sans-serif" font-size="24" font-weight="700">Firebase + D1</text>
+  <text x="912" y="304" fill="#94A3B8" font-family="sans-serif" font-size="15">Audit Trail</text>
+  <text x="912" y="340" fill="#38BDF8" font-family="sans-serif" font-size="24" font-weight="700">Immutable Log</text>
+</svg>
