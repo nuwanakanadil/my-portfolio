@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { EngineeringLab } from '../components/islands/EngineeringLab';
+---
+
+<BaseLayout title="Engineering Lab" description="Interactive client-side engineering demonstrations: Sorting Visualizer, Synthetic OLS Linear Regression, and safe Developer Terminal.">
+  <section class="mx-auto max-w-5xl px-4 py-14 sm:px-6">
+    <p class="font-mono text-xs uppercase tracking-wider text-accent">Interactive Experiments</p>
+    <h1 class="mt-2 font-display text-4xl font-bold text-ink">Engineering Lab</h1>
+    <p class="mt-3 max-w-2xl text-sm leading-relaxed text-ink-muted">
+      Lightweight client-side demonstrations hydrated only on this route so the rest of the portfolio stays fast. All datasets shown here are deterministic synthetic examples.
+    </p>
+
+    <div class="mt-8">
+      <EngineeringLab client:visible />
+    </div>
+  </section>
+</BaseLayout>
