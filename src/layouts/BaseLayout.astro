@@ -49,7 +49,7 @@ const personJsonLd = {
   '@type': 'Person',
   name: profile.name,
   url: profile.siteUrl,
-  jobTitle: 'Software Engineering & Data Science Undergraduate, Founder of Kivrenza Technologies',
+  jobTitle: 'Software Engineering Undergraduate & Full-Stack Developer',
   sameAs: [profile.socials.github, profile.socials.linkedin, profile.socials.kivrenza],
   address: {
     '@type': 'PostalAddress',
@@ -108,7 +108,7 @@ const structuredData = jsonLd
   <body class="min-h-screen bg-bg text-ink antialiased selection:bg-accent/25 selection:text-ink">
     <a
       href="#main-content"
-      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-slate-950"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-neutral-950"
     >
       Skip to content
     </a>
@@ -116,9 +116,13 @@ const structuredData = jsonLd
     <header class="no-print sticky top-0 z-40 border-b border-border-subtle bg-bg/85 backdrop-blur-md">
       <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
         <a href="/" class="group flex items-center gap-2.5 font-display font-bold tracking-tight text-ink">
-          <span class="flex h-9 w-9 items-center justify-center rounded-xl border border-accent/40 bg-surface text-sm font-bold text-accent shadow-xs transition group-hover:border-accent">
-            NN
-          </span>
+          <img
+            src={profile.brandLogo}
+            alt="Nuwanaka Nadil logo"
+            width="36"
+            height="36"
+            class="h-9 w-9 rounded-full border border-accent/50 bg-black object-cover shadow-xs transition group-hover:border-accent"
+          />
           <span class="hidden text-base sm:inline">Nuwanaka Nadil</span>
         </a>
 
@@ -210,11 +214,17 @@ const structuredData = jsonLd
         <div class="grid gap-8 md:grid-cols-3">
           <div>
             <div class="flex items-center gap-2.5 font-display font-bold text-ink">
-              <span class="flex h-8 w-8 items-center justify-center rounded-lg border border-accent/40 bg-surface text-xs text-accent">NN</span>
+              <img
+                src={profile.brandLogo}
+                alt="Nuwanaka Nadil logo"
+                width="32"
+                height="32"
+                class="h-8 w-8 rounded-full border border-accent/50 bg-black object-cover"
+              />
               <span>{profile.name}</span>
             </div>
             <p class="mt-3 text-sm leading-relaxed text-ink-muted">
-              Software Engineering &amp; Data Science undergraduate at SLIIT and Founder of Kivrenza Technologies. Based in {profile.location}.
+              Software Engineering undergraduate at SLIIT &amp; Full-Stack Developer (Intern at AshkaNet IT Solutions). Based in {profile.location}.
             </p>
           </div>
 

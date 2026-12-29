@@ -11,9 +11,9 @@ interface ChatMessage {
 
 const SUGGESTIONS = [
   'Tell me about Nuwanaka.',
-  'What is MealMatrix?',
-  'What is Kivrenza Technologies?',
-  'Which projects show backend engineering?',
+  'What is his internship experience?',
+  'What is MediConnect?',
+  'Tell me about Wellness Pro.',
   'Where can I view his résumé?',
 ];
 
@@ -150,7 +150,7 @@ export function PortfolioAssistant() {
             />
             <button
               type="submit"
-              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-accent text-slate-950 transition hover:opacity-90"
+              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-accent text-neutral-950 transition hover:opacity-90"
               aria-label="Send question"
             >
               <Send className="h-4 w-4" />

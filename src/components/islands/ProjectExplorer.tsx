@@ -5,6 +5,7 @@ import type { ProjectCaseStudy, ProjectCategory } from '../../data/projects';
 const CATEGORIES: Array<'All' | ProjectCategory> = [
   'All',
   'Full-Stack',
+  'Mobile App',
   'SaaS & Cloud',
   'Web App',
   'AI & Tooling',
@@ -76,7 +77,7 @@ export function ProjectExplorer({ items }: { items: ProjectCaseStudy[] }) {
               onClick={() => setCategory(cat)}
               className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
                 category === cat
-                  ? 'bg-accent text-slate-950'
+                  ? 'bg-accent text-neutral-950'
                   : 'border border-border-subtle bg-bg text-ink-muted hover:text-ink'
               }`}
             >
@@ -97,7 +98,7 @@ export function ProjectExplorer({ items }: { items: ProjectCaseStudy[] }) {
               setCategory('All');
               setTechFilter('All');
             }}
-            className="mt-4 rounded-xl bg-accent px-4 py-2 text-xs font-semibold text-slate-950"
+            className="mt-4 rounded-xl bg-accent px-4 py-2 text-xs font-semibold text-neutral-950"
           >
             Reset Filters
           </button>

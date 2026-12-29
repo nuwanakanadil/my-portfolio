@@ -2,6 +2,7 @@ export type ProjectCategory =
   | 'Full-Stack'
   | 'SaaS & Cloud'
   | 'Web App'
+  | 'Mobile App'
   | 'AI & Tooling';
 
 export type ProjectStatus =
@@ -38,6 +39,218 @@ export interface ProjectCaseStudy {
 
 export const projects: ProjectCaseStudy[] = [
   {
+    slug: 'rewear',
+    title: 'ReWear',
+    subtitle: 'Full-Stack Apparel Swapping Platform',
+    category: 'Full-Stack',
+    projectType: 'Academic Group Project',
+    status: 'Completed',
+    year: '2026',
+    featured: true,
+    visibility: 'Public',
+    summary:
+      'A full-stack apparel swapping platform for listing, browsing, and exchanging clothing, complete with swap requests, reviews, notifications, real-time communication, and administration functionality.',
+    problem:
+      'Encouraging sustainable clothing reuse requires a structured, trustworthy digital exchange platform with verified accounts, clear swap workflows, and moderation tools rather than informal social media threads.',
+    solution:
+      'Built a React + TypeScript frontend backed by Node.js, Express.js, MongoDB, and Mongoose with registration, email verification, JWT authentication, protected routes, Cloudinary image storage, and real-time communication.',
+    myContribution:
+      'Developed full-stack listing, browsing, swap request, review, notification, and administration features along with email verification, JWT protected routes, and Cloudinary media integration.',
+    architecture:
+      'React TypeScript SPA communicating with RESTful Node.js/Express.js APIs, MongoDB via Mongoose ODM, Cloudinary image hosting, and real-time communication channels.',
+    securityNotes:
+      'Email verification on registration, JWT-based authentication, protected frontend/backend routes, and role-scoped administration controls.',
+    testingApproach:
+      'Verified registration, email verification, listing uploads, swap request lifecycle, reviews, notifications, and responsive layouts across devices.',
+    lessonsLearned: [
+      'Combining email verification with JWT-protected routes builds trust in peer-to-peer exchange marketplaces.',
+      'Offloading apparel photo uploads to Cloudinary keeps backend APIs lightweight and fast.',
+    ],
+    techStack: ['React', 'TypeScript', 'Node.js', 'Express.js', 'MongoDB', 'Mongoose', 'JWT', 'Cloudinary'],
+    features: [
+      'Listing, browsing, and exchanging clothing with structured swap requests',
+      'User registration, email verification, JWT authentication, and protected routes',
+      'Reviews, notifications, real-time communication, and admin management',
+      'Cloudinary image storage for apparel listings',
+    ],
+    coverImage: '/projects/demo/1.png',
+    gallery: ['/projects/demo/1.png', '/projects/demo/2.png', '/projects/demo/3.png', '/projects/demo/4.png'],
+    githubUrl: 'https://github.com/nuwanakanadil/demo',
+    liveUrl: 'https://rewear-clothing-swap-platform.vercel.app/',
+  },
+  {
+    slug: 'mediconnect',
+    title: 'MediConnect',
+    subtitle: 'Microservices-Based Telemedicine Platform',
+    category: 'Full-Stack',
+    projectType: 'Academic Group Project',
+    status: 'Completed',
+    year: '2026',
+    featured: true,
+    visibility: 'Private',
+    summary:
+      'A microservices-based telemedicine platform built in a four-member team with role-based patient, doctor, and administrator dashboards, backend microservices, and AI symptom prediction.',
+    problem:
+      'Patients often face fragmented appointment booking, scattered medical workflows, and limited access to remote consultations and early symptom guidance.',
+    solution:
+      'Designed backend microservices and REST APIs using Spring Boot (Java) and FastAPI (Python) with an Angular + TypeScript frontend, JWT authentication, MongoDB persistence, Docker support, and Kubernetes deployment configuration.',
+    myContribution:
+      'Collaborated in a four-member team to design backend microservices and REST APIs for authentication, patient and doctor management, appointments, telemedicine, payments, notifications, and AI symptom prediction, plus Docker and Kubernetes setup.',
+    architecture:
+      'Angular TypeScript SPA integrated with polyglot Spring Boot and FastAPI microservices backed by MongoDB, containerized with Docker and deployed via Kubernetes manifests.',
+    securityNotes:
+      'JWT-based authentication, strict role-based access control across Patient, Doctor, and Administrator dashboards, and verified doctor onboarding.',
+    testingApproach:
+      'End-to-end verification across appointment scheduling, telemedicine sessions, payments, notifications, AI symptom prediction, and containerized startup.',
+    lessonsLearned: [
+      'Explicit REST API contracts between Spring Boot and FastAPI services keep multi-language microservices cohesive.',
+      'Docker and Kubernetes configurations make multi-service healthcare systems reproducible across environments.',
+    ],
+    techStack: ['Angular', 'TypeScript', 'Spring Boot', 'Java', 'FastAPI', 'Python', 'MongoDB', 'Docker', 'Kubernetes'],
+    features: [
+      'Role-based patient, doctor, and administrator dashboards',
+      'Microservices for auth, patient/doctor management, appointments, telemedicine, payments, and notifications',
+      'FastAPI-powered AI symptom prediction service',
+      'JWT authentication, MongoDB persistence, Docker, and Kubernetes deployment configuration',
+    ],
+    coverImage: '/projects/mediconnect/1.png',
+    gallery: [
+      '/projects/mediconnect/1.png',
+      '/projects/mediconnect/2.png',
+      '/projects/mediconnect/3.png',
+      '/projects/mediconnect/4.png',
+      '/projects/mediconnect/5.png',
+      '/projects/mediconnect/6.png',
+    ],
+  },
+  {
+    slug: 'filey',
+    title: 'Filey',
+    subtitle: 'Document & Image Processing Platform',
+    category: 'AI & Tooling',
+    projectType: 'Personal Project',
+    status: 'Completed',
+    year: '2025',
+    featured: true,
+    visibility: 'Public',
+    summary:
+      'A document and image processing platform for PDF merging, splitting, compression, and image-to-PDF, PDF-to-DOCX, and PDF-to-PowerPoint conversion.',
+    problem:
+      'Everyday document tasks such as merging, splitting, compressing, and converting PDFs are frequently scattered across slow, ad-heavy online tools.',
+    solution:
+      'Built Spring Boot REST APIs in Java and integrated a React frontend focused on reliable binary file handling and fast document processing performance.',
+    myContribution:
+      'Designed and developed the complete platform end-to-end — Spring Boot REST APIs, document conversion pipelines, and the React user interface.',
+    architecture:
+      'React frontend deployed on Vercel communicating with Java Spring Boot REST APIs engineered for reliable file uploads, transformations, and downloads.',
+    securityNotes:
+      'File-type validation, bounded payload handling, and transient processing without permanent storage of user documents.',
+    testingApproach:
+      'Verified PDF merging, splitting, compression, image-to-PDF, PDF-to-DOCX, and PDF-to-PowerPoint conversion across varied sample documents.',
+    lessonsLearned: [
+      'Reliable binary file handling requires strict MIME checks, stream cleanup, and clear user feedback.',
+      'Optimizing server-side document pipelines directly improves conversion throughput and stability.',
+    ],
+    techStack: ['React', 'Spring Boot', 'Java', 'REST APIs'],
+    features: [
+      'PDF merging, splitting, and compression',
+      'Image-to-PDF, PDF-to-DOCX, and PDF-to-PowerPoint conversion',
+      'Spring Boot REST APIs engineered for reliable file handling',
+      'Clean React frontend with responsive processing feedback',
+    ],
+    coverImage: '/projects/pdf-site/1.png',
+    gallery: [
+      '/projects/pdf-site/1.png',
+      '/projects/pdf-site/2.png',
+      '/projects/pdf-site/3.png',
+      '/projects/pdf-site/4.png',
+    ],
+    githubUrl: 'https://github.com/nuwanakanadil/pdf-site',
+    liveUrl: 'https://filey-pdf-images.vercel.app/',
+  },
+  {
+    slug: 'mealmatrix',
+    title: 'MealMatrix',
+    subtitle: 'Smart Canteen Management System',
+    category: 'Full-Stack',
+    projectType: 'Academic Group Project',
+    status: 'Completed',
+    year: '2025',
+    featured: true,
+    visibility: 'Private',
+    summary:
+      'A smart canteen management system built with Next.js featuring System Administrator and Sales & Promotions modules for menu management, inventory control, promotions, and sales analytics.',
+    problem:
+      'University canteens relied on manual queues and disconnected spreadsheets, causing peak-hour bottlenecks, stock discrepancies, and limited visibility into sales performance.',
+    solution:
+      'Implemented role-based access and full frontend-backend integration in Next.js for menu management, inventory tracking, promotional campaigns, and sales analytics dashboards.',
+    myContribution:
+      'Developed System Administrator and Sales & Promotions functionality, including menu management, inventory control, promotions, sales analytics, and role-based access workflows.',
+    architecture:
+      'Next.js full-stack web application with role-based access control, REST APIs, real-time order updates, and analytics reporting for canteen operations.',
+    securityNotes:
+      'Role-based access control separating System Administrators, staff, and student users with validated operational workflows.',
+    testingApproach:
+      'Functional end-to-end verification of menu updates, inventory adjustments, promotional rules, role permissions, and sales analytics.',
+    lessonsLearned: [
+      'Clear role-based workflows streamline daily operations for both canteen administrators and customers.',
+      'Integrating inventory control directly with menu and promotion states prevents overselling during peak hours.',
+    ],
+    techStack: ['Next.js', 'React', 'Node.js', 'Express.js', 'MongoDB', 'Socket.IO'],
+    features: [
+      'System Administrator module for menu management and inventory control',
+      'Sales & Promotions module with campaign management and sales analytics',
+      'Role-based access control and frontend-backend integration',
+      'Streamlined digital canteen ordering and management workflows',
+    ],
+    coverImage: '/projects/2ys2/0.png',
+    gallery: [
+      '/projects/2ys2/0.png',
+      '/projects/2ys2/1.jpg',
+      '/projects/2ys2/2.jpg',
+      '/projects/2ys2/3.jpg',
+      '/projects/2ys2/4.jpg',
+    ],
+  },
+  {
+    slug: 'wellness-pro',
+    title: 'Wellness Pro',
+    subtitle: 'Mobile Wellness Application',
+    category: 'Mobile App',
+    projectType: 'Personal Project',
+    status: 'Completed',
+    year: '2025',
+    featured: false,
+    visibility: 'Private',
+    summary:
+      'An independently developed Kotlin mobile wellness application featuring habit tracking, hydration reminders, task management, and calming music suggestions.',
+    problem:
+      'Users juggling study and work schedules often struggle to maintain daily hydration, positive habits, and stress-relief routines across separate apps.',
+    solution:
+      'Built a cohesive Android mobile application in Kotlin combining habit tracking, scheduled hydration reminders, task management, and calming music suggestions with local persistence.',
+    myContribution:
+      'Independently handled the complete mobile development lifecycle — UI design, Kotlin implementation, scheduled notifications, and local data storage.',
+    architecture:
+      'Native Android application written in Kotlin with structured UI components, notification scheduling for hydration reminders, and persistent on-device storage.',
+    securityNotes:
+      'Privacy-friendly local data storage keeping personal wellness habits and daily tasks on-device.',
+    testingApproach:
+      'Tested habit creation, daily check-ins, reminder notification triggers, task state persistence, and responsive layouts across Android screen sizes.',
+    lessonsLearned: [
+      'Owning the entire mobile lifecycle from UI design to notifications reinforces user-centered engineering.',
+      'Reliable background reminder scheduling is critical for daily habit and hydration apps.',
+    ],
+    techStack: ['Kotlin', 'Android', 'Mobile Development', 'Notifications', 'Local Storage'],
+    features: [
+      'Daily habit tracking and progress monitoring',
+      'Scheduled hydration reminders via mobile notifications',
+      'Integrated personal task management',
+      'Calming music suggestions for focus and relaxation',
+    ],
+    coverImage: '/projects/portfolio-wellness-pro.svg',
+    gallery: [],
+  },
+  {
     slug: 'kivrenza-flow',
     title: 'Kivrenza Flow',
     subtitle: 'Multi-tenant business workflow and approval automation SaaS',
@@ -45,7 +258,7 @@ export const projects: ProjectCaseStudy[] = [
     projectType: 'Founder Product',
     status: 'Public Preview',
     year: '2026',
-    featured: true,
+    featured: false,
     visibility: 'Private',
     summary:
       'A multi-tenant workflow and approval automation platform built under Kivrenza Technologies to replace scattered email, spreadsheet, and messaging-based company approvals.',
@@ -77,218 +290,9 @@ export const projects: ProjectCaseStudy[] = [
     liveUrl: 'https://kivrenza-flow.kivrenza.workers.dev/',
   },
   {
-    slug: 'mediconnect',
-    title: 'MediConnect',
-    subtitle: 'Role-based doctor channeling and telemedicine microservices platform',
-    category: 'Full-Stack',
-    projectType: 'Academic Group Project',
-    status: 'Completed',
-    year: '2026',
-    featured: true,
-    visibility: 'Private',
-    summary:
-      'A multi-service healthcare channeling and telemedicine platform connecting patients, doctors, and administrators through authenticated web dashboards and an AI symptom-checking service.',
-    problem:
-      'Patients often deal with manual appointment booking, scattered medical records, and limited visibility into doctor availability or remote consultation workflows.',
-    solution:
-      'Architected a role-based platform using Angular + TypeScript on the frontend with Spring Boot (Java) and FastAPI (Python) backend services, MongoDB persistence, JWT authorization, and containerized deployment configuration.',
-    myContribution:
-      'Contributed to full-stack service architecture, REST API integration across microservices, role-based workflow implementation, and containerization setup as part of the SLIIT academic team.',
-    architecture:
-      'Angular SPA communicating over REST APIs with modular Spring Boot and FastAPI services backed by MongoDB, packaged with Docker and Kubernetes manifests.',
-    securityNotes:
-      'JWT-based authentication, strict role separation across Patient, Doctor, and Admin dashboards, and doctor verification workflows.',
-    testingApproach:
-      'End-to-end manual workflow verification across booking, schedule management, prescription tracking, and payment status flows.',
-    lessonsLearned: [
-      'Explicit API contracts between Java and Python services prevent integration drift in multi-language teams.',
-      'Healthcare workflows require strict role boundaries and clear auditability for prescriptions and verification states.',
-    ],
-    techStack: ['Angular', 'TypeScript', 'Tailwind CSS', 'Java', 'Spring Boot', 'Python', 'FastAPI', 'MongoDB', 'JWT', 'Docker'],
-    features: [
-      'Patient, doctor, and admin role-based dashboards',
-      'Doctor search, availability schedules, and appointment booking',
-      'Telemedicine consultation and prescription/record management',
-      'Doctor verification workflow and symptom-checking service integration',
-    ],
-    coverImage: '/projects/mediconnect/1.png',
-    gallery: [
-      '/projects/mediconnect/1.png',
-      '/projects/mediconnect/2.png',
-      '/projects/mediconnect/3.png',
-      '/projects/mediconnect/4.png',
-      '/projects/mediconnect/5.png',
-      '/projects/mediconnect/6.png',
-    ],
-  },
-  {
-    slug: 'mealmatrix',
-    title: 'MealMatrix',
-    subtitle: 'Smart university canteen management and real-time food ordering system',
-    category: 'Full-Stack',
-    projectType: 'Academic Group Project',
-    status: 'Completed',
-    year: '2025',
-    featured: true,
-    visibility: 'Private',
-    summary:
-      'A full-stack university canteen digitization platform enabling students to browse menus by location, order ahead, and receive real-time order status updates while staff manage menus and promotions.',
-    problem:
-      'University canteens relied on manual queues and paper ordering, resulting in peak-hour congestion, inventory mismatches, and poor demand visibility.',
-    solution:
-      'Built a Next.js + React frontend with a Node.js/Express + MongoDB backend, Socket.IO real-time status notifications, and a Python/Flask/PyTorch service component.',
-    myContribution:
-      'Built administrative and promotional management workflows alongside full-stack API integration and real-time order tracking features within the SLIIT university project team.',
-    architecture:
-      'Next.js web application connected to Express REST APIs, Socket.IO event channels for live order updates, MongoDB collections, and an auxiliary Python/Flask service.',
-    securityNotes:
-      'Role-separated customer, admin, and operational views with validated order state transitions and isolated mock payment flows.',
-    testingApproach:
-      'Functional end-to-end testing of menu browsing, order-ahead scheduling, live status broadcasts, and admin catalog updates.',
-    lessonsLearned: [
-      'Real-time WebSocket state synchronization requires clean fallback polling and idempotent order status transitions.',
-      'Designing mobile-friendly ordering flows is essential for student-facing campus applications.',
-    ],
-    techStack: ['Next.js', 'React', 'Node.js', 'Express', 'MongoDB', 'Socket.IO', 'Python', 'Flask', 'PyTorch'],
-    features: [
-      'Location-aware canteen menu browsing and filtering',
-      'Order-ahead scheduling and digital receipts',
-      'Real-time order status updates via Socket.IO',
-      'Admin dashboard for menu, promotions, and inventory control',
-    ],
-    coverImage: '/projects/2ys2/0.png',
-    gallery: [
-      '/projects/2ys2/0.png',
-      '/projects/2ys2/1.jpg',
-      '/projects/2ys2/2.jpg',
-      '/projects/2ys2/3.jpg',
-      '/projects/2ys2/4.jpg',
-    ],
-  },
-  {
-    slug: 'filey',
-    title: 'Filey',
-    subtitle: 'Browser-accessible PDF, image processing, and OCR utility suite',
-    category: 'AI & Tooling',
-    projectType: 'Personal Project',
-    status: 'Completed',
-    year: '2025',
-    featured: true,
-    visibility: 'Public',
-    summary:
-      'A self-directed suite of PDF and image utilities combining compression, merging, page management, format conversion, passport-photo formatting, and OCR support.',
-    problem:
-      'Everyday document tasks like compressing PDFs, merging pages, resizing images, and running OCR are often scattered across ad-heavy third-party sites.',
-    solution:
-      'Engineered a Vite + React frontend paired with a Java Spring Boot processing API and a lightweight Python OCR helper service.',
-    myContribution:
-      'Sole designer and developer — built the React UI, Spring Boot document endpoints, and Python OCR helper integration.',
-    architecture:
-      'React frontend deployed on Vercel communicating with Spring Boot file-processing controllers and a Python OCR worker service.',
-    securityNotes:
-      'File-type validation, bounded payload handling, and transient processing without permanent storage of user documents.',
-    testingApproach:
-      'Verified PDF merge, split/reorder, compression, image resizing, and OCR extraction against representative sample documents.',
-    lessonsLearned: [
-      'Handling binary uploads reliably requires clear MIME validation, streaming cleanup, and responsive progress feedback.',
-      'Splitting OCR into a lightweight Python helper keeps the Java backend focused and maintainable.',
-    ],
-    techStack: ['Java', 'Spring Boot', 'React', 'Vite', 'TypeScript', 'Python'],
-    features: [
-      'PDF compression, merging, and page rotation/extraction',
-      'PDF to DOCX/PPTX conversion endpoints',
-      'Image resizing, conversion, and passport photo formatting',
-      'Python-backed OCR text extraction helper',
-    ],
-    coverImage: '/projects/pdf-site/1.png',
-    gallery: [
-      '/projects/pdf-site/1.png',
-      '/projects/pdf-site/2.png',
-      '/projects/pdf-site/3.png',
-      '/projects/pdf-site/4.png',
-    ],
-    githubUrl: 'https://github.com/nuwanakanadil/pdf-site',
-    liveUrl: 'https://filey-pdf-images.vercel.app/',
-  },
-  {
-    slug: 'rewear',
-    title: 'ReWear',
-    subtitle: 'Community clothing-swap web platform for sustainable reuse',
-    category: 'Web App',
-    projectType: 'Academic Group Project',
-    status: 'Completed',
-    year: '2026',
-    featured: false,
-    visibility: 'Public',
-    summary:
-      'A community-focused clothing exchange web platform enabling users to list gently used apparel and coordinate peer-to-peer swaps to reduce textile waste.',
-    problem:
-      'Encouraging sustainable clothing reuse requires an approachable, structured digital exchange flow rather than informal social media threads.',
-    solution:
-      'Built a TypeScript + React frontend backed by Node.js, Express, and MongoDB for item listings, browsing, and structured swap workflows.',
-    myContribution:
-      'Implemented full-stack TypeScript/React components, Express API endpoints, and MongoDB item exchange schemas.',
-    architecture:
-      'React TypeScript SPA deployed on Vercel backed by RESTful Express endpoints and MongoDB document storage.',
-    securityNotes:
-      'Authenticated user sessions, input validation on listing uploads, and owner-scoped listing updates.',
-    testingApproach:
-      'Verified listing creation, swap proposal flows, and responsive layouts across desktop and mobile viewports.',
-    lessonsLearned: [
-      'Clear item categorization and concise status states reduce friction in peer-to-peer marketplaces.',
-    ],
-    techStack: ['TypeScript', 'React', 'Node.js', 'Express', 'MongoDB'],
-    features: [
-      'Browse and filter community clothing listings',
-      'Create and manage personal swap listings',
-      'Structured peer-to-peer exchange flow',
-    ],
-    coverImage: '/projects/demo/1.png',
-    gallery: ['/projects/demo/1.png', '/projects/demo/2.png', '/projects/demo/3.png', '/projects/demo/4.png'],
-    githubUrl: 'https://github.com/nuwanakanadil/demo',
-    liveUrl: 'https://rewear-clothing-swap-platform.vercel.app/',
-  },
-  {
-    slug: 'bidmaster',
-    title: 'BidMaster',
-    subtitle: 'Real-time online auction and bidding platform',
-    category: 'Full-Stack',
-    projectType: 'Academic Group Project',
-    status: 'Completed',
-    year: '2024',
-    featured: false,
-    visibility: 'Public',
-    summary:
-      'An academic full-stack auction platform supporting user registration, item listings, real-time bid broadcasts via WebSockets, bid history, and an admin panel.',
-    problem:
-      'Concurrent auction bidding requires consistent state updates so multiple bidders see the latest highest bid in real time without manual page refreshes.',
-    solution:
-      'Combined an HTML/CSS/JavaScript frontend with a Node.js + Express backend, WebSocket real-time updates, and MongoDB persistence.',
-    myContribution:
-      'Worked on backend bidding logic, real-time WebSocket updates, and database persistence for items and bid history.',
-    architecture:
-      'Express HTTP + WebSocket server coordinating live bid events and persisting validated bids into MongoDB.',
-    securityNotes:
-      'Server-side bid validation ensuring new bids exceed current highest amounts and authenticated user attribution.',
-    testingApproach:
-      'Tested concurrent multi-browser bidding sessions, authentication, and admin item moderation.',
-    lessonsLearned: [
-      'Real-time applications must always treat the server database—never client state—as the source of truth for bid ordering.',
-    ],
-    techStack: ['Node.js', 'Express', 'WebSockets', 'MongoDB', 'JavaScript', 'HTML', 'CSS'],
-    features: [
-      'User registration and authentication',
-      'Live WebSocket bid updates and bid history tracking',
-      'Admin panel for managing auction items and users',
-    ],
-    coverImage: '/projects/bidmaster/1.jpg',
-    gallery: ['/projects/bidmaster/1.jpg', '/projects/bidmaster/2.jpg', '/projects/bidmaster/3.jpg'],
-    githubUrl: 'https://github.com/nuwanakanadil/bidmaster',
-  },
-  {
     slug: 'trip-vista',
     title: 'TripVista',
-    subtitle: 'Java MVC online tour guide and booking web application',
+    subtitle: 'Java Web Application for Tour Guide & Booking Management',
     category: 'Full-Stack',
     projectType: 'Academic Group Project',
     status: 'Completed',
@@ -296,30 +300,67 @@ export const projects: ProjectCaseStudy[] = [
     featured: false,
     visibility: 'Private',
     summary:
-      'A Java MVC web platform for exploring tour packages, viewing destination maps via Google Maps API, registering tour guides, and managing trip bookings.',
+      'A Java MVC web application for tour booking and administration, featuring tour package catalogs, Google Maps destination views, and tour guide assignment logic.',
     problem:
       'Tour packages, guide assignments, and customer bookings needed a single structured web system instead of disconnected manual records.',
     solution:
-      'Implemented a Java Servlets + JSP MVC application backed by MySQL and Apache Tomcat with user authentication, package management, and Google Maps integration.',
+      'Implemented administration and booking modules in a Java Servlets + JSP MVC web application backed by MySQL and Apache Tomcat, including tour guide assignment logic.',
     myContribution:
-      'Developed Java Servlet controllers, MySQL DAO queries, and JSP views within the SLIIT undergraduate group project.',
+      'Developed administration and booking modules for the Java web application, including tour guide assignment logic, MySQL DAO queries, and JSP views.',
     architecture:
       'Classic three-tier Java MVC (JSP views, Servlet controllers, JDBC/MySQL data access layer) deployed on Apache Tomcat.',
     securityNotes:
       'Prepared JDBC statements to prevent SQL injection and session-based authentication for admin vs traveler roles.',
     testingApproach:
-      'Verified package CRUD, guide registration, map rendering, and booking flows locally on Apache Tomcat + MySQL.',
+      'Verified booking workflows, tour guide assignment logic, package CRUD, and map rendering on Apache Tomcat + MySQL.',
     lessonsLearned: [
       'Building without modern meta-frameworks deepens understanding of raw HTTP sessions, servlets, and SQL transaction handling.',
     ],
     techStack: ['Java', 'JSP', 'Servlets', 'MVC', 'MySQL', 'Apache Tomcat', 'Google Maps API'],
     features: [
-      'User authentication and saved favorites',
+      'Administration and booking modules with tour guide assignment logic',
       'Tour package catalog with Google Maps destination views',
-      'Tour guide registration, assignment, and admin management',
+      'User authentication and saved favorites',
     ],
     coverImage: '/projects/trip-vista/1.jpg',
     gallery: ['/projects/trip-vista/1.jpg', '/projects/trip-vista/2.jpg', '/projects/trip-vista/3.jpg'],
+  },
+  {
+    slug: 'bidmaster',
+    title: 'BitMaster',
+    subtitle: 'Real-Time Online Bidding & Auction Management Platform',
+    category: 'Full-Stack',
+    projectType: 'Academic Group Project',
+    status: 'Completed',
+    year: '2024',
+    featured: false,
+    visibility: 'Public',
+    summary:
+      'A full-stack auction platform featuring real-time bidding, automatic highest-bid detection, and administration functionality for product and auction management.',
+    problem:
+      'Concurrent auction bidding requires consistent state updates so multiple bidders see the latest highest bid in real time without manual page refreshes.',
+    solution:
+      'Combined an HTML/CSS/JavaScript frontend with a Node.js + Express backend, WebSocket real-time bidding, automatic highest-bid detection, and MongoDB persistence.',
+    myContribution:
+      'Implemented real-time bidding, automatic highest-bid detection, and administration functionality for product and auction management.',
+    architecture:
+      'Express HTTP + WebSocket server coordinating live bid events and persisting validated bids into MongoDB.',
+    securityNotes:
+      'Server-side bid validation ensuring new bids exceed current highest amounts and authenticated user attribution.',
+    testingApproach:
+      'Tested concurrent multi-browser bidding sessions, automatic highest-bid detection, authentication, and admin auction moderation.',
+    lessonsLearned: [
+      'Real-time applications must always treat the server database—never client state—as the source of truth for bid ordering.',
+    ],
+    techStack: ['Node.js', 'Express.js', 'WebSockets', 'MongoDB', 'JavaScript', 'HTML', 'CSS'],
+    features: [
+      'Real-time bidding with live WebSocket updates',
+      'Automatic highest-bid detection and bid history tracking',
+      'Administration functionality for product and auction management',
+    ],
+    coverImage: '/projects/bidmaster/1.jpg',
+    gallery: ['/projects/bidmaster/1.jpg', '/projects/bidmaster/2.jpg', '/projects/bidmaster/3.jpg'],
+    githubUrl: 'https://github.com/nuwanakanadil/bidmaster',
   },
   {
     slug: 'kivrenza-website',

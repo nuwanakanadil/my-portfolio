@@ -5,13 +5,33 @@ export interface SkillGroup {
   items: string[];
 }
 
+export interface ExperienceEntry {
+  role: string;
+  company: string;
+  location: string;
+  period: string;
+  highlights: string[];
+}
+
 export interface TimelineEntry {
   period: string;
   title: string;
   organization: string;
-  type: 'education' | 'founder' | 'engineering';
+  type: 'experience' | 'education' | 'founder' | 'engineering';
   summary: string;
   highlights: string[];
+}
+
+export interface CertificationEntry {
+  title: string;
+  issuer: string;
+  period: string;
+}
+
+export interface LeadershipEntry {
+  role: string;
+  organization: string;
+  details: string;
 }
 
 export interface ResearchTopic {
@@ -24,39 +44,88 @@ export interface ResearchTopic {
 export const profile = {
   name: 'Nuwanaka Nadil',
   initials: 'NN',
-  tagline: 'Software Engineering & Data Science Undergraduate · Founder of Kivrenza Technologies',
-  heroHeadline: 'I build software that turns complex problems into meaningful digital solutions.',
+  tagline: 'Software Engineering Undergraduate · Full-Stack Developer',
+  heroHeadline: 'I build full-stack web & mobile software that solves real-world problems.',
   heroSubtitle:
-    'Undergraduate at SLIIT specializing in Data Science and Full-Stack Software Engineering, building production web platforms, workflow SaaS products, and practical cloud systems in Sri Lanka.',
+    'Fourth-year Software Engineering undergraduate at SLIIT with internship experience in full-stack development. Builds web and mobile applications using Laravel, Vue.js, React, and Spring Boot, with experience in REST APIs, authentication, microservices, and project team leadership.',
   availability: {
-    status: 'Open to Internships & Collaborations',
+    status: 'Software Engineering Intern @ AshkaNet IT Solutions',
     details:
-      'Seeking software engineering internships, practical engineering roles, and selected freelance or startup collaborations.',
+      'Fourth-year Software Engineering undergraduate at SLIIT currently gaining industry full-stack experience and open to engineering collaborations and future software engineering roles.',
     isOpen: true,
   },
   location: 'Gampaha, Sri Lanka',
+  phone: '071 912 5323',
   email: 'nuwanakanadil123@gmail.com',
   businessEmail: 'kivrenza@gmail.com',
   siteUrl: 'https://www.nuwanakanadil-portfolio.me',
   avatar: '/my-photo.jpg',
+  brandLogo: '/source-icon.png',
   socials: {
     github: 'https://github.com/nuwanakanadil',
     linkedin: 'https://www.linkedin.com/in/nuwanaka-nadil-9145442a5/',
     kivrenza: 'https://kivrenza.kivrenza.workers.dev/',
   },
+  experience: [
+    {
+      role: 'Software Engineering Intern - Full Stack Development',
+      company: 'AshkaNet IT Solutions (Private) Limited',
+      location: 'Sri Lanka',
+      period: 'February 2026 – January 2027',
+      highlights: [
+        'Develop web application functionality for a client logistics management system using Laravel, Vue.js, PHP, JavaScript, and MySQL.',
+        'Implement frontend and backend components to support real-world logistics business workflows.',
+        'Contribute to client-focused software development within a startup development team.',
+      ],
+    },
+  ] satisfies ExperienceEntry[],
   education: [
     {
       institution: 'Sri Lanka Institute of Information Technology (SLIIT)',
-      program: 'B.Sc. (Hons) in Information Technology — Specializing in Data Science',
-      period: 'Undergraduate (In Progress)',
+      program: 'BSc (Hons) in Information Technology — Software Engineering',
+      period: '2023 – 2027',
       location: 'Sri Lanka',
       focus: [
-        'Software engineering principles, object-oriented design, and full-stack web architectures',
-        'Data science fundamentals, statistical reasoning, Python tooling, and machine learning concepts',
-        'Relational and document database design, RESTful APIs, and team-based capstone delivery',
+        'Fourth-year Software Engineering undergraduate focusing on full-stack web and mobile application engineering',
+        'RESTful APIs, microservices architecture, authentication, authorization, and role-based access control',
+        'Relational and document database design, containerized deployments, and team-based project leadership',
       ],
     },
   ],
+  achievements: [
+    {
+      title: "Dean's List Nomination",
+      issuer: 'SLIIT',
+      period: 'Year 1 Semester 1',
+    },
+    {
+      title: 'Java Application Development (Java SE)',
+      issuer: 'University of Colombo School of Computing (UCSC)',
+      period: '2023',
+    },
+    {
+      title: 'Diploma in Information Technology',
+      issuer: 'IMBS Green Campus',
+      period: '2020',
+    },
+    {
+      title: 'Diploma in English',
+      issuer: 'IMBS Green Campus',
+      period: '2020',
+    },
+  ] satisfies CertificationEntry[],
+  leadership: [
+    {
+      role: 'Batch Representative',
+      organization: 'SLIIT',
+      details: 'Represented the undergraduate batch and coordinated academic communication between students and faculty.',
+    },
+    {
+      role: 'Team Leader',
+      organization: 'SLIIT Academic Projects',
+      details: 'Led academic software engineering project teams for five consecutive semesters.',
+    },
+  ] satisfies LeadershipEntry[],
   founder: {
     company: 'Kivrenza Technologies',
     website: 'https://kivrenza.kivrenza.workers.dev/',
@@ -94,43 +163,65 @@ export const profile = {
   },
   skills: [
     {
+      id: 'languages',
+      title: 'Languages',
+      summary: 'Core programming and query languages used across web, backend, and mobile development.',
+      items: ['Java', 'JavaScript', 'TypeScript', 'PHP', 'Python', 'Kotlin', 'SQL'],
+    },
+    {
       id: 'frontend',
-      title: 'Frontend Engineering',
-      summary: 'Accessible, responsive, performance-conscious web interfaces using modern component architectures.',
-      items: ['TypeScript', 'React', 'Vue.js', 'Astro', 'Angular', 'Next.js', 'Tailwind CSS', 'HTML5 & Semantic CSS'],
+      title: 'Frontend',
+      summary: 'Responsive, component-driven web interfaces built with modern JavaScript frameworks.',
+      items: ['React', 'Next.js', 'Vue.js', 'Angular', 'HTML', 'CSS', 'Astro', 'Tailwind CSS'],
     },
     {
       id: 'backend',
-      title: 'Backend Engineering',
-      summary: 'Structured server-side systems, authentication flows, REST APIs, and transactional business logic.',
-      items: ['PHP & Laravel', 'Node.js & Express', 'Hono', 'Java & Spring Boot', 'Python & FastAPI', 'REST APIs', 'JWT & RBAC', 'WebSockets'],
+      title: 'Backend',
+      summary: 'Structured server-side applications, microservices, and transactional REST APIs.',
+      items: ['Laravel', 'Python', 'Django', 'Spring Boot', 'Node.js', 'Express.js', 'Nest.js', 'FastAPI'],
     },
     {
       id: 'databases',
-      title: 'Databases & Data Modeling',
-      summary: 'Relational schema design, indexing, multi-tenant isolation, and document stores.',
-      items: ['PostgreSQL', 'MySQL', 'SQLite & Cloudflare D1', 'MongoDB', 'Drizzle ORM', 'Eloquent ORM'],
+      title: 'Databases',
+      summary: 'Relational schema design, document databases, and ODM/ORM data layers.',
+      items: ['MySQL', 'MongoDB', 'Mongoose ODM', 'PostgreSQL'],
     },
     {
-      id: 'data-science',
-      title: 'Data Science & Applied ML',
-      summary: 'Undergraduate specialization in data analysis, modeling workflows, and practical AI integration.',
-      items: ['Python', 'PyTorch (Academic)', 'OCR Pipelines', 'Regression & Classification Basics', 'Grounded Retrieval Assistants'],
+      id: 'tools',
+      title: 'Tools & Platforms',
+      summary: 'Version control, containerization, orchestration, media storage, and cloud deployment.',
+      items: ['Git', 'GitHub', 'Docker', 'Kubernetes', 'Cloudinary', 'Cloudflare Workers', 'Vercel'],
     },
     {
-      id: 'cloud',
-      title: 'Cloud, DevOps & Deployment',
-      summary: 'Reproducible builds, containerization, edge/serverless hosting, and automated CI pipelines.',
-      items: ['Cloudflare Workers', 'Vercel', 'Docker & Compose', 'Git & GitHub Actions', 'Linux Basics', 'Playwright & Vitest'],
-    },
-    {
-      id: 'practices',
-      title: 'Software Engineering Practices',
-      summary: 'Writing maintainable, testable, security-aware code with clear architectural boundaries.',
-      items: ['MVC & Modular Monoliths', 'Automated Testing', 'Tenant Isolation', 'WCAG 2.2 AA Focus', 'Technical Documentation'],
+      id: 'engineering',
+      title: 'Engineering',
+      summary: 'End-to-end software architecture, security controls, and full-stack & mobile delivery.',
+      items: [
+        'REST APIs',
+        'Microservices',
+        'Database Design',
+        'JWT Authentication',
+        'Authorization',
+        'Role-Based Access Control',
+        'Full-Stack Development',
+        'Mobile Development',
+      ],
     },
   ] satisfies SkillGroup[],
   timeline: [
+    {
+      period: 'Feb 2026 – Jan 2027',
+      title: 'Software Engineering Intern — Full Stack Development',
+      organization: 'AshkaNet IT Solutions (Private) Limited, Sri Lanka',
+      type: 'experience',
+      summary:
+        'Developing web application functionality for a client logistics management system using Laravel, Vue.js, PHP, JavaScript, and MySQL within a startup engineering team.',
+      highlights: [
+        'Develop web application functionality for a client logistics management system using Laravel, Vue.js, PHP, JavaScript, and MySQL.',
+        'Implement frontend and backend components to support real-world logistics business workflows.',
+        'Contribute to client-focused software development within a startup development team.',
+      ],
+    },
     {
       period: '2026 — Present',
       title: 'Founder & Full-Stack Builder',
@@ -140,30 +231,30 @@ export const profile = {
         'Building commercial web platforms, workflow SaaS (Kivrenza Flow), and modular ERP foundations while balancing undergraduate studies.',
       highlights: [
         'Designed and shipped static-first Astro platforms and Cloudflare Workers edge applications.',
-        'Architected multi-tenant RBAC, transactional workflows, and automated Playwright/PHPUnit/Vitest pipelines.',
+        'Architected multi-tenant RBAC, transactional workflows, and automated Playwright/Vitest pipelines.',
       ],
     },
     {
       period: '2025 — 2026',
-      title: 'Full-Stack Systems & Microservices Capstones',
-      organization: 'SLIIT Academic & Self-Directed Engineering',
+      title: 'Full-Stack, Microservices & Mobile Systems',
+      organization: 'SLIIT Academic & Personal Engineering',
       type: 'engineering',
       summary:
-        'Built multi-service healthcare (MediConnect), smart canteen (MealMatrix), PDF/OCR tooling (Filey), and peer-to-peer web platforms (ReWear).',
+        'Built ReWear, MediConnect (microservices telemedicine), Filey (PDF/image platform), MealMatrix (smart canteen), and Wellness Pro (Kotlin mobile app) while leading project teams.',
       highlights: [
-        'Worked across Spring Boot, FastAPI, Laravel, React, Angular, Next.js, MongoDB, and MySQL.',
-        'Practiced real-time Socket.IO updates, JWT authentication, and containerized deployment workflows.',
+        'Led academic project teams for five consecutive semesters and served as SLIIT Batch Representative.',
+        'Worked across React, Angular, Next.js, Spring Boot, FastAPI, Node.js, Kotlin, MongoDB, Docker, and Kubernetes.',
       ],
     },
     {
-      period: '2024',
-      title: 'Web Engineering & MVC Foundations',
-      organization: 'SLIIT Undergraduate Studies',
+      period: '2023 — 2024',
+      title: 'BSc (Hons) Software Engineering Foundations',
+      organization: 'SLIIT · TripVista & BitMaster',
       type: 'education',
       summary:
-        'Built foundational full-stack projects including TripVista (Java Servlets/JSP MVC) and BidMaster (real-time WebSocket auction app).',
+        'Earned a Year 1 Semester 1 Dean’s List Nomination and built TripVista (Java web app) and BitMaster (real-time bidding platform).',
       highlights: [
-        'Mastered core OOP, relational schema design, HTTP lifecycles, and collaborative Git workflows.',
+        'Mastered OOP, Java SE/web development, relational database design, and real-time bidding workflows.',
       ],
     },
   ] satisfies TimelineEntry[],
@@ -183,17 +274,17 @@ export const profile = {
       areas: ['Information Retrieval', 'Prompt Security', 'Graceful Degradation'],
     },
     {
-      title: 'Data Science & Applied Machine Learning in Operational Systems',
+      title: 'Microservices & Cloud-Native Deployment Patterns',
       status: 'Research Interest',
       summary:
-        'Exploring how demand forecasting, anomaly detection, and lightweight classification models can assist inventory and canteen/retail operations without opaque black-box automation.',
-      areas: ['Data Science', 'Predictive Analytics', 'Human-in-the-Loop AI'],
+        'Exploring service boundaries, JWT authorization, container orchestration with Docker and Kubernetes, and resilient API communication for distributed healthcare and logistics platforms.',
+      areas: ['Microservices', 'Kubernetes', 'REST APIs'],
     },
   ] satisfies ResearchTopic[],
   uses: {
-    editor: ['VS Code', 'Git & GitHub CLI', 'Postman'],
-    languages: ['TypeScript', 'PHP 8.4', 'Python', 'Java', 'SQL'],
-    frameworks: ['Astro', 'React', 'Vue 3', 'Laravel 13', 'Hono', 'Tailwind CSS 4'],
-    infrastructure: ['Cloudflare Workers & D1', 'Vercel', 'Docker Desktop', 'PostgreSQL', 'SQLite'],
+    editor: ['VS Code', 'Android Studio', 'IntelliJ IDEA', 'Git & GitHub', 'Postman'],
+    languages: ['Java', 'TypeScript', 'JavaScript', 'PHP', 'Python', 'Kotlin', 'SQL'],
+    frameworks: ['Laravel', 'Vue.js', 'React', 'Next.js', 'Angular', 'Spring Boot', 'Node.js', 'FastAPI'],
+    infrastructure: ['Docker', 'Kubernetes', 'MySQL', 'MongoDB', 'Cloudinary', 'Cloudflare Workers', 'Vercel'],
   },
 } as const;

@@ -15,8 +15,9 @@ import { ContactForm } from '../components/islands/ContactForm';
     <div class="mt-10 grid gap-8 lg:grid-cols-[0.8fr_1.2fr]">
       <div class="space-y-4">
         <div class="rounded-2xl border border-border-subtle bg-surface p-5">
-          <p class="font-mono text-xs text-ink-muted">Direct Email</p>
+          <p class="font-mono text-xs text-ink-muted">Direct Email &amp; Phone</p>
           <a href={`mailto:${profile.email}`} class="mt-1 block font-medium text-accent hover:underline">{profile.email}</a>
+          <a href={`tel:${profile.phone.replace(/\s+/g, '')}`} class="mt-1 block text-sm text-ink-muted hover:text-accent">{profile.phone}</a>
         </div>
         <div class="rounded-2xl border border-border-subtle bg-surface p-5">
           <p class="font-mono text-xs text-ink-muted">Kivrenza Business Inquiries</p>

@@ -23,7 +23,7 @@ const PROMPT_INJECTION_PATTERNS = [
 ];
 
 const UNPUBLISHED_PRIVATE_PATTERNS = [
-  /\b(passport|nic|ssn|national\s+id|bank\s+account|credit\s+card|password|home\s+address|street\s+address|phone\s+number|mobile\s+number|whatsapp|salary|net\s+worth|revenue|gpa|exam\s+marks|private\s+key)\b/i,
+  /\b(passport|nic|ssn|national\s+id|bank\s+account|credit\s+card|password|home\s+address|street\s+address|whatsapp|salary|net\s+worth|revenue|gpa|exam\s+marks|private\s+key)\b/i,
 ];
 
 const STOP_WORDS = new Set([
@@ -44,14 +44,30 @@ export function buildKnowledgeBase(): KnowledgeChunk[] {
       id: 'about',
       title: 'About Nuwanaka Nadil',
       url: '/about',
-      keywords: ['who', 'nuwanaka', 'about', 'background', 'sliit', 'student', 'undergraduate', 'data science', 'gampaha', 'sri lanka', 'introduce'],
-      content: `${profile.name} is an undergraduate at ${profile.education[0].institution} (${profile.education[0].program}), based in ${profile.location}, and the founder of ${profile.founder.company}. ${profile.availability.details}`,
+      keywords: ['who', 'nuwanaka', 'about', 'background', 'sliit', 'student', 'undergraduate', 'software engineering', 'gampaha', 'sri lanka', 'introduce'],
+      content: `${profile.name} is a fourth-year undergraduate at ${profile.education[0].institution} (${profile.education[0].program}, ${profile.education[0].period}), based in ${profile.location}. ${profile.heroSubtitle}`,
+    },
+    {
+      id: 'experience',
+      title: 'Professional Experience & Internship',
+      url: '/experience',
+      keywords: ['experience', 'intern', 'internship', 'ashkanet', 'work', 'job', 'logistics', 'laravel', 'vue'],
+      content: profile.experience
+        .map((e) => `${e.role} at ${e.company} (${e.period}): ${e.highlights.join(' ')}`)
+        .join(' '),
+    },
+    {
+      id: 'achievements',
+      title: 'Achievements, Certifications & Leadership',
+      url: '/experience',
+      keywords: ['achievement', 'achievements', 'certification', 'certifications', 'dean', 'deans', 'ucsc', 'imbs', 'diploma', 'leadership', 'leader', 'batch', 'representative'],
+      content: `Achievements & Certifications: ${profile.achievements.map((a) => `${a.title} (${a.issuer}, ${a.period})`).join('; ')}. Leadership: ${profile.leadership.map((l) => `${l.role} at ${l.organization} — ${l.details}`).join(' ')}`,
     },
     {
       id: 'skills',
       title: 'Technical Capabilities & Stack',
       url: '/skills',
-      keywords: ['skill', 'skills', 'stack', 'tech', 'technologies', 'backend', 'frontend', 'database', 'cloud', 'react', 'vue', 'astro', 'laravel', 'php', 'java', 'python', 'typescript', 'full-stack', 'fullstack'],
+      keywords: ['skill', 'skills', 'stack', 'tech', 'technologies', 'backend', 'frontend', 'database', 'cloud', 'react', 'vue', 'angular', 'nextjs', 'laravel', 'django', 'nestjs', 'kotlin', 'php', 'java', 'python', 'typescript', 'docker', 'kubernetes', 'full-stack', 'fullstack', 'mobile'],
       content: profile.skills
         .map((group) => `${group.title}: ${group.items.join(', ')}.`)
         .join(' '),
@@ -74,8 +90,8 @@ export function buildKnowledgeBase(): KnowledgeChunk[] {
       id: 'contact',
       title: 'Contact & Collaboration',
       url: '/contact',
-      keywords: ['contact', 'email', 'reach', 'message', 'linkedin', 'github', 'hire', 'collaborate', 'freelance'],
-      content: `Reach ${profile.name} via the contact form at /contact, email (${profile.email}), GitHub (${profile.socials.github}), or LinkedIn (${profile.socials.linkedin}).`,
+      keywords: ['contact', 'email', 'phone', 'call', 'reach', 'message', 'linkedin', 'github', 'hire', 'collaborate', 'freelance'],
+      content: `Reach ${profile.name} via the contact form at /contact, email (${profile.email}), phone (${profile.phone}), GitHub (${profile.socials.github}), or LinkedIn (${profile.socials.linkedin}).`,
     },
     {
       id: 'research',

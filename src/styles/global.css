@@ -22,28 +22,28 @@
 }
 
 :root {
-  --bg: #f8fafc;
-  --bg-subtle: #f1f5f9;
+  --bg: #fcfaf7;
+  --bg-subtle: #f4efe9;
   --surface: #ffffff;
-  --surface-elevated: #f8fafc;
-  --ink: #0f172a;
-  --ink-muted: #475569;
-  --border-subtle: #e2e8f0;
-  --accent: #0284c7;
-  --accent-secondary: #4f46e5;
+  --surface-elevated: #fff7ed;
+  --ink: #0c0a09;
+  --ink-muted: #57534e;
+  --border-subtle: #e7dfd6;
+  --accent: #ea580c;
+  --accent-secondary: #f97316;
   color-scheme: light;
 }
 
 .dark {
-  --bg: #090c14;
-  --bg-subtle: #101827;
-  --surface: #131e30;
-  --surface-elevated: #18263d;
-  --ink: #f8fafc;
-  --ink-muted: #94a3b8;
-  --border-subtle: #1e293b;
-  --accent: #38bdf8;
-  --accent-secondary: #818cf8;
+  --bg: #070707;
+  --bg-subtle: #0e0e0e;
+  --surface: #141414;
+  --surface-elevated: #1c1917;
+  --ink: #fafaf9;
+  --ink-muted: #a8a29e;
+  --border-subtle: #262321;
+  --accent: #ff6b00;
+  --accent-secondary: #fb923c;
   color-scheme: dark;
 }
 
@@ -71,9 +71,10 @@
 
 .tech-grid {
   background-image:
+    radial-gradient(circle at 82% 18%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 42%),
     linear-gradient(to right, color-mix(in srgb, var(--border-subtle) 55%, transparent) 1px, transparent 1px),
     linear-gradient(to bottom, color-mix(in srgb, var(--border-subtle) 55%, transparent) 1px, transparent 1px);
-  background-size: 40px 40px;
+  background-size: 100% 100%, 40px 40px, 40px 40px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -93,6 +94,6 @@
   }
   body {
     background: #ffffff !important;
-    color: #0f172a !important;
+    color: #0c0a09 !important;
   }
 }
