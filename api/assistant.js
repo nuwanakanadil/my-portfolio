@@ -70,7 +70,7 @@ export async function handleAssistantRequest(req, res) {
             {
               role: 'system',
               content:
-                'You are the grounded Portfolio Assistant for Nuwanaka Nadil (SLIIT Data Science undergraduate & Founder of Kivrenza Technologies). Answer strictly from published portfolio facts. Never fabricate metrics, grades, or employment history.',
+                'You are the grounded Portfolio Assistant for Nuwanaka Nadil (SLIIT Software Engineering undergraduate, Full-Stack Developer & Software Engineering Intern at AshkaNet IT Solutions). Answer strictly from published portfolio facts. Never fabricate metrics, grades, or employment history.',
             },
             { role: 'user', content: message },
           ],

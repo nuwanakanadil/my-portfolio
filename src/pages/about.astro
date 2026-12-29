@@ -3,10 +3,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { profile } from '../data/profile';
 ---
 
-<BaseLayout title="About" description={`Background, education at SLIIT, and engineering approach of ${profile.name}.`}>
+<BaseLayout title="About" description={`Background, Software Engineering degree at SLIIT, internship experience, and leadership of ${profile.name}.`}>
   <section class="mx-auto max-w-4xl px-4 py-14 sm:px-6">
     <p class="font-mono text-xs uppercase tracking-wider text-accent">About</p>
-    <h1 class="mt-2 font-display text-4xl font-bold text-ink">Building practical systems, one architecture decision at a time.</h1>
+    <h1 class="mt-2 font-display text-4xl font-bold text-ink">Building practical web &amp; mobile systems, end to end.</h1>
 
     <div class="mt-8 grid gap-8 md:grid-cols-[0.35fr_0.65fr]">
       <div>
@@ -20,23 +20,52 @@ import { profile } from '../data/profile';
         <div class="mt-4 rounded-xl border border-border-subtle bg-surface p-4 text-xs text-ink-muted">
           <p class="font-semibold text-ink">{profile.name}</p>
           <p class="mt-1">{profile.location}</p>
+          <p class="mt-1">{profile.phone}</p>
           <p class="mt-1 text-accent">{profile.availability.status}</p>
         </div>
       </div>
 
       <div class="space-y-5 text-base leading-relaxed text-ink-muted">
         <p>
-          I am <strong class="text-ink">{profile.name}</strong>, an undergraduate at the <strong class="text-ink">Sri Lanka Institute of Information Technology (SLIIT)</strong> specializing in Data Science, with a strong hands-on focus on full-stack software engineering and cloud deployment.
+          I am <strong class="text-ink">{profile.name}</strong>, a fourth-year <strong class="text-ink">BSc (Hons) in Information Technology — Software Engineering</strong> undergraduate at the <strong class="text-ink">Sri Lanka Institute of Information Technology (SLIIT)</strong> (2023–2027), with hands-on internship experience in full-stack development.
         </p>
         <p>
-          I learn best by shipping real software: designing relational schemas, implementing authentication and multi-tenant isolation, debugging edge cases, and writing automated tests. Across university capstones and founder-led builds, I have worked with TypeScript, React, Vue, Astro, Laravel, Spring Boot, Node.js, FastAPI, PostgreSQL, MySQL, MongoDB, and Cloudflare Workers.
+          As a <strong class="text-ink">Software Engineering Intern (Full Stack Development)</strong> at <strong class="text-ink">AshkaNet IT Solutions (Private) Limited</strong>, I develop web application functionality for a client logistics management system using Laravel, Vue.js, PHP, JavaScript, and MySQL—building frontend and backend components that support real-world business workflows.
         </p>
         <p>
-          Alongside my studies, I founded <a href="/founder" class="font-medium text-accent hover:underline">{profile.founder.company}</a>—a solo, founder-led venture in Sri Lanka focused on pragmatic web platforms, workflow automation SaaS, and business software.
+          Across industry work, university capstones, and personal projects, I build web and mobile applications using Laravel, Vue.js, React, Next.js, Angular, Spring Boot, Node.js, Express.js, Nest.js, FastAPI, Django, and Kotlin, backed by MySQL and MongoDB, with Docker, Kubernetes, JWT authentication, RBAC, and microservices architecture.
         </p>
         <p>
-          I value clarity over hype: picking the right tool for each problem, disclosing limitations honestly, and building software that remains fast, accessible, and maintainable long after launch.
+          At SLIIT, I earned a <strong class="text-ink">Year 1 Semester 1 Dean’s List Nomination</strong>, serve as a <strong class="text-ink">Batch Representative</strong>, and have led academic project teams as <strong class="text-ink">Team Leader for five consecutive semesters</strong>. Alongside my studies, I also build pragmatic SaaS and web platforms under <a href="/founder" class="font-medium text-accent hover:underline">{profile.founder.company}</a>.
         </p>
+      </div>
+    </div>
+
+    <div class="mt-12 grid gap-6 md:grid-cols-2">
+      <div class="rounded-2xl border border-border-subtle bg-surface p-6">
+        <p class="font-mono text-xs uppercase tracking-wider text-accent">Leadership</p>
+        <h2 class="mt-1 font-display text-xl font-bold text-ink">Campus &amp; Team Roles</h2>
+        <ul class="mt-4 space-y-3 text-sm text-ink-muted">
+          {profile.leadership.map((item) => (
+            <li>
+              <strong class="text-ink">{item.role}</strong> — {item.organization}
+              <p class="mt-0.5 text-xs leading-relaxed text-ink-muted">{item.details}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="rounded-2xl border border-border-subtle bg-surface p-6">
+        <p class="font-mono text-xs uppercase tracking-wider text-accent">Credentials</p>
+        <h2 class="mt-1 font-display text-xl font-bold text-ink">Achievements &amp; Certifications</h2>
+        <ul class="mt-4 space-y-3 text-sm text-ink-muted">
+          {profile.achievements.map((cert) => (
+            <li>
+              <strong class="text-ink">{cert.title}</strong>
+              <p class="mt-0.5 font-mono text-xs text-ink-muted">{cert.issuer} · {cert.period}</p>
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   </section>

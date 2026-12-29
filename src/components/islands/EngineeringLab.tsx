@@ -34,13 +34,14 @@ function computeOLS(points: Point[]) {
 }
 
 const TERMINAL_COMMANDS: Record<string, string> = {
-  help: 'Available commands: help, about, skills, projects, github, resume, contact, clear',
-  about: 'Nuwanaka Nadil — B.Sc. (Hons) Data Science Undergraduate at SLIIT & Founder of Kivrenza Technologies (Gampaha, Sri Lanka).',
-  skills: 'Frontend: TypeScript, React, Vue, Astro, Tailwind | Backend: Laravel, Node.js, Hono, Spring Boot, FastAPI | DB: PostgreSQL, MySQL, D1, MongoDB',
-  projects: 'Featured: Kivrenza Flow, MediConnect, MealMatrix, Filey, ReWear, BidMaster, TripVista -> Visit /projects',
+  help: 'Available commands: help, about, experience, skills, projects, github, resume, contact, clear',
+  about: 'Nuwanaka Nadil — Fourth-year BSc (Hons) Software Engineering Undergraduate at SLIIT & Full-Stack Developer (Gampaha, Sri Lanka).',
+  experience: 'Software Engineering Intern (Full Stack) at AshkaNet IT Solutions (Private) Limited (Feb 2026 – Jan 2027) — Laravel, Vue.js, PHP, JavaScript, MySQL.',
+  skills: 'Languages: Java, JS, TS, PHP, Python, Kotlin, SQL | Frontend: React, Next.js, Vue.js, Angular | Backend: Laravel, Django, Spring Boot, Node.js, Express.js, Nest.js, FastAPI | DB: MySQL, MongoDB',
+  projects: 'Featured: ReWear, MediConnect, Filey, MealMatrix, Wellness Pro, Kivrenza Flow, TripVista, BitMaster -> Visit /projects',
   github: 'Public GitHub: https://github.com/nuwanakanadil',
   resume: 'Recruiter-friendly print-ready résumé available at /resume',
-  contact: 'Reach out via /contact or email nuwanakanadil123@gmail.com',
+  contact: 'Reach out via /contact, email nuwanakanadil123@gmail.com, or phone 071 912 5323',
 };
 
 export function EngineeringLab() {
@@ -161,7 +162,7 @@ export function EngineeringLab() {
               type="button"
               onClick={runSort}
               disabled={sorting}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-3.5 py-1.5 text-xs font-semibold text-slate-950 disabled:opacity-60"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-3.5 py-1.5 text-xs font-semibold text-neutral-950 disabled:opacity-60"
             >
               <Play className="h-3.5 w-3.5" /> {sorting ? 'Sorting...' : 'Run'}
             </button>
@@ -194,7 +195,7 @@ export function EngineeringLab() {
 
       {/* Demo 2: Synthetic Linear Regression Explorer */}
       <section className="rounded-2xl border border-border-subtle bg-surface p-6">
-        <p className="font-mono text-xs text-accent-secondary">Experiment 02 · Data Science (Deterministic Synthetic Dataset)</p>
+        <p className="font-mono text-xs text-accent-secondary">Experiment 02 · Applied Math (Deterministic Synthetic Dataset)</p>
         <h2 className="mt-1 font-display text-xl font-bold text-ink">Ordinary Least Squares (OLS) Linear Regression</h2>
         <p className="mt-1 text-xs text-ink-muted">
           Add synthetic (x, y) points below to observe live slope, intercept, and coefficient of determination (R²) updates.
@@ -210,7 +211,7 @@ export function EngineeringLab() {
                 y1={175 - Math.max(0, Math.min(18, ols.intercept)) * 8.5}
                 x2={330}
                 y2={175 - Math.max(0, Math.min(18, ols.slope * 10 + ols.intercept)) * 8.5}
-                stroke="#38BDF8"
+                stroke="#FF6B00"
                 strokeWidth="2.5"
               />
               {points.map((p, idx) => (
@@ -219,7 +220,7 @@ export function EngineeringLab() {
                   cx={30 + p.x * 30}
                   cy={175 - p.y * 8.5}
                   r="4.5"
-                  fill="#818CF8"
+                  fill="#FB923C"
                 />
               ))}
             </svg>
@@ -266,7 +267,7 @@ export function EngineeringLab() {
                   className="mt-1 w-full rounded-lg border border-border-subtle bg-bg px-2.5 py-1.5 text-sm text-ink"
                 />
               </label>
-              <button type="submit" className="rounded-lg bg-accent px-3.5 py-2 text-xs font-semibold text-slate-950">
+              <button type="submit" className="rounded-lg bg-accent px-3.5 py-2 text-xs font-semibold text-neutral-950">
                 Add Point
               </button>
               <button
@@ -291,24 +292,24 @@ export function EngineeringLab() {
           Client-side allowlisted simulation only (no shell or filesystem access). Try typing <code className="font-mono text-ink">about</code>, <code className="font-mono text-ink">skills</code>, or <code className="font-mono text-ink">projects</code>.
         </p>
 
-        <div className="mt-4 rounded-xl border border-border-subtle bg-slate-950 p-4 font-mono text-xs text-slate-200">
+        <div className="mt-4 rounded-xl border border-border-subtle bg-black p-4 font-mono text-xs text-neutral-200">
           <div className="space-y-2.5">
             {history.map((h, i) => (
               <div key={i}>
-                <p className="text-sky-400">$ {h.cmd}</p>
-                <p className="mt-0.5 text-slate-300">{h.out}</p>
+                <p className="text-orange-400">$ {h.cmd}</p>
+                <p className="mt-0.5 text-neutral-300">{h.out}</p>
               </div>
             ))}
           </div>
-          <form onSubmit={runTerminal} className="mt-3 flex items-center gap-2 border-t border-slate-800 pt-3">
-            <span className="text-sky-400">nuwanaka@lab:~$</span>
+          <form onSubmit={runTerminal} className="mt-3 flex items-center gap-2 border-t border-neutral-800 pt-3">
+            <span className="text-orange-400">nuwanaka@lab:~$</span>
             <input
               type="text"
               value={cmdInput}
               onChange={(e) => setCmdInput(e.target.value)}
               placeholder="Type help..."
               aria-label="Simulated terminal command"
-              className="w-full bg-transparent text-slate-100 placeholder:text-slate-500 focus:outline-none"
+              className="w-full bg-transparent text-neutral-100 placeholder:text-neutral-500 focus:outline-none"
             />
           </form>
         </div>

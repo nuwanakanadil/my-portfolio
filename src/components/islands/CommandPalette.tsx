@@ -145,7 +145,7 @@ export function CommandPalette({ projects }: { projects: PaletteProject[] }) {
       role="dialog"
       aria-modal="true"
       aria-label="Command palette"
-      className="fixed inset-0 z-50 flex items-start justify-center bg-slate-950/70 px-4 pt-20 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-black/75 px-4 pt-20 backdrop-blur-xs"
       onClick={() => setOpen(false)}
     >
       <div

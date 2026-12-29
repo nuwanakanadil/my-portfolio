@@ -163,7 +163,7 @@ export function ContactForm({ directEmail }: { directEmail: string }) {
           type="checkbox"
           checked={privacyAck}
           onChange={(e) => setPrivacyAck(e.target.checked)}
-          className="mt-0.5 h-4 w-4 rounded border-border-subtle accent-sky-400"
+          className="mt-0.5 h-4 w-4 rounded border-border-subtle accent-orange-500"
         />
         <span>
           I understand this form sends my message to Nuwanaka Nadil solely to reply to this inquiry, and I have not included sensitive personal data. See{' '}
@@ -189,7 +189,7 @@ export function ContactForm({ directEmail }: { directEmail: string }) {
       <button
         type="submit"
         disabled={submitting}
-        className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-slate-950 transition hover:opacity-90 disabled:opacity-60"
+        className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-neutral-950 transition hover:opacity-90 disabled:opacity-60"
       >
         <Send className="h-4 w-4" />
         {submitting ? 'Sending...' : 'Send Inquiry'}

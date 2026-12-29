@@ -19,7 +19,7 @@ const websiteJsonLd = {
 ---
 
 <BaseLayout
-  title={`${profile.name} — Software Engineer, Data Science Undergraduate & Founder`}
+  title={`${profile.name} — Software Engineering Undergraduate & Full-Stack Developer`}
   description={profile.heroSubtitle}
   jsonLd={websiteJsonLd}
 >
@@ -28,7 +28,7 @@ const websiteJsonLd = {
     <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[1.2fr_0.8fr] lg:py-24">
       <div>
         <div class="inline-flex items-center gap-2 rounded-full border border-accent/35 bg-surface px-3.5 py-1 text-xs font-medium text-accent">
-          <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+          <span class="h-2 w-2 rounded-full bg-accent"></span>
           <span>{profile.availability.status}</span>
         </div>
 
@@ -43,7 +43,7 @@ const websiteJsonLd = {
         <div class="mt-8 flex flex-wrap items-center gap-3">
           <a
             href="/projects"
-            class="inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-slate-950 shadow-sm transition hover:opacity-90"
+            class="inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-neutral-950 shadow-sm transition hover:opacity-90"
           >
             Explore my work
             <span aria-hidden="true">→</span>
@@ -91,8 +91,8 @@ const websiteJsonLd = {
               />
             </div>
             <h2 class="mt-4 font-display text-2xl font-bold text-ink">{profile.name}</h2>
-            <p class="mt-1 text-sm text-ink-muted">Data Science Undergraduate · Full-Stack Builder</p>
-            <p class="mt-1 font-mono text-xs text-accent">Founder, {profile.founder.company}</p>
+            <p class="mt-1 text-sm text-ink-muted">Software Engineering Undergraduate · Full-Stack Developer</p>
+            <p class="mt-1 font-mono text-xs text-accent">Intern @ AshkaNet IT Solutions</p>
           </div>
           <div class="mt-5 grid grid-cols-2 gap-2.5 border-t border-border-subtle pt-4 text-left text-xs">
             <div class="rounded-xl bg-bg p-3">
@@ -100,8 +100,8 @@ const websiteJsonLd = {
               <p class="mt-0.5 font-semibold text-ink">{profile.location}</p>
             </div>
             <div class="rounded-xl bg-bg p-3">
-              <p class="font-mono text-ink-muted">Primary Focus</p>
-              <p class="mt-0.5 font-semibold text-ink">Full-Stack &amp; SaaS</p>
+              <p class="font-mono text-ink-muted">Degree</p>
+              <p class="mt-0.5 font-semibold text-ink">BSc Software Eng.</p>
             </div>
           </div>
         </div>
@@ -114,23 +114,23 @@ const websiteJsonLd = {
     <div class="grid gap-5 md:grid-cols-3">
       <div class="rounded-2xl border border-border-subtle bg-surface p-6">
         <p class="font-mono text-xs uppercase tracking-wider text-accent">01 · Full-Stack Engineering</p>
-        <h2 class="mt-2 font-display text-xl font-semibold text-ink">End-to-End Systems</h2>
+        <h2 class="mt-2 font-display text-xl font-semibold text-ink">Web &amp; Mobile Systems</h2>
         <p class="mt-2 text-sm leading-relaxed text-ink-muted">
-          Designing clean frontends, transactional REST APIs, and multi-tenant relational databases using TypeScript, React, Vue, Astro, Laravel, Spring Boot, and Node.js.
+          Building full-stack web and mobile applications using Laravel, Vue.js, React, Next.js, Angular, Spring Boot, Node.js, FastAPI, and Kotlin with REST APIs, JWT auth, and microservices.
         </p>
       </div>
       <div class="rounded-2xl border border-border-subtle bg-surface p-6">
-        <p class="font-mono text-xs uppercase tracking-wider text-accent">02 · Data Science @ SLIIT</p>
-        <h2 class="mt-2 font-display text-xl font-semibold text-ink">Analytical Grounding</h2>
+        <p class="font-mono text-xs uppercase tracking-wider text-accent">02 · Industry Experience</p>
+        <h2 class="mt-2 font-display text-xl font-semibold text-ink">AshkaNet IT Solutions</h2>
         <p class="mt-2 text-sm leading-relaxed text-ink-muted">
-          Specializing in Data Science at SLIIT—combining software architecture with practical Python pipelines, OCR tooling, and retrieval-grounded assistants.
+          Software Engineering Intern (Feb 2026 – Jan 2027) building client logistics management features with Laravel, Vue.js, PHP, JavaScript, and MySQL in a startup team.
         </p>
       </div>
       <div class="rounded-2xl border border-border-subtle bg-surface p-6">
-        <p class="font-mono text-xs uppercase tracking-wider text-accent">03 · Entrepreneurship</p>
-        <h2 class="mt-2 font-display text-xl font-semibold text-ink">Founder of Kivrenza</h2>
+        <p class="font-mono text-xs uppercase tracking-wider text-accent">03 · Leadership &amp; SLIIT</p>
+        <h2 class="mt-2 font-display text-xl font-semibold text-ink">Team Leader &amp; Batch Rep</h2>
         <p class="mt-2 text-sm leading-relaxed text-ink-muted">
-          Building Kivrenza Technologies with technology-agnostic, cost-disciplined engineering—shipping real business web platforms and workflow SaaS products.
+          Fourth-year BSc (Hons) Software Engineering undergraduate at SLIIT (Dean’s List Y1S1), Batch Representative, and Team Leader across five consecutive project semesters.
         </p>
       </div>
     </div>
@@ -144,7 +144,7 @@ const websiteJsonLd = {
           <p class="font-mono text-xs uppercase tracking-wider text-accent">Selected Case Studies</p>
           <h2 class="mt-1 font-display text-3xl font-bold text-ink">Featured Engineering Work</h2>
         </div>
-        <a href="/projects" class="text-sm font-semibold text-accent hover:underline">View all 8 projects →</a>
+        <a href="/projects" class="text-sm font-semibold text-accent hover:underline">View all 9 projects →</a>
       </div>
 
       <div class="mt-8 grid gap-6 md:grid-cols-2">
@@ -336,7 +336,7 @@ const websiteJsonLd = {
         Whether you are hiring for a software engineering internship, evaluating full-stack collaborators, or discussing a custom web/SaaS build, feel free to reach out.
       </p>
       <div class="mt-6 flex flex-wrap justify-center gap-3">
-        <a href="/contact" class="rounded-xl bg-accent px-6 py-3 text-sm font-semibold text-slate-950 transition hover:opacity-90">
+        <a href="/contact" class="rounded-xl bg-accent px-6 py-3 text-sm font-semibold text-neutral-950 transition hover:opacity-90">
           Send an Inquiry
         </a>
         <a href="/resume" class="rounded-xl border border-border-subtle bg-bg px-6 py-3 text-sm font-semibold text-ink transition hover:border-accent/50">
