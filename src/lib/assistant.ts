@@ -10,9 +10,19 @@ export interface KnowledgeChunk {
   content: string;
 }
 
+export interface AssistantProjectCard {
+  title: string;
+  subtitle: string;
+  slug: string;
+  image: string;
+  tag: string;
+}
+
 export interface AssistantReply {
   answer: string;
   sources: Array<{ title: string; url: string }>;
+  projectCards?: AssistantProjectCard[];
+  followUps?: string[];
   mode: 'local-retrieval' | 'ai-grounded';
 }
 
@@ -57,10 +67,31 @@ export function buildKnowledgeBase(): KnowledgeChunk[] {
     },
     {
       id: 'booking-systems',
-      title: 'Booking & Appointment Systems (MediConnect & TripVista)',
-      url: '/projects/mediconnect',
-      keywords: ['booking', 'bookings', 'appointment', 'appointments', 'schedule', 'scheduling', 'reservation', 'telemedicine', 'clinic', 'tour'],
-      content: `Yes—Nuwanaka has built appointment and booking workflows in MediConnect (microservices telemedicine with patient/doctor appointment scheduling and payments) and TripVista (tour booking and guide assignment management). Start a similar project via /contact?intent=client&service=Web+application.`,
+      title: 'Hotel, Clinic & Appointment Booking Systems',
+      url: '/playground',
+      keywords: ['booking', 'bookings', 'hotel', 'villa', 'appointment', 'appointments', 'schedule', 'scheduling', 'reservation', 'telemedicine', 'clinic', 'tour'],
+      content: `Yes—Nuwanaka builds custom hotel, clinic, and appointment booking systems with availability slots, confirmation workflows, rescheduling, and admin dashboards (demonstrated in MediConnect, TripVista, and the live Booking System demo in the Software Playground at /playground).`,
+    },
+    {
+      id: 'inventory-cost',
+      title: 'Inventory System & Custom Software Pricing',
+      url: '/services#estimator',
+      keywords: ['inventory', 'stock', 'warehouse', 'erp', 'pos', 'store', 'ecommerce', 'shop'],
+      content: `Starter admin dashboards begin at $50 and starter full-stack modules at $55, while complete inventory management, POS, or multi-warehouse business systems require a custom quotation based on workflows and roles. You can try the live Inventory & POS demos at /playground or generate a preliminary PDF brief with the 7-step Estimator at /services#estimator.`,
+    },
+    {
+      id: 'android-projects',
+      title: 'Android & Kotlin Mobile Development (Wellness Pro)',
+      url: '/projects/wellness-pro',
+      keywords: ['android', 'kotlin', 'mobile', 'phone', 'app', 'wellness'],
+      content: `Nuwanaka independently built Wellness Pro, a native Android application in Kotlin featuring habit tracking, scheduled hydration reminders, task management, and local persistence. Custom Android apps are quoted based on screen count and backend API needs.`,
+    },
+    {
+      id: 'playground-demos',
+      title: 'Interactive Software Playground & Industry Concepts',
+      url: '/playground',
+      keywords: ['demo', 'demos', 'demonstration', 'try', 'playground', 'concept', 'concepts', 'tattoo', 'construction', 'interactive'],
+      content: `You can try six working client-side business software demos right now at /playground (Appointment Booking, Business Analytics, POS, Inventory, Workflow Automation, and E-Commerce), plus Tattoo Studio and Construction Company website concepts at /concepts.`,
     },
     {
       id: 'admin-dashboards',
@@ -251,9 +282,42 @@ export function answerPortfolioQuestion(rawQuery: string): AssistantReply {
   const answer = scored.map((s) => s.chunk.content).join('\n\n');
   const sources = scored.map((s) => ({ title: s.chunk.title, url: s.chunk.url }));
 
+  // Attach interactive project cards when matched chunks reference real projects
+  const matchedSlugs = new Set<string>();
+  for (const s of scored) {
+    if (s.chunk.id.startsWith('project-')) matchedSlugs.add(s.chunk.id.replace('project-', ''));
+    if (s.chunk.id === 'best-projects') {
+      matchedSlugs.add('rewear');
+      matchedSlugs.add('kivrenza-flow');
+    }
+    if (s.chunk.id === 'booking-systems') matchedSlugs.add('mediconnect');
+    if (s.chunk.id === 'android-projects') matchedSlugs.add('wellness-pro');
+    if (s.chunk.id === 'inventory-cost' || s.chunk.id === 'admin-dashboards') matchedSlugs.add('mealmatrix');
+  }
+
+  const projectCards: AssistantProjectCard[] = [...matchedSlugs]
+    .slice(0, 2)
+    .map((slug) => projects.find((p) => p.slug === slug))
+    .filter((p): p is NonNullable<typeof p> => Boolean(p))
+    .map((p) => ({
+      title: p.title,
+      subtitle: p.subtitle,
+      slug: p.slug,
+      image: p.coverImage,
+      tag: p.projectType,
+    }));
+
+  const followUps = [
+    'Can I try a demonstration?',
+    'Which Fiverr package should I choose?',
+    'How can I hire you?',
+  ];
+
   return {
     answer,
     sources,
+    projectCards: projectCards.length > 0 ? projectCards : undefined,
+    followUps,
     mode: 'local-retrieval',
   };
 }

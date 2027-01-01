@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SoftwarePlayground } from '../components/islands/SoftwarePlayground';
+import { profile } from '../data/profile';
+
+const breadcrumbJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${profile.siteUrl}/` },
+    { '@type': 'ListItem', position: 2, name: 'Software Playground', item: `${profile.siteUrl}/playground` },
+  ],
+};
+---
+
+<BaseLayout
+  title="Interactive Software Playground | Nuwanaka Nadil"
+  description="Test six interactive client-side software demonstrations built by Nuwanaka Nadil: Appointment Booking, Business Analytics, Point of Sale, Inventory Management, Workflow Automation, and E-Commerce."
+  jsonLd={breadcrumbJsonLd}
+>
+  <section class="tech-grid border-b border-border-subtle py-12 sm:py-16">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <nav aria-label="Breadcrumb" class="mb-4 font-mono text-xs text-ink-muted">
+        <a href="/" class="hover:text-accent">Home</a>
+        <span class="mx-2">/</span>
+        <span class="text-ink">Software Playground</span>
+      </nav>
+      <p class="font-mono text-xs uppercase tracking-wider text-accent">Live Interactive Demonstrations</p>
+      <h1 class="display-hero mt-2 font-display font-bold text-ink">
+        Try Realistic Business Software Right in Your Browser
+      </h1>
+      <p class="mt-3 max-w-2xl text-sm leading-relaxed text-ink-muted sm:text-base">
+        Explore six working client-side prototypes—Appointment Booking, Analytics, POS, Inventory, Workflow Automation, and E-Commerce. All data is fictional and isolated locally in your browser with zero registration or real payments.
+      </p>
+    </div>
+  </section>
+
+  <section class="py-10 sm:py-14">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <SoftwarePlayground client:load />
+
+      <div class="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-border-subtle bg-surface p-6">
+        <div>
+          <h2 class="font-display text-lg font-bold text-ink">Looking for industry-specific website concepts?</h2>
+          <p class="mt-1 text-sm text-ink-muted">
+            Explore the Tattoo Studio and Construction Company interactive design concepts.
+          </p>
+        </div>
+        <a
+          href="/concepts"
+          class="rounded-xl bg-accent px-5 py-2.5 text-sm font-semibold text-neutral-950 transition hover:opacity-90"
+        >
+          View Industry Concepts →
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

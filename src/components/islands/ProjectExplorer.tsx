@@ -15,6 +15,18 @@ export function ProjectExplorer({ items }: { items: ProjectCaseStudy[] }) {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<'All' | ProjectCategory>('All');
   const [techFilter, setTechFilter] = useState('All');
+  const [compareSlugs, setCompareSlugs] = useState<string[]>([]);
+
+  const toggleCompare = (slug: string) => {
+    setCompareSlugs((prev) =>
+      prev.includes(slug) ? prev.filter((s) => s !== slug) : prev.length < 3 ? [...prev, slug] : prev,
+    );
+  };
+
+  const comparedProjects = useMemo(
+    () => items.filter((p) => compareSlugs.includes(p.slug)),
+    [items, compareSlugs],
+  );
 
   const topTechnologies = useMemo(() => {
     const counts = new Map<string, number>();
@@ -87,6 +99,61 @@ export function ProjectExplorer({ items }: { items: ProjectCaseStudy[] }) {
         </div>
       </div>
 
+      {comparedProjects.length >= 2 && (
+        <div className="overflow-x-auto rounded-2xl border border-accent/45 bg-surface p-5">
+          <div className="mb-3 flex items-center justify-between gap-2">
+            <p className="font-display text-base font-bold text-ink">
+              Side-by-Side Project Comparison ({comparedProjects.length})
+            </p>
+            <button
+              type="button"
+              onClick={() => setCompareSlugs([])}
+              className="font-mono text-xs text-accent hover:underline"
+            >
+              Clear Comparison
+            </button>
+          </div>
+          <table className="w-full text-left text-xs">
+            <thead>
+              <tr className="border-b border-border-subtle text-ink-muted">
+                <th className="py-2 pr-4 font-mono">Attribute</th>
+                {comparedProjects.map((p) => (
+                  <th key={p.slug} className="py-2 pr-4 font-display text-sm font-bold text-ink">
+                    {p.title}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-border-subtle">
+              <tr>
+                <td className="py-2 pr-4 font-mono text-ink-muted">Type</td>
+                {comparedProjects.map((p) => (
+                  <td key={p.slug} className="py-2 pr-4 text-ink">{p.projectType}</td>
+                ))}
+              </tr>
+              <tr>
+                <td className="py-2 pr-4 font-mono text-ink-muted">Category</td>
+                {comparedProjects.map((p) => (
+                  <td key={p.slug} className="py-2 pr-4 text-accent">{p.category} · {p.year}</td>
+                ))}
+              </tr>
+              <tr>
+                <td className="py-2 pr-4 font-mono text-ink-muted">Tech Stack</td>
+                {comparedProjects.map((p) => (
+                  <td key={p.slug} className="py-2 pr-4 font-mono text-[11px] text-ink-muted">{p.techStack.join(', ')}</td>
+                ))}
+              </tr>
+              <tr>
+                <td className="py-2 pr-4 font-mono text-ink-muted">Architecture</td>
+                {comparedProjects.map((p) => (
+                  <td key={p.slug} className="py-2 pr-4 text-ink-muted">{p.architecture}</td>
+                ))}
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      )}
+
       {filtered.length === 0 ? (
         <div className="rounded-2xl border border-border-subtle bg-surface p-10 text-center">
           <p className="font-display text-lg font-semibold text-ink">No projects match your filters</p>
@@ -123,9 +190,23 @@ export function ProjectExplorer({ items }: { items: ProjectCaseStudy[] }) {
                   <span className="font-mono text-accent">
                     {project.category} · {project.year}
                   </span>
-                  <span className="rounded-full border border-border-subtle bg-bg px-2.5 py-0.5 text-ink-muted">
-                    {project.status}
-                  </span>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => toggleCompare(project.slug)}
+                      aria-pressed={compareSlugs.includes(project.slug)}
+                      className={`rounded-full px-2.5 py-0.5 font-mono text-[10px] transition ${
+                        compareSlugs.includes(project.slug)
+                          ? 'bg-accent text-neutral-950 font-semibold'
+                          : 'border border-border-subtle bg-bg text-ink-muted hover:border-accent/45 hover:text-ink'
+                      }`}
+                    >
+                      {compareSlugs.includes(project.slug) ? 'Comparing ✓' : '+ Compare'}
+                    </button>
+                    <span className="rounded-full border border-border-subtle bg-bg px-2.5 py-0.5 text-ink-muted">
+                      {project.status}
+                    </span>
+                  </div>
                 </div>
                 <h2 className="mt-2 font-display text-2xl font-bold text-ink">
                   <a href={`/projects/${project.slug}`} className="hover:text-accent">

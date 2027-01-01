@@ -141,8 +141,18 @@ describe('Commercial Services, Fiverr Integration & Project Estimator', () => {
     const fiverr = answerPortfolioQuestion('Show me your Fiverr services.');
     expect(fiverr.answer).toContain('fiverr.com/slnsproduct');
 
-    const booking = answerPortfolioQuestion('Can you build a booking system?');
+    const booking = answerPortfolioQuestion('Can you build a hotel booking system?');
     expect(booking.answer).toContain('MediConnect');
+    expect(booking.projectCards?.some((c) => c.slug === 'mediconnect')).toBe(true);
+
+    const inv = answerPortfolioQuestion('How much does an inventory system cost?');
+    expect(inv.answer).toContain('$50');
+
+    const android = answerPortfolioQuestion('Show me your Android projects.');
+    expect(android.answer).toContain('Wellness Pro');
+
+    const demo = answerPortfolioQuestion('Can I try a demonstration?');
+    expect(demo.answer).toContain('/playground');
 
     const dash = answerPortfolioQuestion('Can you build an admin dashboard?');
     expect(dash.answer).toContain('$50');

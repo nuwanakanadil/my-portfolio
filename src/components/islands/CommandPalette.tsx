@@ -53,8 +53,10 @@ export function CommandPalette({ projects }: { projects: PaletteProject[] }) {
     const base: CommandItem[] = [
       { id: 'home', label: 'Home', hint: '/', group: 'Pages', href: '/' },
       { id: 'projects', label: 'Work & Case Studies', hint: '/projects', group: 'Pages', href: '/projects' },
+      { id: 'playground', label: 'Interactive Software Playground (6 Demos)', hint: '/playground', group: 'Pages', href: '/playground' },
+      { id: 'concepts', label: 'Industry Concepts (Tattoo & Construction)', hint: '/concepts', group: 'Pages', href: '/concepts' },
       { id: 'services', label: 'Development Services & Pricing', hint: '/services', group: 'Pages', href: '/services' },
-      { id: 'estimator', label: 'Interactive Project Estimator', hint: '/services#estimator', group: 'Pages', href: '/services#estimator' },
+      { id: 'estimator', label: '7-Step Interactive Project Planner', hint: '/services#estimator', group: 'Pages', href: '/services#estimator' },
       { id: 'about', label: 'About Nuwanaka', hint: '/about', group: 'Pages', href: '/about' },
       { id: 'experience', label: 'Experience & Education', hint: '/experience', group: 'Pages', href: '/experience' },
       { id: 'skills', label: 'Technical Capabilities', hint: '/skills', group: 'Pages', href: '/skills' },
