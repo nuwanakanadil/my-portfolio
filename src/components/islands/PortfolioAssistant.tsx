@@ -97,7 +97,7 @@ export function PortfolioAssistant() {
             <div className="flex items-center gap-1.5">
               <a
                 href="/contact?intent=client"
-                className="rounded-lg bg-accent px-2.5 py-1 text-[11px] font-semibold text-neutral-950"
+                className="btn-primary rounded-lg px-2.5 py-1 text-[11px] font-semibold"
               >
                 Hire Me
               </a>
@@ -209,7 +209,7 @@ export function PortfolioAssistant() {
             />
             <button
               type="submit"
-              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-accent text-neutral-950 transition hover:opacity-90"
+              className="btn-primary inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl"
               aria-label="Send question"
             >
               <Send className="h-4 w-4" />

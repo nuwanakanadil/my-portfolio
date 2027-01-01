@@ -72,13 +72,13 @@ const servicesJsonLd = {
         <div class="mt-6 flex flex-wrap gap-3">
           <a
             href="#estimator"
-            class="rounded-xl bg-accent px-5 py-2.5 text-sm font-semibold text-neutral-950 transition hover:opacity-90"
+            class="btn-primary rounded-xl px-5 py-2.5 text-sm font-semibold"
           >
             Estimate Your Project ↓
           </a>
           <a
             href="/contact?intent=client"
-            class="rounded-xl border border-border-subtle bg-surface px-5 py-2.5 text-sm font-semibold text-ink transition hover:border-accent/50"
+            class="btn-secondary rounded-xl px-5 py-2.5 text-sm font-semibold"
           >
             Discuss a Custom Scope
           </a>
@@ -88,7 +88,7 @@ const servicesJsonLd = {
             rel="noopener noreferrer"
             data-track-event="fiverr_profile_click"
             data-track-label="services_hero"
-            class="rounded-xl border border-accent/40 bg-accent/10 px-5 py-2.5 text-sm font-semibold text-accent transition hover:bg-accent/20"
+            class="btn-secondary rounded-xl px-5 py-2.5 text-sm font-medium text-ink-secondary hover:text-accent"
           >
             View Fiverr Profile ↗
           </a>
@@ -166,7 +166,7 @@ const servicesJsonLd = {
               <div class="mt-5 flex flex-wrap items-center gap-2 border-t border-border-subtle pt-4 text-xs font-semibold">
                 <a
                   href={`/contact?intent=client&service=${encodeURIComponent(service.inquiryProjectType)}&subject=${encodeURIComponent(`Inquiry: ${service.title}`)}`}
-                  class="rounded-lg bg-accent px-3.5 py-2 text-neutral-950 transition hover:opacity-90"
+                  class="btn-primary rounded-lg px-3.5 py-2"
                 >
                   Discuss Your Project
                 </a>

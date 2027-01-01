@@ -424,7 +424,7 @@ export function ContactForm({ directEmail }: { directEmail: string }) {
       <button
         type="submit"
         disabled={submitting}
-        className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-neutral-950 transition hover:opacity-90 disabled:opacity-60"
+        className="btn-primary inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold disabled:opacity-60"
       >
         <Send className="h-4 w-4" />
         {submitting ? 'Sending...' : 'Send Inquiry'}

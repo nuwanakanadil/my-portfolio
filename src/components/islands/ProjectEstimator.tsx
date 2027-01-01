@@ -603,7 +603,7 @@ export function ProjectEstimator() {
               <button
                 type="button"
                 onClick={() => setStep((s) => Math.min(STEPS.length - 1, s + 1))}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-accent px-4 py-2 text-xs font-semibold text-neutral-950"
+                className="btn-primary inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold"
               >
                 <span>Next: {STEPS[step + 1]}</span>
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -630,7 +630,7 @@ export function ProjectEstimator() {
             <a
               href={contactHref}
               onClick={() => trackEvent('estimator_used', { projectType, action: 'send_inquiry' })}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-4 py-2.5 text-xs font-semibold text-neutral-950 transition hover:opacity-90 sm:text-sm"
+              className="btn-primary inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold sm:text-sm"
             >
               <span>Submit Project Inquiry</span>
               <ArrowRight className="h-4 w-4" />

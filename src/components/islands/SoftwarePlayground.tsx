@@ -38,8 +38,8 @@ export function SoftwarePlayground({ compact = false, initialTab = 'booking' }: 
                 onClick={() => setActive(t.id)}
                 className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold transition ${
                   isActive
-                    ? 'bg-accent text-neutral-950 shadow-xs'
-                    : 'border border-border-subtle bg-surface text-ink-muted hover:border-accent/45 hover:text-ink'
+                    ? 'btn-primary'
+                    : 'border border-border-subtle bg-surface text-ink-muted hover:border-accent/40 hover:text-ink'
                 }`}
               >
                 <Icon className="h-3.5 w-3.5" />

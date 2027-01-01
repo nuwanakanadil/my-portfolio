@@ -62,7 +62,7 @@ const websiteJsonLd = {
               class="h-10 w-10 rounded-full border border-accent/60 object-cover"
             />
             {profile.availability.showBadge && profile.availability.isOpen && (
-              <span class="inline-flex items-center gap-2 rounded-full border border-accent/35 bg-surface px-3 py-1 text-xs font-medium text-accent">
+              <span class="pill-soft inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-medium">
                 <span class="h-2 w-2 rounded-full bg-accent"></span>
                 <span>{profile.availability.status}</span>
               </span>
@@ -73,25 +73,25 @@ const websiteJsonLd = {
             {profile.heroHeadline}
           </h1>
 
-          <p class="mt-3.5 max-w-xl text-sm leading-relaxed text-ink-muted sm:text-base">
+          <p class="mt-3.5 max-w-[62ch] text-sm leading-relaxed text-ink-secondary sm:text-base">
             {profile.heroSubtitle}
           </p>
 
-          <p class="mt-2 font-mono text-[11px] text-ink-muted">
+          <p class="mt-2 font-mono text-xs text-ink-muted">
             {profile.availability.remoteNote}
           </p>
 
-          <div class="mt-5 flex flex-wrap items-center gap-2.5">
+          <div class="mt-6 flex flex-wrap items-center gap-2.5">
             <a
               href="/contact?intent=client"
-              class="inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-2.5 text-sm font-semibold text-neutral-950 shadow-sm transition hover:opacity-90"
+              class="btn-primary inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold"
             >
               Start a Project
               <span aria-hidden="true">→</span>
             </a>
             <a
               href="#featured-work"
-              class="inline-flex items-center gap-2 rounded-xl border border-border-subtle bg-surface px-4 py-2.5 text-sm font-semibold text-ink transition hover:border-accent/50"
+              class="btn-secondary inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold"
             >
               Explore My Work
             </a>
@@ -101,7 +101,7 @@ const websiteJsonLd = {
               rel="noopener noreferrer"
               data-track-event="fiverr_profile_click"
               data-track-label="hero"
-              class="inline-flex items-center gap-1.5 rounded-xl border border-accent/40 bg-accent/10 px-4 py-2.5 text-sm font-semibold text-accent transition hover:bg-accent/20"
+              class="btn-secondary inline-flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-sm font-medium text-ink-secondary hover:text-accent"
             >
               Hire Me on Fiverr ↗
             </a>
@@ -163,14 +163,14 @@ const websiteJsonLd = {
     <div class="mx-auto max-w-6xl px-4 sm:px-6">
       <div class="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p class="font-mono text-xs uppercase tracking-wider text-accent">Selected Case Studies</p>
+          <p class="text-xs font-semibold text-accent">Selected Case Studies</p>
           <h2 id="work-heading" class="display-section mt-1 font-display font-bold text-ink">
             Signature Engineering Work
           </h2>
         </div>
         <a
           href="/projects"
-          class="rounded-xl border border-border-subtle bg-surface px-4 py-2 text-xs font-semibold text-ink transition hover:border-accent/50 hover:text-accent sm:text-sm"
+          class="btn-secondary rounded-xl px-4 py-2 text-xs font-semibold sm:text-sm"
         >
           View All 9 Projects →
         </a>
@@ -238,7 +238,7 @@ const websiteJsonLd = {
                   </div>
                   <a
                     href={`/contact?intent=client&project=${encodeURIComponent(project.title)}&service=${encodeURIComponent(project.recommendedService || 'Web application')}`}
-                    class="rounded-lg border border-accent/40 bg-accent/10 px-3 py-1.5 text-accent transition hover:bg-accent hover:text-neutral-950"
+                    class="btn-secondary rounded-lg px-3 py-1.5 text-xs font-semibold text-ink hover:text-accent"
                   >
                     Build Something Similar
                   </a>
@@ -265,10 +265,10 @@ const websiteJsonLd = {
           </p>
         </div>
         <div class="flex flex-wrap gap-2">
-          <a href="/playground" class="rounded-xl bg-accent px-4 py-2 text-xs font-semibold text-neutral-950 sm:text-sm">
+          <a href="/playground" class="btn-primary rounded-xl px-4 py-2 text-xs font-semibold sm:text-sm">
             Open Full Playground (6 Apps) →
           </a>
-          <a href="/concepts" class="rounded-xl border border-border-subtle bg-surface px-4 py-2 text-xs font-semibold text-ink hover:border-accent/50 sm:text-sm">
+          <a href="/concepts" class="btn-secondary rounded-xl px-4 py-2 text-xs font-semibold sm:text-sm">
             Industry Concepts
           </a>
         </div>
@@ -291,10 +291,10 @@ const websiteJsonLd = {
           </h2>
         </div>
         <div class="flex flex-wrap gap-2">
-          <a href="/services#estimator" class="rounded-xl bg-accent px-4 py-2 text-xs font-semibold text-neutral-950 sm:text-sm">
+          <a href="/services#estimator" class="btn-primary rounded-xl px-4 py-2 text-xs font-semibold sm:text-sm">
             7-Step Project Estimator →
           </a>
-          <a href="/services" class="rounded-xl border border-border-subtle bg-surface px-4 py-2 text-xs font-semibold text-ink hover:border-accent/50 sm:text-sm">
+          <a href="/services" class="btn-secondary rounded-xl px-4 py-2 text-xs font-semibold sm:text-sm">
             All 9 Services
           </a>
         </div>
@@ -414,24 +414,24 @@ const websiteJsonLd = {
       <p class="mx-auto mt-2 max-w-xl text-sm text-ink-muted">
         Start a direct inquiry, generate a preliminary PDF project brief with the 7-step estimator, or order a starter package on Fiverr.
       </p>
-      <div class="mt-6 flex flex-wrap justify-center gap-3">
-        <a href="/contact?intent=client" class="rounded-xl bg-accent px-6 py-3 text-sm font-semibold text-neutral-950 transition hover:opacity-90">
-          Start a Project →
-        </a>
-        <a href="/services#estimator" class="rounded-xl border border-border-subtle bg-surface px-5 py-3 text-sm font-semibold text-ink hover:border-accent/50">
-          Plan with Estimator
-        </a>
-        <a
-          href={fiverrLinks.profile}
-          target="_blank"
-          rel="noopener noreferrer"
-          data-track-event="fiverr_profile_click"
-          data-track-label="final_cta"
-          class="rounded-xl border border-accent/40 bg-accent/10 px-5 py-3 text-sm font-semibold text-accent hover:bg-accent/20"
-        >
-          Hire Me on Fiverr ↗
-        </a>
-      </div>
+        <div class="mt-6 flex flex-wrap justify-center gap-3">
+          <a href="/contact?intent=client" class="btn-primary rounded-xl px-6 py-3 text-sm font-semibold">
+            Start a Project →
+          </a>
+          <a href="/services#estimator" class="btn-secondary rounded-xl px-5 py-3 text-sm font-semibold">
+            Plan with Estimator
+          </a>
+          <a
+            href={fiverrLinks.profile}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-track-event="fiverr_profile_click"
+            data-track-label="final_cta"
+            class="btn-secondary rounded-xl px-5 py-3 text-sm font-semibold text-ink-secondary hover:text-accent"
+          >
+            Hire Me on Fiverr ↗
+          </a>
+        </div>
     </div>
   </section>
 </BaseLayout>

@@ -94,12 +94,12 @@ export function HeroWorkstation() {
       onPointerLeave={handlePointerLeave}
       className="workstation-stage relative w-full select-none"
     >
-      {/* Subtle reactive aura */}
+      {/* Restrained ambient glow (4–6% calm warmth, zero neon fatigue) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -inset-4 rounded-3xl opacity-35 blur-2xl transition-colors duration-500"
+        className="pointer-events-none absolute -inset-4 rounded-3xl opacity-15 blur-3xl transition-colors duration-500"
         style={{
-          background: `radial-gradient(circle at ${tilt.gx}% ${tilt.gy}%, ${active.accent}44, transparent 65%)`,
+          background: `radial-gradient(circle at ${tilt.gx}% ${tilt.gy}%, ${active.accent}2e, transparent 68%)`,
         }}
       />
 
@@ -183,8 +183,8 @@ export function HeroWorkstation() {
               onClick={() => setActiveIdx(idx)}
               className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-[11px] font-medium transition ${
                 isSelected
-                  ? 'bg-accent text-neutral-950 shadow-sm'
-                  : 'border border-border-subtle bg-surface text-ink-muted hover:border-accent/45 hover:text-ink'
+                  ? 'btn-primary'
+                  : 'border border-border-subtle bg-surface text-ink-muted hover:border-accent/40 hover:text-ink'
               }`}
             >
               {isSelected && <Sparkles className="h-3 w-3" />}

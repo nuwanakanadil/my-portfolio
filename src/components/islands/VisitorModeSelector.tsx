@@ -88,8 +88,8 @@ export function VisitorModeSelector() {
             aria-pressed={mode === 'client'}
             className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold transition ${
               mode === 'client'
-                ? 'bg-accent text-neutral-950'
-                : 'border border-border-subtle bg-bg text-ink-muted hover:border-accent/45 hover:text-ink'
+                ? 'btn-primary'
+                : 'border border-border-subtle bg-bg text-ink-muted hover:border-accent/40 hover:text-ink'
             }`}
           >
             <Briefcase className="h-3.5 w-3.5" />
@@ -101,8 +101,8 @@ export function VisitorModeSelector() {
             aria-pressed={mode === 'recruiter'}
             className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold transition ${
               mode === 'recruiter'
-                ? 'bg-accent text-neutral-950'
-                : 'border border-border-subtle bg-bg text-ink-muted hover:border-accent/45 hover:text-ink'
+                ? 'btn-primary'
+                : 'border border-border-subtle bg-bg text-ink-muted hover:border-accent/40 hover:text-ink'
             }`}
           >
             <UserCheck className="h-3.5 w-3.5" />
@@ -114,8 +114,8 @@ export function VisitorModeSelector() {
             aria-pressed={mode === 'developer'}
             className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold transition ${
               mode === 'developer'
-                ? 'bg-accent text-neutral-950'
-                : 'border border-border-subtle bg-bg text-ink-muted hover:border-accent/45 hover:text-ink'
+                ? 'btn-primary'
+                : 'border border-border-subtle bg-bg text-ink-muted hover:border-accent/40 hover:text-ink'
             }`}
           >
             <Code2 className="h-3.5 w-3.5" />
