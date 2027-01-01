@@ -1,0 +1,262 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { ProjectEstimator } from '../components/islands/ProjectEstimator';
+import { profile } from '../data/profile';
+import { developmentProcess, faqs, fiverrLinks, services } from '../data/services';
+import { getProjectBySlug } from '../data/projects';
+
+const breadcrumbJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${profile.siteUrl}/` },
+    { '@type': 'ListItem', position: 2, name: 'Services', item: `${profile.siteUrl}/services` },
+  ],
+};
+
+const servicesJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Freelance Web & Software Development Services',
+  itemListElement: services.map((s, idx) => ({
+    '@type': 'ListItem',
+    position: idx + 1,
+    item: {
+      '@type': 'Service',
+      name: s.title,
+      description: s.description,
+      provider: {
+        '@type': 'Person',
+        name: profile.name,
+        url: profile.siteUrl,
+      },
+      areaServed: 'Worldwide',
+      url: `${profile.siteUrl}/services#${s.slug}`,
+      ...(s.startingPriceUsd
+        ? {
+            offers: {
+              '@type': 'Offer',
+              priceCurrency: 'USD',
+              price: String(s.startingPriceUsd),
+              description: s.scopeNote,
+            },
+          }
+        : {}),
+    },
+  })),
+};
+---
+
+<BaseLayout
+  title="Web & Software Development Services | Nuwanaka Nadil"
+  description="Freelance full-stack web development, bug fixing (from $15), responsive landing pages (from $80), admin dashboards (from $50), Android apps, and custom business software from Sri Lanka."
+  jsonLd={[breadcrumbJsonLd, servicesJsonLd]}
+>
+  <section class="tech-grid border-b border-border-subtle py-12 sm:py-16">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <nav aria-label="Breadcrumb" class="mb-4 font-mono text-xs text-ink-muted">
+        <a href="/" class="hover:text-accent">Home</a>
+        <span class="mx-2">/</span>
+        <span class="text-ink">Services</span>
+      </nav>
+
+      <div class="max-w-3xl">
+        <p class="font-mono text-xs uppercase tracking-wider text-accent">Development Services</p>
+        <h1 class="mt-2 font-display text-3xl font-bold tracking-tight text-ink sm:text-5xl">
+          Practical Web, Mobile &amp; Custom Software Services
+        </h1>
+        <p class="mt-4 text-sm leading-relaxed text-ink-muted sm:text-base">
+          Hire me directly for custom websites, web applications, admin dashboards, and business software—or choose a defined starter package through Fiverr. Starting prices apply to clearly defined starter scopes; complex multi-module software is quoted transparently after reviewing your requirements.
+        </p>
+
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a
+            href="#estimator"
+            class="rounded-xl bg-accent px-5 py-2.5 text-sm font-semibold text-neutral-950 transition hover:opacity-90"
+          >
+            Estimate Your Project ↓
+          </a>
+          <a
+            href="/contact?intent=client"
+            class="rounded-xl border border-border-subtle bg-surface px-5 py-2.5 text-sm font-semibold text-ink transition hover:border-accent/50"
+          >
+            Discuss a Custom Scope
+          </a>
+          <a
+            href={fiverrLinks.profile}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-track-event="fiverr_profile_click"
+            data-track-label="services_hero"
+            class="rounded-xl border border-accent/40 bg-accent/10 px-5 py-2.5 text-sm font-semibold text-accent transition hover:bg-accent/20"
+          >
+            View Fiverr Profile ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- All 9 Services -->
+  <section class="py-12 sm:py-16">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {services.map((service) => {
+          const exampleProjects = service.exampleProjectSlugs
+            .map((slug) => getProjectBySlug(slug))
+            .filter(Boolean);
+
+          return (
+            <article id={service.slug} class="surface-card flex flex-col justify-between rounded-2xl p-6">
+              <div>
+                <div class="flex items-start justify-between gap-3">
+                  <h2 class="font-display text-xl font-bold text-ink">{service.title}</h2>
+                  <span class="shrink-0 rounded-full border border-accent/35 bg-accent/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-accent">
+                    {service.priceLabel}
+                  </span>
+                </div>
+
+                <p class="mt-2.5 text-sm leading-relaxed text-ink-muted">{service.description}</p>
+
+                <div class="mt-4 border-t border-border-subtle pt-3.5">
+                  <p class="font-mono text-[11px] uppercase tracking-wider text-ink-muted">Problems Solved</p>
+                  <ul class="mt-1.5 space-y-1 text-xs text-ink-muted">
+                    {service.problemsSolved.map((p) => (
+                      <li class="flex items-start gap-1.5">
+                        <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"></span>
+                        <span>{p}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div class="mt-4 border-t border-border-subtle pt-3.5">
+                  <p class="font-mono text-[11px] uppercase tracking-wider text-ink-muted">Typical Deliverables</p>
+                  <ul class="mt-1.5 space-y-1 text-xs text-ink-muted">
+                    {service.deliverables.map((d) => (
+                      <li class="flex items-start gap-1.5">
+                        <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-ink-muted"></span>
+                        <span>{d}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <p class="mt-3.5 rounded-xl bg-bg p-2.5 text-[11px] leading-relaxed text-ink-muted">
+                  <strong class="text-ink">Scope note:</strong> {service.scopeNote}
+                </p>
+
+                {exampleProjects.length > 0 && (
+                  <div class="mt-3 flex flex-wrap items-center gap-1.5 text-[11px]">
+                    <span class="font-mono text-ink-muted">Examples:</span>
+                    {exampleProjects.map((proj) =>
+                      proj ? (
+                        <a
+                          href={`/projects/${proj.slug}`}
+                          class="rounded-md border border-border-subtle bg-bg px-2 py-0.5 font-medium text-accent hover:underline"
+                        >
+                          {proj.title}
+                        </a>
+                      ) : null,
+                    )}
+                  </div>
+                )}
+              </div>
+
+              <div class="mt-5 flex flex-wrap items-center gap-2 border-t border-border-subtle pt-4 text-xs font-semibold">
+                <a
+                  href={`/contact?intent=client&service=${encodeURIComponent(service.inquiryProjectType)}&subject=${encodeURIComponent(`Inquiry: ${service.title}`)}`}
+                  class="rounded-lg bg-accent px-3.5 py-2 text-neutral-950 transition hover:opacity-90"
+                >
+                  Discuss Your Project
+                </a>
+                {service.fiverrUrl && (
+                  <a
+                    href={service.fiverrUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-track-event="fiverr_gig_click"
+                    data-track-label={service.id}
+                    class="rounded-lg border border-border-subtle bg-bg px-3.5 py-2 text-ink transition hover:border-accent/50"
+                  >
+                    Order on Fiverr ↗
+                  </a>
+                )}
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Project Estimator -->
+  <section id="estimator" class="border-y border-border-subtle bg-bg-subtle/50 py-14 sm:py-16">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <ProjectEstimator client:visible />
+    </div>
+  </section>
+
+  <!-- Process + Fiverr Choice Note -->
+  <section class="py-14 sm:py-16">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <p class="font-mono text-xs uppercase tracking-wider text-accent">How We Work Together</p>
+      <h2 class="mt-1 font-display text-2xl font-bold text-ink sm:text-3xl">6-Step Delivery Process</h2>
+      <ol class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {developmentProcess.map((step) => (
+          <li class="surface-card rounded-2xl p-5">
+            <span class="font-mono text-xs font-bold text-accent">{step.step}</span>
+            <h3 class="mt-1 font-display text-base font-bold text-ink">{step.title}</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-ink-muted sm:text-sm">{step.description}</p>
+          </li>
+        ))}
+      </ol>
+
+      <div class="mt-10 rounded-2xl border border-border-subtle bg-surface p-6 text-sm text-ink-muted">
+        <p class="font-display text-base font-bold text-ink">Direct Inquiry vs. Fiverr Packages</p>
+        <p class="mt-1.5 leading-relaxed">
+          You are welcome to hire me directly through this portfolio or place an order on{' '}
+          <a
+            href={fiverrLinks.profile}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-track-event="fiverr_profile_click"
+            data-track-label="services_note"
+            class="font-medium text-accent hover:underline"
+          >
+            Fiverr (fiverr.com/slnsproduct)
+          </a>
+          . If you discovered my work through Fiverr, please keep all messages and orders on Fiverr in full respect of platform guidelines.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Preview -->
+  <section class="border-t border-border-subtle bg-bg-subtle/40 py-14">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6">
+      <h2 class="font-display text-2xl font-bold text-ink">Service &amp; Pricing FAQs</h2>
+      <div class="mt-5 space-y-2.5">
+        {faqs.slice(0, 6).map((item) => (
+          <details class="group rounded-2xl border border-border-subtle bg-surface px-5 py-4 open:border-accent/45">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-sm font-semibold text-ink sm:text-base">
+              <span>{item.question}</span>
+              <span class="shrink-0 font-mono text-accent transition-transform group-open:rotate-45">+</span>
+            </summary>
+            <p class="mt-3 text-sm leading-relaxed text-ink-muted">{item.answer}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  try {
+    if (typeof window.plausible === 'function') {
+      window.plausible('service_page_view');
+    } else if (window.umami && typeof window.umami.track === 'function') {
+      window.umami.track('service_page_view');
+    }
+  } catch {}
+</script>

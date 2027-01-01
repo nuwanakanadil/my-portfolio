@@ -10,11 +10,14 @@ interface ChatMessage {
 }
 
 const SUGGESTIONS = [
-  'Tell me about Nuwanaka.',
-  'What is his internship experience?',
-  'What is MediConnect?',
-  'Tell me about Wellness Pro.',
-  'Where can I view his résumé?',
+  'What services do you offer?',
+  'How much does a website cost?',
+  'Show me your best projects.',
+  'Can you build a booking system?',
+  'Can you build an admin dashboard?',
+  'How can I hire you?',
+  'Show me your Fiverr services.',
+  'Show me your resume.',
 ];
 
 export function PortfolioAssistant() {
@@ -24,10 +27,11 @@ export function PortfolioAssistant() {
     {
       id: 'welcome',
       role: 'assistant',
-      text: 'Hello! I am the Portfolio Knowledge Assistant. Ask me about Nuwanaka Nadil’s projects, technical stack, education at SLIIT, Kivrenza Technologies, or résumé.',
+      text: 'Hello! Ask me about Nuwanaka’s development services, starting prices, Fiverr gigs, projects (like ReWear, MediConnect, MealMatrix, or Kivrenza Flow), or resume.',
       sources: [
-        { title: 'Projects Directory', url: '/projects' },
-        { title: 'Recruiter Résumé', url: '/resume' },
+        { title: 'Services & Estimator', url: '/services' },
+        { title: 'Selected Work', url: '/projects' },
+        { title: 'Start a Project', url: '/contact?intent=client' },
       ],
     },
   ]);
@@ -110,16 +114,21 @@ export function PortfolioAssistant() {
                 <p className="whitespace-pre-line leading-relaxed">{m.text}</p>
                 {m.sources && m.sources.length > 0 && (
                   <div className="mt-2.5 flex flex-wrap gap-1.5 border-t border-border-subtle pt-2">
-                    {m.sources.map((s) => (
-                      <a
-                        key={s.url}
-                        href={s.url}
-                        className="inline-flex items-center gap-1 rounded-md bg-surface px-2 py-0.5 text-xs font-medium text-accent hover:underline"
-                      >
-                        {s.title}
-                        <ExternalLink className="h-3 w-3" />
-                      </a>
-                    ))}
+                    {m.sources.map((s) => {
+                      const isExternal = /^https?:\/\//i.test(s.url);
+                      return (
+                        <a
+                          key={s.url}
+                          href={s.url}
+                          target={isExternal ? '_blank' : undefined}
+                          rel={isExternal ? 'noopener noreferrer' : undefined}
+                          className="inline-flex items-center gap-1 rounded-md bg-surface px-2 py-0.5 text-xs font-medium text-accent hover:underline"
+                        >
+                          {s.title}
+                          <ExternalLink className="h-3 w-3" />
+                        </a>
+                      );
+                    })}
                   </div>
                 )}
               </div>

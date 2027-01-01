@@ -73,6 +73,10 @@ export async function handleContactRequest(req, res) {
     const name = sanitizeHeader(payload.name, 120);
     const email = sanitizeHeader(payload.email, 160);
     const inquiryType = sanitizeHeader(payload.inquiryType || 'General Inquiry', 80);
+    const projectType = sanitizeHeader(payload.projectType || '', 80);
+    const budgetRange = sanitizeHeader(payload.budgetRange || '', 120);
+    const preferredTimeline = sanitizeHeader(payload.preferredTimeline || '', 120);
+    const existingUrl = sanitizeHeader(payload.existingUrl || '', 240);
     const company = sanitizeHeader(payload.company || '', 120);
     const subject = sanitizeHeader(payload.subject || 'Portfolio Inquiry', 160);
     const message = String(payload.message || '').trim();
@@ -110,6 +114,10 @@ export async function handleContactRequest(req, res) {
         <p style="margin:4px 0;"><strong>Name:</strong> ${escapeHtml(name)}</p>
         <p style="margin:4px 0;"><strong>Email:</strong> ${escapeHtml(email)}</p>
         ${company ? `<p style="margin:4px 0;"><strong>Company:</strong> ${escapeHtml(company)}</p>` : ''}
+        ${projectType ? `<p style="margin:4px 0;"><strong>Project Type:</strong> ${escapeHtml(projectType)}</p>` : ''}
+        ${budgetRange ? `<p style="margin:4px 0;"><strong>Budget Range:</strong> ${escapeHtml(budgetRange)}</p>` : ''}
+        ${preferredTimeline ? `<p style="margin:4px 0;"><strong>Preferred Timeline:</strong> ${escapeHtml(preferredTimeline)}</p>` : ''}
+        ${existingUrl ? `<p style="margin:4px 0;"><strong>Existing Website:</strong> ${escapeHtml(existingUrl)}</p>` : ''}
         <p style="margin:4px 0;"><strong>Subject:</strong> ${escapeHtml(subject)}</p>
         <hr style="border:none;border-top:1px solid #e2e8f0;margin:16px 0;" />
         <pre style="white-space:pre-wrap;font-family:inherit;background:#f8fafc;padding:16px;border-radius:10px;">${escapeHtml(message)}</pre>

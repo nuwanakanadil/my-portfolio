@@ -22,6 +22,11 @@ export interface ProjectCaseStudy {
   featured: boolean;
   visibility: 'Public' | 'Private';
   summary: string;
+  targetAudience?: string;
+  commercialCapabilities?: string[];
+  businessValue?: string;
+  recommendedService?: string;
+  repoNote?: string;
   problem: string;
   solution: string;
   myContribution: string;
@@ -50,6 +55,17 @@ export const projects: ProjectCaseStudy[] = [
     visibility: 'Public',
     summary:
       'A full-stack apparel swapping platform for listing, browsing, and exchanging clothing, complete with swap requests, reviews, notifications, real-time communication, and administration functionality.',
+    targetAudience: 'Peer-to-peer marketplaces, community commerce startups, and circular-economy platforms.',
+    commercialCapabilities: [
+      'Marketplace listing & exchange workflows',
+      'User authentication & email verification',
+      'Cloud image uploads & moderation',
+      'Reviews, notifications & admin panel',
+    ],
+    businessValue:
+      'Demonstrates the exact foundation needed for custom buyer/seller marketplaces, rental platforms, or community exchange apps.',
+    recommendedService: 'Web application',
+    repoNote: 'Public GitHub repository (originally named "demo" in my GitHub account).',
     problem:
       'Encouraging sustainable clothing reuse requires a structured, trustworthy digital exchange platform with verified accounts, clear swap workflows, and moderation tools rather than informal social media threads.',
     solution:
@@ -90,6 +106,16 @@ export const projects: ProjectCaseStudy[] = [
     visibility: 'Private',
     summary:
       'A microservices-based telemedicine platform built in a four-member team with role-based patient, doctor, and administrator dashboards, backend microservices, and AI symptom prediction.',
+    targetAudience: 'Clinics, healthcare providers, appointment-driven service businesses, and multi-role portals.',
+    commercialCapabilities: [
+      'Appointment & booking management',
+      'Role-based patient, doctor & admin dashboards',
+      'Polyglot microservices & REST APIs',
+      'Containerized Docker & Kubernetes architecture',
+    ],
+    businessValue:
+      'Shows how complex multi-role portals with scheduling, notifications, and modular backend services can be engineered cleanly.',
+    recommendedService: 'Custom software',
     problem:
       'Patients often face fragmented appointment booking, scattered medical workflows, and limited access to remote consultations and early symptom guidance.',
     solution:
@@ -135,6 +161,16 @@ export const projects: ProjectCaseStudy[] = [
     visibility: 'Public',
     summary:
       'A document and image processing platform for PDF merging, splitting, compression, and image-to-PDF, PDF-to-DOCX, and PDF-to-PowerPoint conversion.',
+    targetAudience: 'SaaS tool founders, document-heavy teams, and businesses needing automated file workflows.',
+    commercialCapabilities: [
+      'Binary file upload & document conversion',
+      'Spring Boot REST API processing pipelines',
+      'Clean self-service web utility UX',
+    ],
+    businessValue:
+      'Demonstrates fast, reliable web utility and SaaS MVP architecture for file-processing or conversion products.',
+    recommendedService: 'Web application',
+    repoNote: 'Public GitHub repository (pdf-site).',
     problem:
       'Everyday document tasks such as merging, splitting, compressing, and converting PDFs are frequently scattered across slow, ad-heavy online tools.',
     solution:
@@ -180,6 +216,16 @@ export const projects: ProjectCaseStudy[] = [
     visibility: 'Private',
     summary:
       'A smart canteen management system built with Next.js featuring System Administrator and Sales & Promotions modules for menu management, inventory control, promotions, and sales analytics.',
+    targetAudience: 'Restaurants, cafeterias, retail outlets, and inventory-driven SMEs.',
+    commercialCapabilities: [
+      'Inventory & menu control',
+      'Sales analytics & operational dashboards',
+      'Promotions & campaign management',
+      'Role-based admin workflows',
+    ],
+    businessValue:
+      'Demonstrates practical business dashboards combining stock control, sales tracking, and promotions in one web portal.',
+    recommendedService: 'Admin dashboard',
     problem:
       'University canteens relied on manual queues and disconnected spreadsheets, causing peak-hour bottlenecks, stock discrepancies, and limited visibility into sales performance.',
     solution:
@@ -262,6 +308,16 @@ export const projects: ProjectCaseStudy[] = [
     visibility: 'Private',
     summary:
       'A multi-tenant workflow and approval automation platform built under Kivrenza Technologies to replace scattered email, spreadsheet, and messaging-based company approvals.',
+    targetAudience: 'Growing SMEs, operations managers, and teams replacing WhatsApp/email approvals.',
+    commercialCapabilities: [
+      'Multi-tenant SaaS workspace isolation',
+      'Conditional multi-stage approval workflows',
+      'Operational task handoffs & audit history',
+      'Zero-bloat edge architecture on Cloudflare Workers',
+    ],
+    businessValue:
+      'Shows end-to-end commercial SaaS product engineering from tenant isolation to visual workflow configuration.',
+    recommendedService: 'Custom software',
     problem:
       'Growing teams often track purchase requests, leave approvals, and operational handoffs across WhatsApp messages and spreadsheets, leading to lost accountability, delays, and zero audit history.',
     solution:
@@ -285,8 +341,8 @@ export const projects: ProjectCaseStudy[] = [
       'Self-service expiring employee invitations with verified-email activation',
       'Operational task handoffs, audit timelines, and CSV reporting',
     ],
-    coverImage: '/projects/portfolio-kivrenza-flow.svg',
-    gallery: [],
+    coverImage: '/projects/kivrenza-flow-dashboard.png',
+    gallery: ['/projects/kivrenza-flow-dashboard.png'],
     liveUrl: 'https://kivrenza-flow.kivrenza.workers.dev/',
   },
   {

@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { profile } from '../data/profile';
+import { fiverrLinks } from '../data/services';
 import { projects } from '../data/projects';
 import { CommandPalette } from '../components/islands/CommandPalette';
 import { PortfolioAssistant } from '../components/islands/PortfolioAssistant';
@@ -10,33 +11,45 @@ interface Props {
   description?: string;
   canonicalPath?: string;
   ogType?: 'website' | 'article';
+  ogImage?: string;
   jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
   noindex?: boolean;
 }
 
 const {
   title,
-  description = profile.heroSubtitle,
+  description = profile.seoDescription,
   canonicalPath = Astro.url.pathname,
   ogType = 'website',
+  ogImage = profile.ogImage,
   jsonLd,
   noindex = false,
 } = Astro.props;
 
 const canonicalUrl = new URL(canonicalPath, profile.siteUrl).toString();
-const fullTitle = title.includes(profile.name) ? title : `${title} · ${profile.name}`;
+const fullTitle = title.includes(profile.name) ? title : `${title} | ${profile.name}`;
+const ogImageUrl = new URL(ogImage, profile.siteUrl).toString();
 const currentPath = Astro.url.pathname;
 
-const navLinks = [
-  { href: '/projects', label: 'Projects' },
+const primaryNav = [
+  { href: '/', label: 'Home' },
+  { href: '/projects', label: 'Work' },
+  { href: '/services', label: 'Services' },
   { href: '/about', label: 'About' },
-  { href: '/experience', label: 'Experience' },
-  { href: '/founder', label: 'Founder' },
-  { href: '/lab', label: 'Lab' },
-  { href: '/blog', label: 'Writing' },
-  { href: '/resume', label: 'Résumé' },
-  { href: '/contact', label: 'Contact' },
 ];
+
+const moreNav = [
+  { href: '/experience', label: 'Experience', hint: 'Internship & education' },
+  { href: '/resume', label: 'Resume', hint: 'Print-ready CV' },
+  { href: '/lab', label: 'Engineering Lab', hint: 'Interactive demos & terminal' },
+  { href: '/blog', label: 'Technical Writing', hint: 'Engineering articles' },
+  { href: '/research', label: 'Research', hint: 'Ongoing exploration' },
+  { href: '/founder', label: 'Kivrenza', hint: 'Founder & SaaS products' },
+  { href: '/skills', label: 'Skills', hint: 'Full capability matrix' },
+  { href: '/uses', label: 'Uses', hint: 'Tools & environment' },
+];
+
+const isMoreActive = moreNav.some((item) => currentPath === item.href || currentPath.startsWith(`${item.href}/`));
 
 const paletteProjects = projects.map((p) => ({
   title: p.title,
@@ -49,8 +62,19 @@ const personJsonLd = {
   '@type': 'Person',
   name: profile.name,
   url: profile.siteUrl,
-  jobTitle: 'Software Engineering Undergraduate & Full-Stack Developer',
-  sameAs: [profile.socials.github, profile.socials.linkedin, profile.socials.kivrenza],
+  image: ogImageUrl,
+  jobTitle: 'Full-Stack Software Developer & Founder of Kivrenza Technologies',
+  worksFor: {
+    '@type': 'Organization',
+    name: profile.founder.company,
+    url: profile.founder.website,
+  },
+  sameAs: [
+    profile.socials.github,
+    profile.socials.linkedin,
+    profile.socials.fiverr,
+    profile.socials.kivrenza,
+  ],
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Gampaha',
@@ -63,6 +87,9 @@ const structuredData = jsonLd
     ? [personJsonLd, ...jsonLd]
     : [personJsonLd, jsonLd]
   : [personJsonLd];
+
+const isActive = (href: string) =>
+  href === '/' ? currentPath === '/' : currentPath === href || currentPath.startsWith(`${href}/`);
 ---
 
 <!doctype html>
@@ -74,18 +101,39 @@ const structuredData = jsonLd
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
+    {profile.siteVerification.google && (
+      <meta name="google-site-verification" content={profile.siteVerification.google} />
+    )}
+    {profile.siteVerification.bing && (
+      <meta name="msvalidate.01" content={profile.siteVerification.bing} />
+    )}
 
     <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={profile.name} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
-    <meta property="og:image" content={`${profile.siteUrl}/my-photo.jpg`} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${profile.name} — Full-Stack Developer & Kivrenza Founder`} />
+
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
 
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="application/rss+xml" title={`${profile.name} — Technical Writing`} href="/rss.xml" />
+
+    {profile.analytics.provider === 'plausible' && profile.analytics.scriptUrl && (
+      <script defer data-domain={profile.analytics.domain} src={profile.analytics.scriptUrl}></script>
+    )}
+    {profile.analytics.provider === 'umami' && profile.analytics.scriptUrl && profile.analytics.websiteId && (
+      <script defer src={profile.analytics.scriptUrl} data-website-id={profile.analytics.websiteId}></script>
+    )}
 
     <script is:inline>
       (function () {
@@ -114,24 +162,25 @@ const structuredData = jsonLd
     </a>
 
     <header class="no-print sticky top-0 z-40 border-b border-border-subtle bg-bg/85 backdrop-blur-md">
-      <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
-        <a href="/" class="group flex items-center gap-2.5 font-display font-bold tracking-tight text-ink">
+      <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
+        <a href="/" class="group flex shrink-0 items-center gap-2.5 font-display font-bold tracking-tight text-ink">
           <img
             src={profile.brandLogo}
             alt="Nuwanaka Nadil logo"
-            width="36"
-            height="36"
-            class="h-9 w-9 rounded-full border border-accent/50 bg-black object-cover shadow-xs transition group-hover:border-accent"
+            width="34"
+            height="34"
+            class="h-8 w-8 rounded-full border border-accent/50 bg-black object-cover transition group-hover:border-accent"
           />
-          <span class="hidden text-base sm:inline">Nuwanaka Nadil</span>
+          <span class="text-sm sm:text-base">{profile.name}</span>
         </a>
 
         <nav aria-label="Primary navigation" class="hidden items-center gap-1 lg:flex">
-          {navLinks.map((link) => {
-            const active = currentPath === link.href || (link.href !== '/' && currentPath.startsWith(link.href));
+          {primaryNav.map((link) => {
+            const active = isActive(link.href);
             return (
               <a
                 href={link.href}
+                aria-current={active ? 'page' : undefined}
                 class:list={[
                   'rounded-lg px-3 py-1.5 text-sm font-medium transition',
                   active
@@ -143,13 +192,72 @@ const structuredData = jsonLd
               </a>
             );
           })}
+
+          <!-- Accessible More Dropdown -->
+          <div class="relative" id="more-menu-container">
+            <button
+              type="button"
+              id="more-menu-button"
+              aria-expanded="false"
+              aria-haspopup="true"
+              aria-controls="more-menu-panel"
+              class:list={[
+                'inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-sm font-medium transition',
+                isMoreActive
+                  ? 'bg-accent/15 text-accent'
+                  : 'text-ink-muted hover:bg-surface hover:text-ink',
+              ]}
+            >
+              <span>More</span>
+              <svg class="h-3.5 w-3.5 transition-transform" id="more-menu-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+            <div
+              id="more-menu-panel"
+              role="menu"
+              class="hidden absolute right-0 top-full mt-2 w-72 rounded-2xl border border-border-subtle bg-surface p-2 shadow-2xl"
+            >
+              <div class="grid grid-cols-1 gap-0.5">
+                {moreNav.map((item) => {
+                  const active = isActive(item.href);
+                  return (
+                    <a
+                      href={item.href}
+                      role="menuitem"
+                      class:list={[
+                        'flex items-center justify-between rounded-xl px-3 py-2 text-sm transition',
+                        active ? 'bg-accent/12 text-accent' : 'text-ink hover:bg-bg-subtle',
+                      ]}
+                    >
+                      <span class="font-medium">{item.label}</span>
+                      <span class="text-[11px] text-ink-muted">{item.hint}</span>
+                    </a>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+
+          <a
+            href="/contact"
+            aria-current={isActive('/contact') ? 'page' : undefined}
+            class:list={[
+              'rounded-lg px-3 py-1.5 text-sm font-medium transition',
+              isActive('/contact')
+                ? 'bg-accent/15 text-accent'
+                : 'text-ink-muted hover:bg-surface hover:text-ink',
+            ]}
+          >
+            Contact
+          </a>
         </nav>
 
         <div class="flex items-center gap-2">
           <button
             type="button"
             id="open-command-palette"
-            class="hidden items-center gap-2 rounded-lg border border-border-subtle bg-surface px-3 py-1.5 text-xs font-medium text-ink-muted transition hover:border-accent/50 hover:text-ink sm:inline-flex"
+            class="hidden items-center gap-2 rounded-lg border border-border-subtle bg-surface px-2.5 py-1.5 text-xs font-medium text-ink-muted transition hover:border-accent/50 hover:text-ink xl:inline-flex"
             aria-label="Open command palette"
           >
             <span>Search</span>
@@ -172,6 +280,13 @@ const structuredData = jsonLd
             </svg>
           </button>
 
+          <a
+            href="/contact?intent=client"
+            class="hidden items-center gap-1.5 rounded-lg bg-accent px-3.5 py-2 text-xs font-semibold text-neutral-950 transition hover:opacity-90 sm:inline-flex"
+          >
+            Hire Me
+          </a>
+
           <button
             type="button"
             id="mobile-menu-toggle"
@@ -190,17 +305,53 @@ const structuredData = jsonLd
       <nav
         id="mobile-nav"
         aria-label="Mobile navigation"
-        class="hidden border-t border-border-subtle bg-bg px-4 py-3 lg:hidden"
+        class="hidden border-t border-border-subtle bg-bg px-4 py-4 lg:hidden"
       >
         <div class="grid grid-cols-2 gap-2">
-          {navLinks.map((link) => (
+          {[...primaryNav, { href: '/contact', label: 'Contact' }].map((link) => (
             <a
               href={link.href}
-              class="rounded-lg border border-border-subtle bg-surface px-3 py-2 text-sm font-medium text-ink transition hover:border-accent/50"
+              class:list={[
+                'rounded-xl border px-3 py-2.5 text-sm font-semibold transition',
+                isActive(link.href)
+                  ? 'border-accent/50 bg-accent/10 text-accent'
+                  : 'border-border-subtle bg-surface text-ink hover:border-accent/50',
+              ]}
             >
               {link.label}
             </a>
           ))}
+        </div>
+
+        <p class="mt-4 mb-2 font-mono text-[11px] uppercase tracking-wider text-ink-muted">More</p>
+        <div class="grid grid-cols-2 gap-1.5">
+          {moreNav.map((link) => (
+            <a
+              href={link.href}
+              class="rounded-lg border border-border-subtle bg-bg-subtle px-3 py-2 text-xs font-medium text-ink-muted transition hover:border-accent/40 hover:text-ink"
+            >
+              {link.label}
+            </a>
+          ))}
+        </div>
+
+        <div class="mt-4 grid grid-cols-2 gap-2">
+          <a
+            href="/contact?intent=client"
+            class="inline-flex items-center justify-center rounded-xl bg-accent px-3 py-2.5 text-xs font-semibold text-neutral-950"
+          >
+            Hire Me
+          </a>
+          <a
+            href={fiverrLinks.profile}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-track-event="fiverr_profile_click"
+            data-track-label="mobile_nav"
+            class="inline-flex items-center justify-center rounded-xl border border-border-subtle bg-surface px-3 py-2.5 text-xs font-semibold text-ink"
+          >
+            Fiverr Profile ↗
+          </a>
         </div>
       </nav>
     </header>
@@ -211,8 +362,8 @@ const structuredData = jsonLd
 
     <footer class="no-print border-t border-border-subtle bg-bg-subtle/60">
       <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-        <div class="grid gap-8 md:grid-cols-3">
-          <div>
+        <div class="grid gap-8 md:grid-cols-4">
+          <div class="md:col-span-2">
             <div class="flex items-center gap-2.5 font-display font-bold text-ink">
               <img
                 src={profile.brandLogo}
@@ -223,40 +374,87 @@ const structuredData = jsonLd
               />
               <span>{profile.name}</span>
             </div>
-            <p class="mt-3 text-sm leading-relaxed text-ink-muted">
-              Software Engineering undergraduate at SLIIT &amp; Full-Stack Developer (Intern at AshkaNet IT Solutions). Based in {profile.location}.
+            <p class="mt-3 max-w-md text-sm leading-relaxed text-ink-muted">
+              Full-stack software developer &amp; founder of {profile.founder.company}. Building custom websites, web applications, dashboards, and mobile apps remotely from {profile.location}.
             </p>
-          </div>
-
-          <div class="grid grid-cols-2 gap-3 text-sm">
-            <a href="/projects" class="text-ink-muted hover:text-accent">Projects</a>
-            <a href="/about" class="text-ink-muted hover:text-accent">About</a>
-            <a href="/experience" class="text-ink-muted hover:text-accent">Experience</a>
-            <a href="/skills" class="text-ink-muted hover:text-accent">Skills</a>
-            <a href="/research" class="text-ink-muted hover:text-accent">Research</a>
-            <a href="/lab" class="text-ink-muted hover:text-accent">Engineering Lab</a>
-            <a href="/founder" class="text-ink-muted hover:text-accent">Kivrenza Founder</a>
-            <a href="/uses" class="text-ink-muted hover:text-accent">Uses</a>
+            <div class="mt-4 flex flex-wrap gap-3 text-xs">
+              <a href={`mailto:${profile.email}`} class="font-medium text-accent hover:underline">{profile.email}</a>
+              <span class="text-border-subtle">·</span>
+              <a href={`tel:${profile.phoneHref}`} class="text-ink-muted hover:text-accent">{profile.phone}</a>
+            </div>
           </div>
 
           <div class="space-y-2 text-sm">
-            <p class="font-mono text-xs uppercase tracking-wider text-ink-muted">Connect</p>
-            <div class="flex flex-wrap gap-3">
-              <a href={profile.socials.github} target="_blank" rel="noopener noreferrer" class="text-ink-muted hover:text-accent">GitHub</a>
-              <a href={profile.socials.linkedin} target="_blank" rel="noopener noreferrer" class="text-ink-muted hover:text-accent">LinkedIn</a>
-              <a href={profile.socials.kivrenza} target="_blank" rel="noopener noreferrer" class="text-ink-muted hover:text-accent">Kivrenza</a>
-              <a href="/rss.xml" class="text-ink-muted hover:text-accent">RSS</a>
-              <a href="/privacy" class="text-ink-muted hover:text-accent">Privacy</a>
+            <p class="font-mono text-xs uppercase tracking-wider text-ink-muted">Explore</p>
+            <div class="grid grid-cols-2 gap-2">
+              <a href="/projects" class="text-ink-muted hover:text-accent">Work</a>
+              <a href="/services" class="text-ink-muted hover:text-accent">Services</a>
+              <a href="/about" class="text-ink-muted hover:text-accent">About</a>
+              <a href="/experience" class="text-ink-muted hover:text-accent">Experience</a>
+              <a href="/resume" class="text-ink-muted hover:text-accent">Resume</a>
+              <a href="/founder" class="text-ink-muted hover:text-accent">Kivrenza</a>
+              <a href="/lab" class="text-ink-muted hover:text-accent">Lab</a>
+              <a href="/blog" class="text-ink-muted hover:text-accent">Writing</a>
+            </div>
+          </div>
+
+          <div class="space-y-2 text-sm">
+            <p class="font-mono text-xs uppercase tracking-wider text-ink-muted">Connect &amp; Hire</p>
+            <div class="flex flex-col gap-2">
+              <a href="/contact?intent=client" class="font-medium text-accent hover:underline">Start a Project →</a>
+              <a
+                href={fiverrLinks.profile}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-track-event="fiverr_profile_click"
+                data-track-label="footer"
+                class="text-ink-muted hover:text-accent"
+              >
+                Hire on Fiverr ↗
+              </a>
+              <a
+                href={profile.socials.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-track-event="github_click"
+                data-track-label="footer"
+                class="text-ink-muted hover:text-accent"
+              >
+                GitHub ↗
+              </a>
+              <a href={profile.socials.linkedin} target="_blank" rel="noopener noreferrer" class="text-ink-muted hover:text-accent">
+                LinkedIn ↗
+              </a>
+              <a href={profile.socials.kivrenza} target="_blank" rel="noopener noreferrer" class="text-ink-muted hover:text-accent">
+                Kivrenza Technologies ↗
+              </a>
             </div>
           </div>
         </div>
 
         <div class="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-border-subtle pt-6 text-xs text-ink-muted">
           <p>© {new Date().getFullYear()} {profile.name}. Built with Astro, React Islands &amp; Tailwind CSS.</p>
-          <p class="font-mono">Press Ctrl+K / ⌘K for quick navigation</p>
+          <div class="flex items-center gap-4">
+            <a href="/privacy" class="hover:text-accent">Privacy</a>
+            <a href="/rss.xml" class="hover:text-accent">RSS</a>
+            <span class="hidden font-mono sm:inline">Press Ctrl+K / ⌘K</span>
+          </div>
         </div>
       </div>
     </footer>
+
+    <!-- Floating Contact Action (spaced cleanly left of Assistant, never overlapping) -->
+    {currentPath !== '/contact' && currentPath !== '/contact/' && (
+      <div class="no-print fixed bottom-5 right-20 z-30 sm:right-44">
+        <a
+          href="/contact?intent=client"
+          class="inline-flex items-center gap-1.5 rounded-full bg-accent px-3.5 py-2.5 text-xs font-semibold text-neutral-950 shadow-xl transition hover:opacity-90"
+          aria-label="Start a project inquiry"
+        >
+          <span>Start a Project</span>
+        </a>
+      </div>
+    )}
 
     <div class="no-print">
       <CommandPalette client:idle projects={paletteProjects} />
@@ -280,9 +478,54 @@ const structuredData = jsonLd
           menuBtn.setAttribute('aria-expanded', String(!isHidden));
         });
 
+        // Accessible More dropdown
+        const moreBtn = document.getElementById('more-menu-button');
+        const morePanel = document.getElementById('more-menu-panel');
+        const moreChevron = document.getElementById('more-menu-chevron');
+        const moreContainer = document.getElementById('more-menu-container');
+
+        const setMoreOpen = (open) => {
+          morePanel?.classList.toggle('hidden', !open);
+          moreBtn?.setAttribute('aria-expanded', String(open));
+          moreChevron?.classList.toggle('rotate-180', open);
+        };
+
+        moreBtn?.addEventListener('click', () => {
+          const isOpen = moreBtn.getAttribute('aria-expanded') === 'true';
+          setMoreOpen(!isOpen);
+        });
+
+        document.addEventListener('click', (e) => {
+          if (moreContainer && !moreContainer.contains(e.target)) {
+            setMoreOpen(false);
+          }
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            setMoreOpen(false);
+          }
+        });
+
         const cmdBtn = document.getElementById('open-command-palette');
         cmdBtn?.addEventListener('click', () => {
           window.dispatchEvent(new CustomEvent('nn:open-command-palette'));
+        });
+
+        // Privacy-safe declarative event tracking (no PII, no-op unless provider configured)
+        document.addEventListener('click', (e) => {
+          const target = e.target instanceof Element ? e.target.closest('[data-track-event]') : null;
+          if (!target) return;
+          const name = target.getAttribute('data-track-event');
+          const label = target.getAttribute('data-track-label') || '';
+          if (!name) return;
+          try {
+            if (typeof window.plausible === 'function') {
+              window.plausible(name, label ? { props: { label } } : undefined);
+            } else if (window.umami && typeof window.umami.track === 'function') {
+              window.umami.track(name, label ? { label } : undefined);
+            }
+          } catch {}
         });
       })();
     </script>

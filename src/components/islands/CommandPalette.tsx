@@ -52,7 +52,9 @@ export function CommandPalette({ projects }: { projects: PaletteProject[] }) {
   const items = useMemo<CommandItem[]>(() => {
     const base: CommandItem[] = [
       { id: 'home', label: 'Home', hint: '/', group: 'Pages', href: '/' },
-      { id: 'projects', label: 'Projects Directory', hint: '/projects', group: 'Pages', href: '/projects' },
+      { id: 'projects', label: 'Work & Case Studies', hint: '/projects', group: 'Pages', href: '/projects' },
+      { id: 'services', label: 'Development Services & Pricing', hint: '/services', group: 'Pages', href: '/services' },
+      { id: 'estimator', label: 'Interactive Project Estimator', hint: '/services#estimator', group: 'Pages', href: '/services#estimator' },
       { id: 'about', label: 'About Nuwanaka', hint: '/about', group: 'Pages', href: '/about' },
       { id: 'experience', label: 'Experience & Education', hint: '/experience', group: 'Pages', href: '/experience' },
       { id: 'skills', label: 'Technical Capabilities', hint: '/skills', group: 'Pages', href: '/skills' },
@@ -60,8 +62,16 @@ export function CommandPalette({ projects }: { projects: PaletteProject[] }) {
       { id: 'research', label: 'Research Interests', hint: '/research', group: 'Pages', href: '/research' },
       { id: 'lab', label: 'Engineering Lab', hint: '/lab', group: 'Pages', href: '/lab' },
       { id: 'blog', label: 'Technical Writing', hint: '/blog', group: 'Pages', href: '/blog' },
-      { id: 'resume', label: 'Recruiter Résumé', hint: '/resume', group: 'Pages', href: '/resume' },
-      { id: 'contact', label: 'Contact & Inquiries', hint: '/contact', group: 'Pages', href: '/contact' },
+      { id: 'resume', label: 'Recruiter Resume', hint: '/resume', group: 'Pages', href: '/resume' },
+      { id: 'contact', label: 'Start a Project / Contact', hint: '/contact?intent=client', group: 'Pages', href: '/contact?intent=client' },
+      {
+        id: 'fiverr',
+        label: 'Hire on Fiverr',
+        hint: 'fiverr.com/slnsproduct',
+        group: 'External',
+        href: 'https://www.fiverr.com/slnsproduct',
+        external: true,
+      },
       {
         id: 'github',
         label: 'Open GitHub Profile',

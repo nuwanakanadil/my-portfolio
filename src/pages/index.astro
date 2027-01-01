@@ -1,11 +1,16 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import TestimonialsSection from '../components/TestimonialsSection.astro';
 import { profile } from '../data/profile';
-import { getFeaturedProjects } from '../data/projects';
-import githubCache from '../data/github.json';
+import { getFeaturedProjects, getProjectBySlug } from '../data/projects';
+import { developmentProcess, faqs, fiverrLinks, services } from '../data/services';
 
-const featuredProjects = getFeaturedProjects();
+const coreFeatured = getFeaturedProjects();
+const kivrenzaFlow = getProjectBySlug('kivrenza-flow');
+const selectedProjects = kivrenzaFlow ? [...coreFeatured, kivrenzaFlow] : coreFeatured;
+const homeServices = services.filter((s) => s.featuredOnHome);
+
 const publishedPosts = (await getCollection('blog', ({ data }) => !data.draft))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
   .slice(0, 2);
@@ -13,179 +18,317 @@ const publishedPosts = (await getCollection('blog', ({ data }) => !data.draft))
 const websiteJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
-  name: `${profile.name} — Software Engineering Portfolio`,
+  name: profile.seoTitle,
   url: profile.siteUrl,
+  description: profile.seoDescription,
+};
+
+const serviceListJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Software Development Services by Nuwanaka Nadil',
+  itemListElement: homeServices.map((s, idx) => ({
+    '@type': 'ListItem',
+    position: idx + 1,
+    item: {
+      '@type': 'Service',
+      name: s.title,
+      description: s.description,
+      provider: { '@type': 'Person', name: profile.name },
+      areaServed: 'Worldwide',
+      url: `${profile.siteUrl}/services#${s.slug}`,
+    },
+  })),
 };
 ---
 
 <BaseLayout
-  title={`${profile.name} — Software Engineering Undergraduate & Full-Stack Developer`}
-  description={profile.heroSubtitle}
-  jsonLd={websiteJsonLd}
+  title={profile.seoTitle}
+  description={profile.seoDescription}
+  jsonLd={[websiteJsonLd, serviceListJsonLd]}
 >
-  <!-- Hero -->
+  <!-- 1. Hero Section (Compact & conversion-focused on mobile and desktop) -->
   <section class="tech-grid relative overflow-hidden border-b border-border-subtle">
-    <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[1.2fr_0.8fr] lg:py-24">
+    <div class="mx-auto grid max-w-6xl items-center gap-8 px-4 py-9 sm:px-6 sm:py-14 lg:grid-cols-[1.25fr_0.75fr] lg:py-20">
       <div>
-        <div class="inline-flex items-center gap-2 rounded-full border border-accent/35 bg-surface px-3.5 py-1 text-xs font-medium text-accent">
-          <span class="h-2 w-2 rounded-full bg-accent"></span>
-          <span>{profile.availability.status}</span>
-        </div>
+        {profile.availability.showBadge && profile.availability.isOpen && (
+          <div class="inline-flex items-center gap-2 rounded-full border border-accent/35 bg-surface px-3 py-1 text-xs font-medium text-accent">
+            <span class="h-2 w-2 rounded-full bg-accent"></span>
+            <span>{profile.availability.status}</span>
+          </div>
+        )}
 
-        <h1 class="mt-6 font-display text-4xl font-bold leading-[1.08] tracking-tight text-ink sm:text-5xl lg:text-6xl">
+        <h1 class="mt-4 font-display text-3xl font-bold leading-[1.08] tracking-tight text-ink sm:text-5xl lg:text-[3.35rem]">
           {profile.heroHeadline}
         </h1>
 
-        <p class="mt-6 max-w-2xl text-base leading-relaxed text-ink-muted sm:text-lg">
+        <p class="mt-4 max-w-2xl text-sm leading-relaxed text-ink-muted sm:text-base lg:text-lg">
           {profile.heroSubtitle}
         </p>
 
-        <div class="mt-8 flex flex-wrap items-center gap-3">
+        <p class="mt-2.5 font-mono text-xs text-ink-muted">
+          {profile.availability.remoteNote}
+        </p>
+
+        <div class="mt-6 flex flex-wrap items-center gap-2.5 sm:gap-3">
           <a
-            href="/projects"
-            class="inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-neutral-950 shadow-sm transition hover:opacity-90"
+            href="/contact?intent=client"
+            class="inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-2.5 text-sm font-semibold text-neutral-950 shadow-sm transition hover:opacity-90 sm:py-3"
           >
-            Explore my work
+            Start a Project
             <span aria-hidden="true">→</span>
           </a>
           <a
-            href="/resume"
-            class="inline-flex items-center gap-2 rounded-xl border border-border-subtle bg-surface px-5 py-3 text-sm font-semibold text-ink transition hover:border-accent/50"
+            href="#selected-work"
+            class="inline-flex items-center gap-2 rounded-xl border border-border-subtle bg-surface px-4 py-2.5 text-sm font-semibold text-ink transition hover:border-accent/50 sm:px-5 sm:py-3"
           >
-            Recruiter Résumé
+            View My Work
           </a>
+          <a
+            href={fiverrLinks.profile}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-track-event="fiverr_profile_click"
+            data-track-label="hero"
+            class="inline-flex items-center gap-1.5 rounded-xl border border-accent/40 bg-accent/10 px-4 py-2.5 text-sm font-semibold text-accent transition hover:bg-accent/20 sm:py-3"
+          >
+            Hire Me on Fiverr ↗
+          </a>
+        </div>
+
+        <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-medium text-ink-muted">
+          <a
+            href="/resume"
+            data-track-event="resume_download"
+            data-track-label="hero"
+            class="hover:text-accent"
+          >
+            Download Resume →
+          </a>
+          <span class="text-border-subtle" aria-hidden="true">·</span>
           <a
             href={profile.socials.github}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 rounded-xl border border-border-subtle bg-surface px-4 py-3 text-sm font-medium text-ink-muted transition hover:border-accent/50 hover:text-ink"
+            data-track-event="github_click"
+            data-track-label="hero"
+            class="hover:text-accent"
           >
-            GitHub
+            GitHub ↗
           </a>
+          <span class="text-border-subtle" aria-hidden="true">·</span>
           <a
             href={profile.socials.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 rounded-xl border border-border-subtle bg-surface px-4 py-3 text-sm font-medium text-ink-muted transition hover:border-accent/50 hover:text-ink"
+            class="hover:text-accent"
           >
-            LinkedIn
+            LinkedIn ↗
+          </a>
+          <span class="text-border-subtle" aria-hidden="true">·</span>
+          <a href="/services#estimator" class="hover:text-accent">
+            Estimate Your Project →
           </a>
         </div>
       </div>
 
-      <div class="mx-auto w-full max-w-sm">
-        <div class="rounded-3xl border border-border-subtle bg-surface p-5 shadow-2xl">
-          <div class="flex items-center justify-between border-b border-border-subtle pb-3">
-            <span class="font-mono text-xs text-ink-muted">nuwanaka.profile</span>
-            <span class="rounded-full bg-accent/15 px-2.5 py-0.5 font-mono text-[11px] font-medium text-accent">SLIIT · Sri Lanka</span>
-          </div>
-          <div class="mt-5 flex flex-col items-center text-center">
-            <div class="h-40 w-40 overflow-hidden rounded-2xl border-2 border-accent/40 bg-bg-subtle">
+      <!-- Compact Portrait & Application Preview Card -->
+      <div class="w-full">
+        <div class="surface-card rounded-2xl p-4 sm:p-5">
+          <div class="flex items-center gap-4">
+            <div class="h-20 w-20 shrink-0 overflow-hidden rounded-2xl border border-accent/40 bg-bg-subtle sm:h-24 sm:w-24">
               <img
                 src={profile.avatar}
-                alt="Portrait of Nuwanaka Nadil"
-                width="320"
-                height="320"
+                alt="Portrait of Nuwanaka Nadil, Full-Stack Developer"
+                width="192"
+                height="192"
                 loading="eager"
+                fetchpriority="high"
                 class="h-full w-full object-cover"
               />
             </div>
-            <h2 class="mt-4 font-display text-2xl font-bold text-ink">{profile.name}</h2>
-            <p class="mt-1 text-sm text-ink-muted">Software Engineering Undergraduate · Full-Stack Developer</p>
-            <p class="mt-1 font-mono text-xs text-accent">Intern @ AshkaNet IT Solutions</p>
+            <div class="min-w-0">
+              <p class="font-display text-lg font-bold text-ink sm:text-xl">{profile.name}</p>
+              <p class="text-xs text-ink-muted sm:text-sm">Full-Stack Developer · Kivrenza Founder</p>
+              <p class="mt-1 font-mono text-[11px] text-accent">React · Laravel · Next.js · Spring Boot · Kotlin</p>
+            </div>
           </div>
-          <div class="mt-5 grid grid-cols-2 gap-2.5 border-t border-border-subtle pt-4 text-left text-xs">
-            <div class="rounded-xl bg-bg p-3">
-              <p class="font-mono text-ink-muted">Location</p>
-              <p class="mt-0.5 font-semibold text-ink">{profile.location}</p>
-            </div>
-            <div class="rounded-xl bg-bg p-3">
-              <p class="font-mono text-ink-muted">Degree</p>
-              <p class="mt-0.5 font-semibold text-ink">BSc Software Eng.</p>
-            </div>
+
+          <!-- Genuine Project Snapshot Strip -->
+          <div class="mt-4 grid grid-cols-2 gap-2 border-t border-border-subtle pt-4">
+            <a href="/projects/rewear" class="group overflow-hidden rounded-xl border border-border-subtle bg-bg">
+              <img
+                src="/projects/demo/1.png"
+                alt="ReWear apparel marketplace preview"
+                width="320"
+                height="180"
+                loading="eager"
+                class="aspect-video w-full object-cover transition duration-300 group-hover:scale-[1.03]"
+              />
+              <p class="px-2 py-1 font-mono text-[10px] text-ink-muted group-hover:text-accent">ReWear · Marketplace</p>
+            </a>
+            <a href="/projects/kivrenza-flow" class="group overflow-hidden rounded-xl border border-border-subtle bg-bg">
+              <img
+                src="/projects/kivrenza-flow-dashboard.png"
+                alt="Kivrenza Flow workflow SaaS preview"
+                width="320"
+                height="180"
+                loading="eager"
+                class="aspect-video w-full object-cover transition duration-300 group-hover:scale-[1.03]"
+              />
+              <p class="px-2 py-1 font-mono text-[10px] text-ink-muted group-hover:text-accent">Kivrenza Flow · SaaS</p>
+            </a>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Professional Overview -->
-  <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-    <div class="grid gap-5 md:grid-cols-3">
-      <div class="rounded-2xl border border-border-subtle bg-surface p-6">
-        <p class="font-mono text-xs uppercase tracking-wider text-accent">01 · Full-Stack Engineering</p>
-        <h2 class="mt-2 font-display text-xl font-semibold text-ink">Web &amp; Mobile Systems</h2>
-        <p class="mt-2 text-sm leading-relaxed text-ink-muted">
-          Building full-stack web and mobile applications using Laravel, Vue.js, React, Next.js, Angular, Spring Boot, Node.js, FastAPI, and Kotlin with REST APIs, JWT auth, and microservices.
-        </p>
+  <!-- 2. Compact Credibility Highlights -->
+  <section aria-label="Verified engineering credibility" class="border-b border-border-subtle bg-bg-subtle/40">
+    <div class="mx-auto grid max-w-6xl grid-cols-2 gap-3 px-4 py-5 sm:px-6 lg:grid-cols-4 lg:gap-4">
+      <div class="rounded-xl border border-border-subtle bg-surface px-3.5 py-3">
+        <p class="font-mono text-[11px] text-accent">Industry Experience</p>
+        <p class="mt-0.5 text-xs font-semibold text-ink sm:text-sm">Full-Stack Intern @ AshkaNet</p>
+        <p class="mt-0.5 text-[11px] text-ink-muted">Client logistics · Laravel &amp; Vue</p>
       </div>
-      <div class="rounded-2xl border border-border-subtle bg-surface p-6">
-        <p class="font-mono text-xs uppercase tracking-wider text-accent">02 · Industry Experience</p>
-        <h2 class="mt-2 font-display text-xl font-semibold text-ink">AshkaNet IT Solutions</h2>
-        <p class="mt-2 text-sm leading-relaxed text-ink-muted">
-          Software Engineering Intern (Feb 2026 – Jan 2027) building client logistics management features with Laravel, Vue.js, PHP, JavaScript, and MySQL in a startup team.
-        </p>
+      <div class="rounded-xl border border-border-subtle bg-surface px-3.5 py-3">
+        <p class="font-mono text-[11px] text-accent">Academic &amp; Leadership</p>
+        <p class="mt-0.5 text-xs font-semibold text-ink sm:text-sm">SLIIT Software Engineering</p>
+        <p class="mt-0.5 text-[11px] text-ink-muted">Dean’s List · 5-Sem Team Lead</p>
       </div>
-      <div class="rounded-2xl border border-border-subtle bg-surface p-6">
-        <p class="font-mono text-xs uppercase tracking-wider text-accent">03 · Leadership &amp; SLIIT</p>
-        <h2 class="mt-2 font-display text-xl font-semibold text-ink">Team Leader &amp; Batch Rep</h2>
-        <p class="mt-2 text-sm leading-relaxed text-ink-muted">
-          Fourth-year BSc (Hons) Software Engineering undergraduate at SLIIT (Dean’s List Y1S1), Batch Representative, and Team Leader across five consecutive project semesters.
-        </p>
+      <div class="rounded-xl border border-border-subtle bg-surface px-3.5 py-3">
+        <p class="font-mono text-[11px] text-accent">Founder &amp; Builder</p>
+        <p class="mt-0.5 text-xs font-semibold text-ink sm:text-sm">Kivrenza Technologies</p>
+        <p class="mt-0.5 text-[11px] text-ink-muted">Flow SaaS &amp; ERP platforms</p>
+      </div>
+      <div class="rounded-xl border border-border-subtle bg-surface px-3.5 py-3">
+        <p class="font-mono text-[11px] text-accent">Transparent Pricing</p>
+        <p class="mt-0.5 text-xs font-semibold text-ink sm:text-sm">Starts from $15 on Fiverr</p>
+        <p class="mt-0.5 text-[11px] text-ink-muted">Direct or Fiverr · Remote LK</p>
       </div>
     </div>
   </section>
 
-  <!-- Featured Projects -->
-  <section class="border-y border-border-subtle bg-bg-subtle/50 py-16">
+  <!-- 3. Selected Projects (Appears early on mobile & desktop) -->
+  <section id="selected-work" aria-labelledby="projects-heading" class="py-12 sm:py-16">
     <div class="mx-auto max-w-6xl px-4 sm:px-6">
       <div class="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p class="font-mono text-xs uppercase tracking-wider text-accent">Selected Case Studies</p>
-          <h2 class="mt-1 font-display text-3xl font-bold text-ink">Featured Engineering Work</h2>
+          <p class="font-mono text-xs uppercase tracking-wider text-accent">Selected Work</p>
+          <h2 id="projects-heading" class="mt-1 font-display text-2xl font-bold text-ink sm:text-3xl">
+            Real Applications Built Across Web, SaaS &amp; Mobile
+          </h2>
+          <p class="mt-1.5 max-w-2xl text-sm text-ink-muted">
+            Each project is clearly labeled as a founder product, personal project, or academic group project—with real screenshots and honest engineering scope.
+          </p>
         </div>
-        <a href="/projects" class="text-sm font-semibold text-accent hover:underline">View all 9 projects →</a>
+        <a href="/projects" class="text-sm font-semibold text-accent hover:underline">
+          View all 9 projects →
+        </a>
       </div>
 
-      <div class="mt-8 grid gap-6 md:grid-cols-2">
-        {featuredProjects.map((project) => (
-          <article class="group flex flex-col overflow-hidden rounded-2xl border border-border-subtle bg-surface transition hover:border-accent/50">
-            <a href={`/projects/${project.slug}`} class="aspect-video overflow-hidden bg-bg-subtle">
+      <div class="mt-7 grid gap-5 md:grid-cols-2">
+        {selectedProjects.map((project, idx) => (
+          <article
+            class:list={[
+              'surface-card group flex flex-col overflow-hidden rounded-2xl',
+              idx === selectedProjects.length - 1 && selectedProjects.length % 2 === 1 ? 'md:col-span-2 lg:grid lg:grid-cols-[1.1fr_1fr]' : '',
+            ]}
+          >
+            <a
+              href={`/projects/${project.slug}`}
+              data-track-event="project_view"
+              data-track-label={project.slug}
+              class="block aspect-video overflow-hidden bg-bg-subtle lg:h-full"
+            >
               <img
                 src={project.coverImage}
-                alt={`${project.title} preview`}
-                loading="lazy"
+                alt={`${project.title} — ${project.subtitle}`}
+                width="800"
+                height="450"
+                loading={idx < 2 ? 'eager' : 'lazy'}
                 class="h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]"
               />
             </a>
-            <div class="flex flex-1 flex-col p-6">
+
+            <div class="flex flex-1 flex-col p-5 sm:p-6">
               <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
                 <span class="font-mono text-accent">{project.category} · {project.year}</span>
-                <span class="rounded-full border border-border-subtle bg-bg px-2.5 py-0.5 font-medium text-ink-muted">
-                  {project.status}
+                <span class="rounded-full border border-border-subtle bg-bg px-2.5 py-0.5 text-[11px] font-medium text-ink-muted">
+                  {project.projectType}
                 </span>
               </div>
-              <h3 class="mt-3 font-display text-2xl font-bold text-ink">
-                <a href={`/projects/${project.slug}`} class="hover:text-accent">{project.title}</a>
+
+              <h3 class="mt-2.5 font-display text-xl font-bold text-ink sm:text-2xl">
+                <a href={`/projects/${project.slug}`} class="hover:text-accent">
+                  {project.title}
+                </a>
               </h3>
-              <p class="mt-2 flex-1 text-sm leading-relaxed text-ink-muted">{project.summary}</p>
+              <p class="mt-1 text-xs font-medium text-ink-muted">{project.subtitle}</p>
+              <p class="mt-2.5 text-sm leading-relaxed text-ink-muted">{project.summary}</p>
+
+              {project.commercialCapabilities && project.commercialCapabilities.length > 0 && (
+                <ul class="mt-3 grid grid-cols-1 gap-1 text-xs text-ink sm:grid-cols-2">
+                  {project.commercialCapabilities.slice(0, 4).map((cap) => (
+                    <li class="flex items-start gap-1.5">
+                      <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"></span>
+                      <span class="text-ink-muted">{cap}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+
               <div class="mt-4 flex flex-wrap gap-1.5">
                 {project.techStack.slice(0, 5).map((tech) => (
-                  <span class="rounded-md bg-bg px-2 py-1 font-mono text-xs text-ink-muted">{tech}</span>
+                  <span class="rounded-md border border-border-subtle bg-bg px-2 py-0.5 font-mono text-[11px] text-ink-muted">
+                    {tech}
+                  </span>
                 ))}
               </div>
-              <div class="mt-5 flex flex-wrap items-center gap-4 border-t border-border-subtle pt-4 text-sm font-medium">
-                <a href={`/projects/${project.slug}`} class="text-accent hover:underline">Read Case Study →</a>
-                {project.liveUrl && (
-                  <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" class="text-ink-muted hover:text-ink">
-                    Live Demo ↗
+
+              <div class="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-border-subtle pt-4 text-xs font-semibold sm:text-sm">
+                <div class="flex flex-wrap items-center gap-3">
+                  <a
+                    href={`/projects/${project.slug}`}
+                    data-track-event="project_view"
+                    data-track-label={project.slug}
+                    class="text-accent hover:underline"
+                  >
+                    Case Study →
                   </a>
-                )}
-                {project.githubUrl && (
-                  <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" class="text-ink-muted hover:text-ink">
-                    Source ↗
-                  </a>
-                )}
+                  {project.liveUrl && (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-track-event="live_demo_click"
+                      data-track-label={project.slug}
+                      class="text-ink-muted hover:text-ink"
+                    >
+                      Live Demo ↗
+                    </a>
+                  )}
+                  {project.githubUrl && (
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-track-event="github_click"
+                      data-track-label={project.slug}
+                      class="text-ink-muted hover:text-ink"
+                    >
+                      GitHub ↗
+                    </a>
+                  )}
+                </div>
+
+                <a
+                  href={`/contact?intent=client&project=${encodeURIComponent(project.title)}&service=${encodeURIComponent(project.recommendedService || 'Web application')}`}
+                  class="rounded-lg border border-accent/40 bg-accent/10 px-3 py-1.5 text-xs font-semibold text-accent transition hover:bg-accent hover:text-neutral-950"
+                >
+                  Build Something Similar
+                </a>
               </div>
             </div>
           </article>
@@ -194,154 +337,269 @@ const websiteJsonLd = {
     </div>
   </section>
 
-  <!-- Technical Capabilities -->
-  <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-    <div class="flex flex-wrap items-end justify-between gap-4">
-      <div>
-        <p class="font-mono text-xs uppercase tracking-wider text-accent">Capabilities</p>
-        <h2 class="mt-1 font-display text-3xl font-bold text-ink">Technical Stack by Domain</h2>
+  <!-- 4. Development Services (Compact Commercial Overview) -->
+  <section aria-labelledby="services-heading" class="border-y border-border-subtle bg-bg-subtle/50 py-14 sm:py-16">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-wider text-accent">Services &amp; Starting Prices</p>
+          <h2 id="services-heading" class="mt-1 font-display text-2xl font-bold text-ink sm:text-3xl">
+            How I Can Help Your Business
+          </h2>
+          <p class="mt-1.5 max-w-2xl text-sm text-ink-muted">
+            Starting prices apply to clearly defined starter scopes. Hire directly for custom software or order verified packages on Fiverr.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2.5">
+          <a
+            href="/services#estimator"
+            class="rounded-xl bg-accent px-4 py-2 text-xs font-semibold text-neutral-950 transition hover:opacity-90 sm:text-sm"
+          >
+            Open Project Estimator →
+          </a>
+          <a
+            href="/services"
+            class="rounded-xl border border-border-subtle bg-surface px-4 py-2 text-xs font-semibold text-ink transition hover:border-accent/50 sm:text-sm"
+          >
+            All 9 Services
+          </a>
+        </div>
       </div>
-      <a href="/skills" class="text-sm font-semibold text-accent hover:underline">Full capability matrix →</a>
-    </div>
 
-    <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-      {profile.skills.map((group) => (
-        <div class="rounded-2xl border border-border-subtle bg-surface p-6">
-          <h3 class="font-display text-lg font-semibold text-ink">{group.title}</h3>
-          <p class="mt-1.5 text-xs leading-relaxed text-ink-muted">{group.summary}</p>
-          <div class="mt-4 flex flex-wrap gap-2">
-            {group.items.map((item) => (
-              <span class="rounded-lg border border-border-subtle bg-bg px-2.5 py-1 font-mono text-xs text-ink">
-                {item}
-              </span>
+      <div class="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {homeServices.map((service) => (
+          <div class="surface-card flex flex-col justify-between rounded-2xl p-5">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="font-display text-lg font-bold text-ink">{service.title}</h3>
+                <span class="shrink-0 rounded-full border border-accent/35 bg-accent/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-accent">
+                  {service.priceLabel}
+                </span>
+              </div>
+              <p class="mt-2 text-sm leading-relaxed text-ink-muted">{service.description}</p>
+              <p class="mt-2.5 text-[11px] text-ink-muted">{service.scopeNote}</p>
+            </div>
+
+            <div class="mt-5 flex flex-wrap items-center gap-2.5 border-t border-border-subtle pt-4 text-xs font-semibold">
+              <a
+                href={`/contact?intent=client&service=${encodeURIComponent(service.inquiryProjectType)}&subject=${encodeURIComponent(`Inquiry: ${service.title}`)}`}
+                class="rounded-lg bg-accent/15 px-3 py-1.5 text-accent transition hover:bg-accent hover:text-neutral-950"
+              >
+                Discuss Project
+              </a>
+              {service.fiverrUrl && (
+                <a
+                  href={service.fiverrUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-track-event="fiverr_gig_click"
+                  data-track-label={service.id}
+                  class="rounded-lg border border-border-subtle bg-bg px-3 py-1.5 text-ink-muted transition hover:border-accent/50 hover:text-ink"
+                >
+                  Order on Fiverr ↗
+                </a>
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Development Process -->
+  <section aria-labelledby="process-heading" class="py-14 sm:py-16">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <p class="font-mono text-xs uppercase tracking-wider text-accent">Workflow</p>
+      <h2 id="process-heading" class="mt-1 font-display text-2xl font-bold text-ink sm:text-3xl">
+        Clear, Predictable Development Process
+      </h2>
+
+      <ol class="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {developmentProcess.map((item) => (
+          <li class="surface-card rounded-2xl p-5">
+            <span class="font-mono text-xs font-bold text-accent">{item.step}</span>
+            <h3 class="mt-1.5 font-display text-lg font-semibold text-ink">{item.title}</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-ink-muted">{item.description}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- 6. About Me + Compact Technical Destinations -->
+  <section aria-labelledby="about-heading" class="border-y border-border-subtle bg-bg-subtle/50 py-14 sm:py-16">
+    <div class="mx-auto grid max-w-6xl gap-8 px-4 sm:px-6 lg:grid-cols-[1.1fr_0.9fr]">
+      <div>
+        <p class="font-mono text-xs uppercase tracking-wider text-accent">About Me</p>
+        <h2 id="about-heading" class="mt-1 font-display text-2xl font-bold text-ink sm:text-3xl">
+          Practical Full-Stack Engineer, Student &amp; Builder
+        </h2>
+        <p class="mt-3 text-sm leading-relaxed text-ink-muted sm:text-base">
+          I combine hands-on industry experience—building client logistics software in Laravel, Vue.js, and MySQL at AshkaNet IT Solutions—with strong software engineering fundamentals as a fourth-year BSc (Hons) Software Engineering undergraduate at SLIIT.
+        </p>
+        <p class="mt-3 text-sm leading-relaxed text-ink-muted sm:text-base">
+          Whether you are a business owner who needs a reliable website or custom internal portal, or an engineering team evaluating my code, I focus on clean architecture, responsive interfaces, honest scope, and maintainable delivery.
+        </p>
+
+        <div class="mt-5 flex flex-wrap gap-2.5 text-xs font-semibold sm:text-sm">
+          <a href="/about" class="rounded-xl border border-border-subtle bg-surface px-4 py-2 text-ink hover:border-accent/50">
+            Full Bio →
+          </a>
+          <a href="/experience" class="rounded-xl border border-border-subtle bg-surface px-4 py-2 text-ink hover:border-accent/50">
+            Experience &amp; Education
+          </a>
+          <a href="/resume" class="rounded-xl border border-border-subtle bg-surface px-4 py-2 text-ink hover:border-accent/50">
+            Recruiter Resume
+          </a>
+        </div>
+      </div>
+
+      <!-- Compact Links to Technical Content -->
+      <div class="grid gap-3 sm:grid-cols-2">
+        <a href="/lab" class="surface-card rounded-2xl p-4">
+          <p class="font-mono text-[11px] text-accent">Interactive</p>
+          <h3 class="mt-1 font-display text-base font-bold text-ink">Engineering Lab</h3>
+          <p class="mt-1 text-xs leading-relaxed text-ink-muted">Sorting visualizer, regression explorer &amp; simulated developer terminal.</p>
+        </a>
+        <a href="/skills" class="surface-card rounded-2xl p-4">
+          <p class="font-mono text-[11px] text-accent">Capabilities</p>
+          <h3 class="mt-1 font-display text-base font-bold text-ink">Full Tech Matrix</h3>
+          <p class="mt-1 text-xs leading-relaxed text-ink-muted">React, Next.js, Vue, Astro, Laravel, Spring Boot, Node.js, Kotlin &amp; Docker.</p>
+        </a>
+        <a href="/blog" class="surface-card rounded-2xl p-4">
+          <p class="font-mono text-[11px] text-accent">Articles ({publishedPosts.length})</p>
+          <h3 class="mt-1 font-display text-base font-bold text-ink">Technical Writing</h3>
+          <p class="mt-1 text-xs leading-relaxed text-ink-muted">Notes on static-first Astro islands and grounded AI assistants.</p>
+        </a>
+        <a href="/research" class="surface-card rounded-2xl p-4">
+          <p class="font-mono text-[11px] text-accent">Exploration</p>
+          <h3 class="mt-1 font-display text-base font-bold text-ink">Research Topics</h3>
+          <p class="mt-1 text-xs leading-relaxed text-ink-muted">Multi-tenant SME architecture, retrieval assistants &amp; microservices.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Kivrenza Technologies Founder Spotlight -->
+  <section aria-labelledby="kivrenza-heading" class="py-14 sm:py-16">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="surface-card overflow-hidden rounded-3xl p-6 sm:p-8 lg:grid lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-8">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-wider text-accent">Founder Spotlight</p>
+          <h2 id="kivrenza-heading" class="mt-1 font-display text-2xl font-bold text-ink sm:text-3xl">
+            {profile.founder.company}
+          </h2>
+          <p class="mt-3 text-sm leading-relaxed text-ink-muted sm:text-base">
+            {profile.founder.summary}
+          </p>
+
+          <div class="mt-4 grid gap-2.5 sm:grid-cols-2">
+            {profile.founder.products.slice(1).map((prod) => (
+              <div class="rounded-xl border border-border-subtle bg-bg p-3.5">
+                <span class="font-mono text-[10px] uppercase tracking-wider text-accent">{prod.status}</span>
+                <p class="mt-0.5 font-display text-sm font-bold text-ink">{prod.name}</p>
+                <p class="mt-1 text-xs leading-relaxed text-ink-muted">{prod.description}</p>
+              </div>
             ))}
           </div>
-        </div>
-      ))}
-    </div>
-  </section>
 
-  <!-- Timeline + GitHub Overview -->
-  <section class="border-y border-border-subtle bg-bg-subtle/50 py-16">
-    <div class="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-2">
-      <div>
-        <p class="font-mono text-xs uppercase tracking-wider text-accent">Trajectory</p>
-        <h2 class="mt-1 font-display text-2xl font-bold text-ink">Education &amp; Engineering Timeline</h2>
-        <div class="mt-6 space-y-5">
-          {profile.timeline.map((item) => (
-            <div class="rounded-2xl border border-border-subtle bg-surface p-5">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="font-mono text-xs font-semibold text-accent">{item.period}</span>
-                <span class="text-xs text-ink-muted">{item.organization}</span>
-              </div>
-              <h3 class="mt-1.5 font-display text-lg font-semibold text-ink">{item.title}</h3>
-              <p class="mt-1.5 text-sm leading-relaxed text-ink-muted">{item.summary}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <div>
-        <div class="flex items-end justify-between">
-          <div>
-            <p class="font-mono text-xs uppercase tracking-wider text-accent">Open Source &amp; Public Code</p>
-            <h2 class="mt-1 font-display text-2xl font-bold text-ink">Curated GitHub Repositories</h2>
-          </div>
-          <a href={githubCache.profileUrl} target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-accent hover:underline">
-            @{githubCache.username} ↗
-          </a>
-        </div>
-        <div class="mt-6 space-y-4">
-          {githubCache.repositories.map((repo) => (
+          <div class="mt-5 flex flex-wrap gap-3">
             <a
-              href={repo.url}
+              href={profile.founder.website}
               target="_blank"
               rel="noopener noreferrer"
-              class="block rounded-2xl border border-border-subtle bg-surface p-5 transition hover:border-accent/50"
+              class="rounded-xl bg-accent px-4 py-2.5 text-xs font-semibold text-neutral-950 transition hover:opacity-90 sm:text-sm"
             >
-              <div class="flex items-center justify-between gap-3">
-                <h3 class="font-display text-base font-semibold text-ink">{repo.displayName}</h3>
-                <span class="rounded-md bg-bg px-2 py-0.5 font-mono text-xs text-accent">{repo.language}</span>
-              </div>
-              <p class="mt-1.5 text-sm text-ink-muted">{repo.description}</p>
-              <p class="mt-2 font-mono text-[11px] text-ink-muted">Updated {repo.updatedAt}</p>
+              Visit Kivrenza Website ↗
             </a>
-          ))}
+            <a
+              href="/founder"
+              class="rounded-xl border border-border-subtle bg-bg px-4 py-2.5 text-xs font-semibold text-ink transition hover:border-accent/50 sm:text-sm"
+            >
+              Read Founder Profile →
+            </a>
+          </div>
+        </div>
+
+        <div class="mt-6 grid grid-cols-1 gap-3 lg:mt-0">
+          <div class="overflow-hidden rounded-2xl border border-border-subtle bg-bg">
+            <img
+              src="/projects/kivrenza-erp-dashboard.png"
+              alt="Kivrenza ERP executive dashboard screenshot"
+              width="800"
+              height="450"
+              loading="lazy"
+              class="aspect-video w-full object-cover"
+            />
+          </div>
+          <p class="text-center font-mono text-[11px] text-ink-muted">
+            Genuine interface preview · Kivrenza ERP (private demonstration environment)
+          </p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Founder + Lab + Latest Writing -->
-  <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-    <div class="grid gap-6 lg:grid-cols-2">
-      <div class="rounded-2xl border border-border-subtle bg-surface p-7">
-        <p class="font-mono text-xs uppercase tracking-wider text-accent">Founder Spotlight</p>
-        <h2 class="mt-2 font-display text-2xl font-bold text-ink">{profile.founder.company}</h2>
-        <p class="mt-2 text-sm leading-relaxed text-ink-muted">{profile.founder.summary}</p>
-        <div class="mt-5 flex flex-wrap gap-3">
-          <a href="/founder" class="rounded-xl bg-accent/15 px-4 py-2 text-sm font-semibold text-accent hover:bg-accent/25">
-            Explore Founder Profile →
-          </a>
-          <a href={profile.founder.website} target="_blank" rel="noopener noreferrer" class="rounded-xl border border-border-subtle bg-bg px-4 py-2 text-sm font-medium text-ink hover:border-accent/50">
-            Visit Kivrenza ↗
-          </a>
-        </div>
-      </div>
+  <!-- 8. Hidden-when-empty Verified Testimonials -->
+  <TestimonialsSection />
 
-      <div class="rounded-2xl border border-border-subtle bg-surface p-7">
-        <p class="font-mono text-xs uppercase tracking-wider text-accent-secondary">Interactive Demonstrations</p>
-        <h2 class="mt-2 font-display text-2xl font-bold text-ink">Engineering Lab</h2>
-        <p class="mt-2 text-sm leading-relaxed text-ink-muted">
-          Explore lightweight, client-side engineering experiments: an interactive Sorting Algorithm Visualizer, a Synthetic Linear Regression Explorer, and a safe simulated Developer Terminal.
-        </p>
-        <div class="mt-5">
-          <a href="/lab" class="inline-flex rounded-xl bg-accent-secondary/15 px-4 py-2 text-sm font-semibold text-accent-secondary hover:bg-accent-secondary/25">
-            Open Engineering Lab →
-          </a>
-        </div>
+  <!-- 9. Frequently Asked Questions (Accessible native <details>) -->
+  <section id="faq" aria-labelledby="faq-heading" class="border-t border-border-subtle bg-bg-subtle/40 py-14 sm:py-16">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6">
+      <p class="font-mono text-xs uppercase tracking-wider text-accent">FAQ</p>
+      <h2 id="faq-heading" class="mt-1 font-display text-2xl font-bold text-ink sm:text-3xl">
+        Common Questions Before Starting a Project
+      </h2>
+
+      <div class="mt-7 space-y-2.5">
+        {faqs.map((item) => (
+          <details class="group rounded-2xl border border-border-subtle bg-surface px-5 py-4 open:border-accent/45">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-sm font-semibold text-ink sm:text-base">
+              <span>{item.question}</span>
+              <span class="shrink-0 font-mono text-accent transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <p class="mt-3 text-sm leading-relaxed text-ink-muted">{item.answer}</p>
+          </details>
+        ))}
       </div>
     </div>
+  </section>
 
-    {publishedPosts.length > 0 && (
-      <div class="mt-12">
-        <div class="flex items-end justify-between">
-          <div>
-            <p class="font-mono text-xs uppercase tracking-wider text-accent">Technical Writing</p>
-            <h2 class="mt-1 font-display text-2xl font-bold text-ink">Latest Engineering Notes</h2>
-          </div>
-          <a href="/blog" class="text-sm font-semibold text-accent hover:underline">All articles →</a>
+  <!-- 10. Final Contact CTA -->
+  <section class="border-t border-border-subtle py-14 sm:py-16">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6">
+      <div class="rounded-3xl border border-accent/35 bg-surface p-7 text-center sm:p-10">
+        <p class="font-mono text-xs uppercase tracking-wider text-accent">Ready to Build?</p>
+        <h2 class="mt-2 font-display text-2xl font-bold text-ink sm:text-3xl">
+          Have a website, dashboard, or custom app in mind?
+        </h2>
+        <p class="mx-auto mt-2.5 max-w-xl text-sm leading-relaxed text-ink-muted">
+          Send your requirements directly for a clear scope and quotation, use the interactive Project Estimator, or order a starter package directly on Fiverr.
+        </p>
+        <div class="mt-6 flex flex-wrap justify-center gap-3">
+          <a
+            href="/contact?intent=client"
+            class="rounded-xl bg-accent px-6 py-3 text-sm font-semibold text-neutral-950 transition hover:opacity-90"
+          >
+            Start a Project →
+          </a>
+          <a
+            href="/services#estimator"
+            class="rounded-xl border border-border-subtle bg-bg px-5 py-3 text-sm font-semibold text-ink transition hover:border-accent/50"
+          >
+            Estimate Your Project
+          </a>
+          <a
+            href={fiverrLinks.profile}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-track-event="fiverr_profile_click"
+            data-track-label="final_cta"
+            class="rounded-xl border border-accent/40 bg-accent/10 px-5 py-3 text-sm font-semibold text-accent transition hover:bg-accent/20"
+          >
+            Hire Me on Fiverr ↗
+          </a>
         </div>
-        <div class="mt-6 grid gap-5 md:grid-cols-2">
-          {publishedPosts.map((post) => (
-            <a
-              href={`/blog/${post.id}`}
-              class="rounded-2xl border border-border-subtle bg-surface p-6 transition hover:border-accent/50"
-            >
-              <p class="font-mono text-xs text-accent">
-                {post.data.category} · {post.data.readingMinutes} min read
-              </p>
-              <h3 class="mt-2 font-display text-xl font-semibold text-ink">{post.data.title}</h3>
-              <p class="mt-2 text-sm text-ink-muted">{post.data.description}</p>
-            </a>
-          ))}
-        </div>
-      </div>
-    )}
-
-    <!-- Contact CTA -->
-    <div class="mt-14 rounded-3xl border border-accent/30 bg-surface p-8 text-center sm:p-12">
-      <h2 class="font-display text-3xl font-bold text-ink">Interested in working together?</h2>
-      <p class="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-ink-muted sm:text-base">
-        Whether you are hiring for a software engineering internship, evaluating full-stack collaborators, or discussing a custom web/SaaS build, feel free to reach out.
-      </p>
-      <div class="mt-6 flex flex-wrap justify-center gap-3">
-        <a href="/contact" class="rounded-xl bg-accent px-6 py-3 text-sm font-semibold text-neutral-950 transition hover:opacity-90">
-          Send an Inquiry
-        </a>
-        <a href="/resume" class="rounded-xl border border-border-subtle bg-bg px-6 py-3 text-sm font-semibold text-ink transition hover:border-accent/50">
-          View Recruiter Résumé
-        </a>
       </div>
     </div>
   </section>

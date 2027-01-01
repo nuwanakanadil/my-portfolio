@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { ProjectGallery } from '../../components/islands/ProjectGallery';
+import { profile } from '../../data/profile';
 import { projects, type ProjectCaseStudy } from '../../data/projects';
 
 export function getStaticPaths() {
@@ -15,37 +17,72 @@ interface Props {
 
 const { project } = Astro.props;
 
+const similarHref = `/contact?intent=client&project=${encodeURIComponent(project.title)}&service=${encodeURIComponent(project.recommendedService || 'Web application')}`;
+
 const breadcrumbJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.nuwanakanadil-portfolio.me/' },
-    { '@type': 'ListItem', position: 2, name: 'Projects', item: 'https://www.nuwanakanadil-portfolio.me/projects' },
-    { '@type': 'ListItem', position: 3, name: project.title, item: `https://www.nuwanakanadil-portfolio.me/projects/${project.slug}` },
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${profile.siteUrl}/` },
+    { '@type': 'ListItem', position: 2, name: 'Work', item: `${profile.siteUrl}/projects` },
+    { '@type': 'ListItem', position: 3, name: project.title, item: `${profile.siteUrl}/projects/${project.slug}` },
   ],
+};
+
+const softwareJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareSourceCode',
+  name: project.title,
+  description: project.summary,
+  programmingLanguage: project.techStack,
+  author: {
+    '@type': 'Person',
+    name: profile.name,
+    url: profile.siteUrl,
+  },
+  ...(project.githubUrl ? { codeRepository: project.githubUrl } : {}),
+  ...(project.liveUrl ? { url: project.liveUrl } : {}),
 };
 ---
 
-<BaseLayout title={`${project.title} — Case Study`} description={project.summary} jsonLd={breadcrumbJsonLd}>
-  <article class="mx-auto max-w-4xl px-4 py-14 sm:px-6">
-    <a href="/projects" class="font-mono text-xs text-accent hover:underline">← Back to Projects</a>
+<BaseLayout
+  title={`${project.title} — Case Study`}
+  description={project.summary}
+  jsonLd={[breadcrumbJsonLd, softwareJsonLd]}
+>
+  <article class="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-14">
+    <nav aria-label="Breadcrumb" class="font-mono text-xs text-ink-muted">
+      <a href="/" class="hover:text-accent">Home</a>
+      <span class="mx-2">/</span>
+      <a href="/projects" class="hover:text-accent">Work</a>
+      <span class="mx-2">/</span>
+      <span class="text-ink">{project.title}</span>
+    </nav>
 
     <div class="mt-4 flex flex-wrap items-center gap-2 text-xs">
       <span class="rounded-full border border-accent/30 bg-accent/10 px-3 py-0.5 font-mono text-accent">{project.category}</span>
-      <span class="rounded-full border border-border-subtle bg-surface px-3 py-0.5 text-ink-muted">{project.projectType}</span>
+      <span class="rounded-full border border-border-subtle bg-surface px-3 py-0.5 font-medium text-ink">{project.projectType}</span>
       <span class="rounded-full border border-border-subtle bg-surface px-3 py-0.5 text-ink-muted">{project.status} · {project.year}</span>
     </div>
 
-    <h1 class="mt-4 font-display text-4xl font-bold text-ink sm:text-5xl">{project.title}</h1>
-    <p class="mt-3 text-lg text-ink-muted">{project.subtitle}</p>
+    <h1 class="mt-4 font-display text-3xl font-bold text-ink sm:text-5xl">{project.title}</h1>
+    <p class="mt-2.5 text-base text-ink-muted sm:text-lg">{project.subtitle}</p>
 
     <div class="mt-6 flex flex-wrap gap-3">
+      <a
+        href={similarHref}
+        class="rounded-xl bg-accent px-5 py-2.5 text-sm font-semibold text-neutral-950 transition hover:opacity-90"
+      >
+        Build Something Similar →
+      </a>
       {project.liveUrl && (
         <a
           href={project.liveUrl}
           target="_blank"
           rel="noopener noreferrer"
-          class="rounded-xl bg-accent px-5 py-2.5 text-sm font-semibold text-neutral-950 transition hover:opacity-90"
+          data-track-event="live_demo_click"
+          data-track-label={project.slug}
+          class="rounded-xl border border-border-subtle bg-surface px-5 py-2.5 text-sm font-semibold text-ink transition hover:border-accent/50"
         >
           Open Live Demo ↗
         </a>
@@ -55,46 +92,98 @@ const breadcrumbJsonLd = {
           href={project.githubUrl}
           target="_blank"
           rel="noopener noreferrer"
-          class="rounded-xl border border-border-subtle bg-surface px-5 py-2.5 text-sm font-semibold text-ink hover:border-accent/50"
+          data-track-event="github_click"
+          data-track-label={project.slug}
+          class="rounded-xl border border-border-subtle bg-surface px-5 py-2.5 text-sm font-semibold text-ink transition hover:border-accent/50"
         >
           View Public Repository ↗
         </a>
       )}
     </div>
 
+    {project.repoNote && (
+      <p class="mt-3 font-mono text-xs text-ink-muted">{project.repoNote}</p>
+    )}
+
     <div class="mt-8 overflow-hidden rounded-2xl border border-border-subtle bg-surface">
-      <img src={project.coverImage} alt={`${project.title} main preview`} class="w-full object-cover" />
+      <img
+        src={project.coverImage}
+        alt={`${project.title} main preview`}
+        width="1200"
+        height="675"
+        loading="eager"
+        class="w-full object-cover"
+      />
     </div>
 
     <div class="mt-10 grid gap-6 md:grid-cols-2">
-      <section class="rounded-2xl border border-border-subtle bg-surface p-6">
+      <section class="surface-card rounded-2xl p-6">
         <h2 class="font-display text-lg font-bold text-ink">Problem &amp; Motivation</h2>
         <p class="mt-2 text-sm leading-relaxed text-ink-muted">{project.problem}</p>
+        {project.targetAudience && (
+          <p class="mt-3 border-t border-border-subtle pt-3 text-xs text-ink-muted">
+            <strong class="text-ink">Designed for:</strong> {project.targetAudience}
+          </p>
+        )}
       </section>
-      <section class="rounded-2xl border border-border-subtle bg-surface p-6">
+      <section class="surface-card rounded-2xl p-6">
         <h2 class="font-display text-lg font-bold text-ink">Engineering Solution</h2>
         <p class="mt-2 text-sm leading-relaxed text-ink-muted">{project.solution}</p>
       </section>
     </div>
 
-    <section class="mt-6 rounded-2xl border border-border-subtle bg-surface p-6">
+    <section class="surface-card mt-6 rounded-2xl p-6">
       <h2 class="font-display text-lg font-bold text-ink">My Contribution</h2>
       <p class="mt-2 text-sm leading-relaxed text-ink-muted">{project.myContribution}</p>
     </section>
 
+    {(project.commercialCapabilities || project.businessValue) && (
+      <section class="mt-6 rounded-2xl border border-accent/35 bg-accent/5 p-6">
+        <p class="font-mono text-xs uppercase tracking-wider text-accent">Commercial Relevance</p>
+        <h2 class="mt-1 font-display text-lg font-bold text-ink">How Similar Software Can Help Your Business</h2>
+        {project.businessValue && (
+          <p class="mt-2 text-sm leading-relaxed text-ink-muted">{project.businessValue}</p>
+        )}
+        {project.commercialCapabilities && project.commercialCapabilities.length > 0 && (
+          <div class="mt-4 grid gap-2 sm:grid-cols-2">
+            {project.commercialCapabilities.map((cap) => (
+              <div class="flex items-start gap-2 rounded-xl border border-border-subtle bg-surface px-3.5 py-2.5 text-xs font-medium text-ink">
+                <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"></span>
+                <span>{cap}</span>
+              </div>
+            ))}
+          </div>
+        )}
+        <div class="mt-5 flex flex-wrap gap-3">
+          <a
+            href={similarHref}
+            class="rounded-xl bg-accent px-4 py-2 text-xs font-semibold text-neutral-950 transition hover:opacity-90"
+          >
+            Build Something Similar →
+          </a>
+          <a
+            href="/services#estimator"
+            class="rounded-xl border border-border-subtle bg-surface px-4 py-2 text-xs font-semibold text-ink hover:border-accent/50"
+          >
+            Estimate a Custom Scope
+          </a>
+        </div>
+      </section>
+    )}
+
     <div class="mt-6 grid gap-6 md:grid-cols-2">
-      <section class="rounded-2xl border border-border-subtle bg-surface p-6">
+      <section class="surface-card rounded-2xl p-6">
         <h2 class="font-display text-lg font-bold text-ink">System Architecture</h2>
         <p class="mt-2 text-sm leading-relaxed text-ink-muted">{project.architecture}</p>
       </section>
-      <section class="rounded-2xl border border-border-subtle bg-surface p-6">
+      <section class="surface-card rounded-2xl p-6">
         <h2 class="font-display text-lg font-bold text-ink">Security &amp; Testing</h2>
         <p class="mt-2 text-sm leading-relaxed text-ink-muted">{project.securityNotes}</p>
         <p class="mt-2 text-sm leading-relaxed text-ink-muted">{project.testingApproach}</p>
       </section>
     </div>
 
-    <section class="mt-6 rounded-2xl border border-border-subtle bg-surface p-6">
+    <section class="surface-card mt-6 rounded-2xl p-6">
       <h2 class="font-display text-lg font-bold text-ink">Key Capabilities &amp; Stack</h2>
       <div class="mt-3 flex flex-wrap gap-2">
         {project.techStack.map((t) => (
@@ -106,24 +195,15 @@ const breadcrumbJsonLd = {
       </ul>
     </section>
 
-    <section class="mt-6 rounded-2xl border border-border-subtle bg-surface p-6">
+    <section class="surface-card mt-6 rounded-2xl p-6">
       <h2 class="font-display text-lg font-bold text-ink">Lessons Learned</h2>
       <ul class="mt-3 list-disc space-y-1.5 pl-5 text-sm text-ink-muted">
         {project.lessonsLearned.map((l) => <li>{l}</li>)}
       </ul>
     </section>
 
-    {project.gallery.length > 1 && (
-      <section class="mt-10">
-        <h2 class="font-display text-xl font-bold text-ink">Application Screenshots</h2>
-        <div class="mt-4 grid gap-4 sm:grid-cols-2">
-          {project.gallery.slice(1).map((img, i) => (
-            <div class="overflow-hidden rounded-xl border border-border-subtle bg-surface">
-              <img src={img} alt={`${project.title} screenshot ${i + 2}`} loading="lazy" class="w-full object-cover" />
-            </div>
-          ))}
-        </div>
-      </section>
+    {project.gallery.length > 0 && (
+      <ProjectGallery client:visible title={project.title} images={project.gallery} />
     )}
   </article>
 </BaseLayout>

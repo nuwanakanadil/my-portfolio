@@ -1,5 +1,6 @@
 import { profile } from '../data/profile';
 import { projects } from '../data/projects';
+import { fiverrLinks, services } from '../data/services';
 
 export interface KnowledgeChunk {
   id: string;
@@ -40,6 +41,41 @@ export function isPromptInjectionAttempt(input: string): boolean {
 
 export function buildKnowledgeBase(): KnowledgeChunk[] {
   const chunks: KnowledgeChunk[] = [
+    {
+      id: 'services',
+      title: 'Development Services & Starting Prices',
+      url: '/services',
+      keywords: ['service', 'services', 'offer', 'website', 'cost', 'price', 'pricing', 'budget', 'quote', 'quotation', 'landing', 'bug', 'fix', 'fixing', 'saas', 'mvp', 'android', 'api', 'maintenance', 'how much'],
+      content: `Nuwanaka offers ${services.length} development services including Website Bug Fixing (starting at $15), Admin Dashboards (starting at $50), Full-Stack Web Applications (starting at $55 for starter scopes), Responsive Landing Pages (starting at $80), plus custom-quoted Android apps, Business Management Systems, REST APIs, SaaS MVPs, and maintenance. Use the Project Estimator at /services#estimator for an indicative brief.`,
+    },
+    {
+      id: 'fiverr',
+      title: 'Fiverr Profile & Verified Gigs',
+      url: fiverrLinks.profile,
+      keywords: ['fiverr', 'gig', 'gigs', 'package', 'packages', 'order', 'hire', 'freelance', 'freelancer'],
+      content: `You can hire Nuwanaka directly via /contact?intent=client or order verified starter packages on Fiverr (${fiverrLinks.profile}): Website Bug Fixing (from $15), Responsive Landing Pages (from $80), Admin Dashboards (from $50), and Full-Stack Web Applications (from $55).`,
+    },
+    {
+      id: 'booking-systems',
+      title: 'Booking & Appointment Systems (MediConnect & TripVista)',
+      url: '/projects/mediconnect',
+      keywords: ['booking', 'bookings', 'appointment', 'appointments', 'schedule', 'scheduling', 'reservation', 'telemedicine', 'clinic', 'tour'],
+      content: `Yes—Nuwanaka has built appointment and booking workflows in MediConnect (microservices telemedicine with patient/doctor appointment scheduling and payments) and TripVista (tour booking and guide assignment management). Start a similar project via /contact?intent=client&service=Web+application.`,
+    },
+    {
+      id: 'admin-dashboards',
+      title: 'Admin Dashboards & Business Portals',
+      url: '/services#admin-dashboards',
+      keywords: ['dashboard', 'dashboards', 'admin', 'panel', 'portal', 'charts', 'tables', 'inventory', 'analytics', 'management'],
+      content: `Yes—Nuwanaka builds responsive admin dashboards starting at $50 for starter UI scopes (with charts, searchable tables, and role-based views), demonstrated in MealMatrix (inventory & sales analytics) and Kivrenza Flow (multi-tenant operational workflows).`,
+    },
+    {
+      id: 'best-projects',
+      title: 'Featured Projects Directory',
+      url: '/projects',
+      keywords: ['best', 'featured', 'portfolio', 'work', 'examples', 'case studies', 'demo', 'demos'],
+      content: `Top featured projects include ReWear (full-stack apparel swapping marketplace), MediConnect (microservices telemedicine platform), Filey (PDF & document processing web utility), MealMatrix (smart canteen inventory & sales dashboard), and Kivrenza Flow (multi-tenant approval workflow SaaS).`,
+    },
     {
       id: 'about',
       title: 'About Nuwanaka Nadil',
@@ -88,10 +124,10 @@ export function buildKnowledgeBase(): KnowledgeChunk[] {
     },
     {
       id: 'contact',
-      title: 'Contact & Collaboration',
-      url: '/contact',
-      keywords: ['contact', 'email', 'phone', 'call', 'reach', 'message', 'linkedin', 'github', 'hire', 'collaborate', 'freelance'],
-      content: `Reach ${profile.name} via the contact form at /contact, email (${profile.email}), phone (${profile.phone}), GitHub (${profile.socials.github}), or LinkedIn (${profile.socials.linkedin}).`,
+      title: 'Contact & Hire Nuwanaka',
+      url: '/contact?intent=client',
+      keywords: ['contact', 'email', 'phone', 'call', 'reach', 'message', 'linkedin', 'github', 'hire', 'collaborate', 'freelance', 'international', 'remote'],
+      content: `Hire or contact ${profile.name} directly at /contact?intent=client, via email (${profile.email}), phone (${profile.phone}), or on Fiverr (${fiverrLinks.profile}). He works remotely from Sri Lanka (UTC+5:30) with clients worldwide.`,
     },
     {
       id: 'research',

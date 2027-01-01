@@ -1,0 +1,29 @@
+---
+import { testimonials } from '../data/services';
+---
+
+{testimonials.length > 0 && (
+  <section aria-labelledby="testimonials-heading" class="border-t border-border-subtle bg-bg-subtle/40 py-14">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <p class="font-mono text-xs uppercase tracking-wider text-accent">Client Feedback</p>
+      <h2 id="testimonials-heading" class="mt-1 font-display text-2xl font-bold text-ink sm:text-3xl">
+        Verified Client Testimonials
+      </h2>
+      <div class="mt-7 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {testimonials.map((t) => (
+          <figure class="surface-card flex flex-col justify-between rounded-2xl p-6">
+            <blockquote class="text-sm leading-relaxed text-ink">“{t.quote}”</blockquote>
+            <figcaption class="mt-5 border-t border-border-subtle pt-4 text-xs">
+              <p class="font-semibold text-ink">{t.author}</p>
+              <p class="text-ink-muted">
+                {t.role}
+                {t.company ? ` · ${t.company}` : ''}
+              </p>
+              {t.project && <p class="mt-1 font-mono text-[11px] text-accent">{t.project}</p>}
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
