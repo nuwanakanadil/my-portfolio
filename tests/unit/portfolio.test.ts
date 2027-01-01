@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { profile } from '../../src/data/profile';
 import { getFeaturedProjects, getProjectBySlug, projects } from '../../src/data/projects';
+import { developmentProcess, faqs, fiverrLinks, services, testimonials } from '../../src/data/services';
+import { calculateProjectEstimate } from '../../src/components/islands/ProjectEstimator';
 import { answerPortfolioQuestion, isPromptInjectionAttempt } from '../../src/lib/assistant';
 import { handleContactRequest } from '../../api/contact.js';
 import { handleAssistantRequest } from '../../api/assistant.js';
@@ -87,5 +89,62 @@ describe('Hardened Serverless APIs', () => {
     await handleAssistantRequest({ method: 'POST', body: { message: 'Tell me about Kivrenza' } }, res);
     expect(res.statusCode).toBe(200);
     expect((res.body as { mode: string }).mode).toBe('local-retrieval');
+  });
+});
+
+describe('Commercial Services, Fiverr Integration & Project Estimator', () => {
+  it('exposes all 9 services, 4 exact Fiverr gig URLs, international phone, and zero fake testimonials', () => {
+    expect(services).toHaveLength(9);
+    expect(developmentProcess).toHaveLength(6);
+    expect(faqs.length).toBeGreaterThanOrEqual(10);
+    expect(testimonials).toHaveLength(0);
+    expect(profile.phone).toBe('+94 71 912 5323');
+    expect(profile.ogImage).toBe('/og-image.png');
+    expect(fiverrLinks.profile).toBe('https://www.fiverr.com/slnsproduct');
+    expect(fiverrLinks.gigs.bugFixing).toBe(
+      'https://www.fiverr.com/slnsproduct/fix-html-css-and-javascript-bugs-and-mobile-layout-issues',
+    );
+    expect(fiverrLinks.gigs.landingPage).toBe(
+      'https://www.fiverr.com/slnsproduct/build-a-responsive-landing-page-for-your-product-or-service',
+    );
+    expect(fiverrLinks.gigs.adminDashboard).toBe(
+      'https://www.fiverr.com/slnsproduct/build-a-responsive-admin-dashboard-with-charts-and-data-tables',
+    );
+    expect(fiverrLinks.gigs.fullStackApp).toBe(
+      'https://www.fiverr.com/slnsproduct/develop-a-full-stack-web-application-for-your-buisness',
+    );
+  });
+
+  it('calculates verified starting prices for starter scopes and custom quotes for complex scopes', () => {
+    expect(calculateProjectEstimate('Bug fixing', '1 page', []).priceDisplay).toBe('Starting at $15');
+    expect(calculateProjectEstimate('Landing page', '1 page', ['Deployment']).priceDisplay).toBe('Starting at $80');
+    expect(calculateProjectEstimate('Admin dashboard', '2–5 pages', ['Analytics']).priceDisplay).toBe('Starting at $50');
+    expect(calculateProjectEstimate('Web application', '2–5 pages', ['Authentication']).priceDisplay).toBe(
+      'Starting at $55',
+    );
+    expect(calculateProjectEstimate('Landing page', '6+ pages', ['Payment integration']).priceDisplay).toBe(
+      'Custom quote required',
+    );
+    expect(calculateProjectEstimate('Mobile application', '2–5 pages', ['Database']).priceDisplay).toBe(
+      'Custom quote required',
+    );
+    expect(calculateProjectEstimate('Custom software', '6+ pages', ['Booking system']).priceDisplay).toBe(
+      'Custom quote required',
+    );
+  });
+
+  it('answers commercial client questions accurately via Portfolio Knowledge Assistant', () => {
+    const svc = answerPortfolioQuestion('What services do you offer?');
+    expect(svc.answer).toContain('$15');
+    expect(svc.sources.some((s) => s.url === '/services')).toBe(true);
+
+    const fiverr = answerPortfolioQuestion('Show me your Fiverr services.');
+    expect(fiverr.answer).toContain('fiverr.com/slnsproduct');
+
+    const booking = answerPortfolioQuestion('Can you build a booking system?');
+    expect(booking.answer).toContain('MediConnect');
+
+    const dash = answerPortfolioQuestion('Can you build an admin dashboard?');
+    expect(dash.answer).toContain('$50');
   });
 });

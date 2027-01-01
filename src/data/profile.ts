@@ -44,26 +44,46 @@ export interface ResearchTopic {
 export const profile = {
   name: 'Nuwanaka Nadil',
   initials: 'NN',
-  tagline: 'Software Engineering Undergraduate · Full-Stack Developer',
-  heroHeadline: 'I build full-stack web & mobile software that solves real-world problems.',
+  tagline: 'Full-Stack Software Developer · Founder of Kivrenza Technologies',
+  seoTitle: 'Nuwanaka Nadil | Full-Stack Developer & Kivrenza Founder',
+  seoDescription:
+    'Full-stack developer based in Sri Lanka building custom web applications, websites, dashboards and mobile software for startups and growing businesses worldwide.',
+  heroHeadline: 'I build websites and software that make running your business easier.',
   heroSubtitle:
-    'Fourth-year Software Engineering undergraduate at SLIIT with internship experience in full-stack development. Builds web and mobile applications using Laravel, Vue.js, React, and Spring Boot, with experience in REST APIs, authentication, microservices, and project team leadership.',
+    "I'm Nuwanaka Nadil, a full-stack developer and founder of Kivrenza Technologies. I build custom websites, web applications, mobile apps and business management systems for startups and growing businesses.",
   availability: {
-    status: 'Software Engineering Intern @ AshkaNet IT Solutions',
+    showBadge: true,
+    status: 'Open for freelance & custom software projects',
+    remoteNote: 'Working remotely from Sri Lanka (UTC+5:30) for clients worldwide',
     details:
-      'Fourth-year Software Engineering undergraduate at SLIIT currently gaining industry full-stack experience and open to engineering collaborations and future software engineering roles.',
+      'Available for freelance web development, custom software, admin dashboards, bug fixing, and engineering collaborations. Working remotely from Sri Lanka while completing my BSc (Hons) Software Engineering degree at SLIIT and gaining full-stack industry experience.',
     isOpen: true,
   },
   location: 'Gampaha, Sri Lanka',
-  phone: '071 912 5323',
+  phone: '+94 71 912 5323',
+  phoneHref: '+94719125323',
   email: 'nuwanakanadil123@gmail.com',
   businessEmail: 'kivrenza@gmail.com',
   siteUrl: 'https://www.nuwanakanadil-portfolio.me',
+  ogImage: '/og-image.png',
   avatar: '/my-photo.jpg',
   brandLogo: '/source-icon.png',
+  siteVerification: {
+    // Add your free verification tokens when registering in Search Console / Bing Webmaster Tools
+    google: '',
+    bing: '',
+  },
+  analytics: {
+    // Opt-in zero-cost analytics ('none' | 'plausible' | 'umami')
+    provider: 'none' as 'none' | 'plausible' | 'umami',
+    domain: 'www.nuwanakanadil-portfolio.me',
+    scriptUrl: '',
+    websiteId: '',
+  },
   socials: {
     github: 'https://github.com/nuwanakanadil',
     linkedin: 'https://www.linkedin.com/in/nuwanaka-nadil-9145442a5/',
+    fiverr: 'https://www.fiverr.com/slnsproduct',
     kivrenza: 'https://kivrenza.kivrenza.workers.dev/',
   },
   experience: [
@@ -154,10 +174,10 @@ export const profile = {
       },
       {
         name: 'Kivrenza ERP',
-        status: 'In Development',
+        status: 'Private Demos & Early Evaluation',
         description:
-          'Modular multi-tenant ERP platform built on Laravel 13, Vue 3, Inertia 3, and PostgreSQL for SME inventory, procurement, sales, and management finance.',
-        url: '',
+          'Modular multi-tenant ERP platform built on Laravel 13, Vue 3, Inertia 3, and PostgreSQL for trading, wholesale, and inventory-based businesses.',
+        url: 'https://kivrenza.kivrenza.workers.dev/products/erp/',
       },
     ],
   },

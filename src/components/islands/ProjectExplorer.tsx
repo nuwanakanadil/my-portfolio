@@ -141,20 +141,28 @@ export function ProjectExplorer({ items }: { items: ProjectCaseStudy[] }) {
                     </span>
                   ))}
                 </div>
-                <div className="mt-5 flex flex-wrap items-center gap-4 border-t border-border-subtle pt-4 text-sm font-medium">
-                  <a href={`/projects/${project.slug}`} className="text-accent hover:underline">
-                    Case Study →
+                <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-border-subtle pt-4 text-xs font-semibold sm:text-sm">
+                  <div className="flex flex-wrap items-center gap-3">
+                    <a href={`/projects/${project.slug}`} className="text-accent hover:underline">
+                      Case Study →
+                    </a>
+                    {project.liveUrl && (
+                      <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="text-ink-muted hover:text-ink">
+                        Live Demo ↗
+                      </a>
+                    )}
+                    {project.githubUrl && (
+                      <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="text-ink-muted hover:text-ink">
+                        GitHub ↗
+                      </a>
+                    )}
+                  </div>
+                  <a
+                    href={`/contact?intent=client&project=${encodeURIComponent(project.title)}&service=${encodeURIComponent(project.recommendedService || 'Web application')}`}
+                    className="rounded-lg border border-accent/40 bg-accent/10 px-3 py-1.5 text-xs font-semibold text-accent transition hover:bg-accent hover:text-neutral-950"
+                  >
+                    Build Something Similar
                   </a>
-                  {project.liveUrl && (
-                    <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="text-ink-muted hover:text-ink">
-                      Live Demo ↗
-                    </a>
-                  )}
-                  {project.githubUrl && (
-                    <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="text-ink-muted hover:text-ink">
-                      GitHub ↗
-                    </a>
-                  )}
                 </div>
               </div>
             </article>
